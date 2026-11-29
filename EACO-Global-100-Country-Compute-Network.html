@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="styleA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EACO Global 100-Country Compute Network</title>
+<meta name="description" content="EACO Global 100-country compute network: AI token, compute units, DAO proposal, settlement and 100 FAQs. Portable single-file edition.">
+<meta name="generator" content="EACO portable single-file edition - no external assets">
+<meta name="description" content="EACO 全球百国百城算力部署、AI TOKEN 与算力计算单位、DAO 治理提案、多币种结算与百问百答。">
+<style>
+/* === css/base.css (inlined) === */
+/* EACO 百国百城算力网络 · 结构层
+ * 只负责布局与组件结构；视觉变量由 themes.css 提供。
+ */
+
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f5;
+  --border: #d9dde3;
+  --text: #1f2329;
+  --muted: #5c6470;
+  --accent: #1a6b5a;
+  --accent-2: #0f9d8a;
+  --accent-soft: #e6f2ef;
+  --accent-contrast: #ffffff;
+  --warn: #9a3412;
+  --warn-soft: #fff4ec;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --gap: 16px;
+  --maxw: 1280px;
+  --shadow: 0 8px 30px rgba(0, 0, 0, .07);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: var(--font);
+  --header-bg: var(--surface);
+  --on-header: var(--text);
+  --g1: #22d3ee;
+  --g2: #6366f1;
+  --g3: #0f172a;
+  --g4: #a78bfa;
+  --dot-a: #22c55e;
+  --dot-b: #f59e0b;
+  --dot-c: #94a3b8;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.7 var(--font);
+  transition: background .35s ease, color .35s ease;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  z-index: 100;
+  transition: width .1s linear;
+}
+
+.skip-link { position: absolute; left: -9999px; top: 0; }
+.skip-link:focus { left: 12px; top: 12px; z-index: 200; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); }
+
+a { color: var(--accent); }
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .92em;
+  word-break: break-all;
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: var(--accent-contrast); box-shadow: var(--shadow); }
+.btn-secondary { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.btn-ghost { background: transparent; color: var(--accent); border-color: var(--border); }
+.btn-ghost:hover { background: var(--accent-soft); }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  padding: 12px clamp(14px, 4vw, 40px);
+  background: var(--header-bg);
+  color: var(--on-header);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-contrast);
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: var(--shadow);
+}
+.brand strong { display: block; line-height: 1.3; font-family: var(--font-display); }
+.brand small { display: block; color: var(--muted); font-size: 12px; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.site-nav a { text-decoration: none; font-size: 13px; color: inherit; opacity: .85; padding: 3px 0; border-bottom: 2px solid transparent; }
+.site-nav a:hover, .site-nav a.active { opacity: 1; color: var(--accent); border-bottom-color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-left: auto; }
+.controls label, .filters label, .converter label, .manual-price label {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.controls select, .filters select, .filters input[type="search"],
+.converter select, .converter input, .manual-price input {
+  min-width: 148px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* ---------- Layout ---------- */
+main { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(14px, 4vw, 40px); }
+.section { padding: 56px 0 48px; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: 0; }
+.section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.section-index {
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--accent);
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+}
+.section h2 { margin: 0; font-size: clamp(21px, 3vw, 28px); line-height: 1.4; font-family: var(--font-display); }
+.section h3 { margin: 28px 0 8px; font-size: 18px; font-family: var(--font-display); }
+.section > p { margin: 6px 0 18px; color: var(--muted); max-width: 92ch; }
+
+/* ---------- Hero ---------- */
+.hero { padding-top: 48px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: center; }
+.hero .eyebrow {
+  display: inline-block;
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--accent);
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+.hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 4.4vw, 50px);
+  line-height: 1.22;
+  font-family: var(--font-display);
+  letter-spacing: -.01em;
+}
+.hero .lead { font-size: 16px; color: var(--muted); max-width: 64ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 18px; }
+.hero-style-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.style-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+  transition: all .2s ease;
+}
+.style-chip:hover { transform: translateY(-1px); border-color: var(--accent); }
+.style-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.style-chip .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot-a { background: linear-gradient(135deg, #22d3ee, #6366f1); }
+.dot-b { background: linear-gradient(135deg, #b91c1c, #d4a017); }
+.dot-c { background: linear-gradient(135deg, #0d9488, #38bdf8); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 8px 0 18px; }
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.stat b { display: block; font-size: 26px; line-height: 1.2; font-family: var(--font-display); color: var(--accent); }
+.stat span { color: var(--muted); font-size: 12px; }
+
+/* ---------- Globe ---------- */
+.hero-visual { display: grid; place-items: center; min-height: 400px; }
+.globe-wrap { position: relative; width: min(100%, 480px); aspect-ratio: 1; }
+.globe { width: 100%; height: 100%; overflow: visible; }
+.orbit { fill: none; stroke: var(--accent); stroke-width: 1; opacity: .25; stroke-dasharray: 4 9; }
+.orbit-2 { opacity: .18; }
+.orbit-3 { opacity: .12; }
+.orbit-tilt { fill: none; stroke: var(--g4); stroke-width: 1.2; opacity: .35; }
+.globe-core { filter: url(#glow); }
+.globe-line { fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: 1; }
+.globe-land { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1.6; stroke-linecap: round; }
+.node { fill: var(--g1); stroke: #fff; stroke-width: 1.5; filter: url(#glow); }
+.node-b { fill: var(--g4); }
+.node-c { fill: var(--accent-2); opacity: .9; }
+.link-arc { fill: none; stroke: url(#arcGrad); stroke-width: 1.4; opacity: .6; stroke-dasharray: 3 6; }
+.pulseCore { fill: #fff; filter: url(#glow); }
+.globe-wrap .nodes { animation: spin 46s linear infinite; transform-origin: 260px 260px; }
+.globe-wrap .arcs { animation: spin 70s linear infinite reverse; transform-origin: 260px 260px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.globe-badge {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+.badge-top { top: 4%; left: 50%; transform: translateX(-50%); }
+.badge-right { top: 48%; right: -2%; }
+.badge-bottom { bottom: 4%; left: 50%; transform: translateX(-50%); }
+
+/* ---------- Village map ---------- */
+.village-panel {
+  margin-top: 44px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.village-head h3 { margin: 0 0 4px; font-family: var(--font-display); }
+.village-head p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+.village-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16px, 1fr));
+  gap: 6px;
+  padding: 16px;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  min-height: 140px;
+}
+.village-dot {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  border: 0;
+  padding: 0;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.village-dot:hover { transform: scale(1.5); z-index: 2; box-shadow: 0 0 0 2px var(--surface), 0 4px 12px rgba(0,0,0,.25); }
+.village-dot.tier-a { background: var(--dot-a); }
+.village-dot.tier-b { background: var(--dot-b); }
+.village-dot.tier-c { background: var(--dot-c); }
+.village-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 14px; font-size: 12px; color: var(--muted); }
+.village-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.legend-dot.tier-a { background: var(--dot-a); }
+.legend-dot.tier-b { background: var(--dot-b); }
+.legend-dot.tier-c { background: var(--dot-c); }
+.village-legend output { margin-left: auto; font-weight: 600; color: var(--accent); }
+
+/* ---------- Notices ---------- */
+.notice, .warn, .pending, .disclaimer {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 10px 14px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 13px;
+  color: var(--text);
+  margin: 10px 0;
+}
+.warn { border-color: var(--warn); background: var(--warn-soft); }
+.pending { border-color: #b45309; background: rgba(180, 83, 9, .09); }
+.disclaimer { border-color: var(--muted); background: var(--surface-2); }
+.empty-state { text-align: center; color: var(--muted); padding: 20px; font-size: 14px; }
+
+/* ---------- Cards ---------- */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); gap: 16px; margin: 18px 0; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(0,0,0,.12); }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card .tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+}
+.card p { margin: 0; font-size: 14px; color: var(--muted); }
+.card ul { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.card ul li { margin: 3px 0; }
+
+/* ---------- Asset flow ---------- */
+.asset-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 24px; }
+.asset-node {
+  flex: 1 1 150px;
+  padding: 14px;
+  text-align: center;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+}
+.asset-node strong { display: block; font-size: 15px; color: var(--accent); font-family: var(--font-display); }
+.asset-node span { font-size: 12px; color: var(--muted); }
+.asset-arrow { color: var(--accent); font-weight: 700; font-size: 18px; }
+
+/* ---------- Unit ladder ---------- */
+.unit-ladder { display: grid; gap: 8px; margin: 18px 0; }
+.unit-step {
+  display: grid;
+  grid-template-columns: 96px minmax(140px, 1.1fr) minmax(160px, 2fr);
+  gap: 14px;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+}
+.unit-step .layer { font-weight: 700; color: var(--accent); font-size: 13px; }
+.unit-step .unit-name { font-weight: 600; font-size: 14px; }
+.unit-step .formula { color: var(--muted); font-size: 13px; }
+
+/* ---------- Callout / Proposal / Steps ---------- */
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin: 22px 0;
+  box-shadow: var(--shadow);
+}
+.callout ul { padding-left: 20px; }
+.callout li { margin: 5px 0; }
+.proposal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.step-list { list-style: none; counter-reset: step; padding: 0; margin: 18px 0; }
+.step-list > li {
+  position: relative;
+  counter-increment: step;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px 16px 62px;
+  margin: 10px 0;
+  box-shadow: var(--shadow);
+}
+.step-list > li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 800;
+  font-size: 12px;
+}
+.step-list h3 { margin: 0 0 4px; font-size: 16px; }
+.step-list p { margin: 0; font-size: 14px; color: var(--muted); }
+.step-list .accept { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--accent); }
+
+/* ---------- Filters / Table ---------- */
+.filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 18px 0; }
+.filters .btn { min-height: 34px; font-size: 13px; }
+.filters output { font-size: 13px; color: var(--muted); padding-bottom: 8px; font-weight: 600; }
+.table-wrap { overflow: auto; max-height: 620px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); position: sticky; top: 0; z-index: 1; font-weight: 700; }
+tbody tr:hover td { background: var(--accent-soft); }
+tbody tr:last-child td { border-bottom: 0; }
+td small { color: var(--muted); font-size: 11px; }
+.tier-a { color: var(--dot-a); font-weight: 700; }
+.tier-b { color: #b45309; font-weight: 600; }
+.tier-c { color: var(--muted); }
+
+/* ---------- FAQ ---------- */
+.faq-list { display: grid; gap: 8px; }
+.faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.faq-item > button {
+  display: flex; justify-content: space-between; gap: 12px;
+  width: 100%; text-align: left; padding: 13px 16px;
+  background: transparent; color: var(--text); border: 0; font-weight: 600;
+}
+.faq-item > button:hover { background: var(--accent-soft); }
+.faq-item .qno { color: var(--muted); font-weight: 400; font-size: 12px; white-space: nowrap; }
+.faq-answer { display: none; padding: 0 16px 16px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+.faq-item.open .faq-answer { display: block; }
+
+/* ---------- Converter ---------- */
+.converter { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.converter > button { padding: 8px 20px; border-radius: var(--radius-sm); border: 1px solid var(--accent); background: var(--accent); color: var(--accent-contrast); font-weight: 700; }
+.swap-btn { min-width: 40px; min-height: 40px; font-size: 18px; background: var(--surface-2) !important; color: var(--accent) !important; border-color: var(--border) !important; }
+.converter output { font-weight: 700; color: var(--accent); padding-bottom: 8px; flex-basis: 100%; }
+.quick-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; font-size: 13px; color: var(--muted); }
+.quick-pair button { padding: 4px 12px; font-size: 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--accent); }
+.quick-pair button:hover { background: var(--accent-soft); border-color: var(--accent); }
+.manual-price { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 20px; margin-top: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.manual-price legend { font-size: 14px; font-weight: 700; padding: 0 8px; color: var(--accent); }
+.manual-price .notice, .manual-price .warn { flex-basis: 100%; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 44px clamp(14px, 4vw, 40px) 70px;
+  background: var(--surface-2);
+  font-size: 14px;
+}
+.footer-inner { max-width: var(--maxw); margin: 0 auto 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.footer-brand { display: flex; align-items: center; gap: 14px; }
+.footer-brand h2 { margin: 0; font-size: 22px; font-family: var(--font-display); }
+.footer-brand p { margin: 0; color: var(--muted); font-size: 13px; }
+.footer-grid { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+.footer-col h3 { margin: 0 0 12px; font-size: 15px; font-family: var(--font-display); color: var(--accent); }
+.fact-list { display: grid; grid-template-columns: minmax(110px, 150px) 1fr; gap: 8px 14px; margin: 0; font-size: 13px; }
+.fact-list dt { color: var(--muted); }
+.fact-list dd { margin: 0; word-break: break-word; }
+.copy-ca { padding: 2px 10px; font-size: 11px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); }
+.link-list { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+.link-list li { margin: 7px 0; }
+.footer-doctrine { max-width: var(--maxw); margin: 32px auto 0; padding-top: 24px; border-top: 1px solid var(--border); }
+.doctrine-line { font-weight: 600; color: var(--text); }
+.goals { padding-left: 20px; }
+.principle { font-weight: 700; color: var(--accent); margin-top: 20px; }
+.site-footer .disclaimer, .site-footer .pending { max-width: var(--maxw); margin-left: auto; margin-right: auto; }
+
+/* ---------- Floating ---------- */
+.back-to-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 30;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--accent-contrast);
+  font-size: 20px; box-shadow: var(--shadow);
+  opacity: 0; pointer-events: none; transform: translateY(10px); transition: all .25s ease;
+}
+.back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.toast {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(10px);
+  background: var(--text); color: var(--bg); padding: 9px 18px; border-radius: 8px;
+  font-size: 13px; opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 200;
+  max-width: min(90vw, 620px); word-break: break-all;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 320px; }
+  .site-header { position: static; }
+  .controls { margin-left: 0; width: 100%; }
+}
+@media (max-width: 640px) {
+  .fact-list { grid-template-columns: 1fr; gap: 2px; }
+  .fact-list dd { margin-bottom: 10px; }
+  .unit-step { grid-template-columns: 1fr; gap: 4px; }
+  .site-nav { gap: 2px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+/* === css/themes.css (inlined) === */
+/* EACO 百国百城算力网络 · 三套地球村设计风格
+ * A · 星际深空科技  B · 丝路东方典籍  C · 极光清新自然
+ * 仅覆盖视觉变量与少量风格专属修饰，结构由 base.css 负责。
+ */
+
+/* ========== A · 星际深空科技 ========== */
+[data-theme="styleA"] {
+  --bg: #070b1a;
+  --surface: rgba(19, 27, 54, .78);
+  --surface-2: rgba(30, 41, 79, .55);
+  --border: rgba(129, 140, 248, .22);
+  --text: #e8edff;
+  --muted: #9aa7cf;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --accent-soft: rgba(56, 189, 248, .12);
+  --accent-contrast: #061024;
+  --warn: #fca5a5;
+  --warn-soft: rgba(248, 113, 113, .12);
+  --radius: 18px;
+  --shadow: 0 10px 40px rgba(0, 0, 0, .45);
+  --font-display: var(--font);
+  --header-bg: rgba(7, 11, 26, .82);
+  --on-header: #e8edff;
+  --dot-a: #34d399;
+  --dot-b: #fbbf24;
+  --dot-c: #64748b;
+  color-scheme: dark;
+}
+[data-theme="styleA"] body {
+  background-image:
+    radial-gradient(900px 600px at 78% 8%, rgba(99, 102, 241, .24), transparent 62%),
+    radial-gradient(760px 520px at 8% 32%, rgba(34, 211, 238, .13), transparent 60%),
+    radial-gradient(700px 700px at 50% 100%, rgba(167, 139, 250, .12), transparent 65%),
+    linear-gradient(180deg, #070b1a, #0a0f24 60%, #070b1a);
+  background-attachment: fixed;
+}
+[data-theme="styleA"] .site-header { box-shadow: 0 1px 0 rgba(129, 140, 248, .18); }
+[data-theme="styleA"] .brand-mark { box-shadow: 0 0 24px rgba(56, 189, 248, .5); }
+[data-theme="styleA"] .hero h1 {
+  background: linear-gradient(100deg, #ffffff 10%, #7dd3fc 55%, #c4b5fd 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+[data-theme="styleA"] .stat b { text-shadow: 0 0 18px rgba(56, 189, 248, .55); }
+[data-theme="styleA"] .card {
+  background: linear-gradient(160deg, rgba(30, 41, 79, .75), rgba(15, 23, 48, .78));
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+[data-theme="styleA"] .card:hover { box-shadow: 0 0 0 1px rgba(56, 189, 248, .45), 0 16px 44px rgba(56, 189, 248, .18); }
+[data-theme="styleA"] .section-index { box-shadow: 0 0 14px rgba(56, 189, 248, .35); }
+[data-theme="styleA"] th { background: rgba(30, 41, 79, .8); }
+[data-theme="styleA"] .site-footer { background: rgba(4, 7, 18, .8); }
+[data-theme="styleA"] .globe-core { filter: url(#glow) drop-shadow(0 0 22px rgba(56, 189, 248, .55)); }
+
+/* ========== B · 丝路东方典籍 ========== */
+[data-theme="styleB"] {
+  --bg: #f6efe1;
+  --surface: #fffaf0;
+  --surface-2: #f0e4cd;
+  --border: #d9c8a6;
+  --text: #2b2118;
+  --muted: #7a6a52;
+  --accent: #a51c1c;
+  --accent-2: #b8860b;
+  --accent-soft: #f7e9d2;
+  --accent-contrast: #fff8ec;
+  --warn: #9a3412;
+  --warn-soft: #fbe6d4;
+  --radius: 10px;
+  --shadow: 0 6px 22px rgba(90, 60, 20, .1);
+  --font-display: "Songti SC", "SimSun", "Noto Serif SC", Georgia, serif;
+  --header-bg: rgba(255, 250, 240, .95);
+  --on-header: #2b2118;
+  --dot-a: #a51c1c;
+  --dot-b: #b8860b;
+  --dot-c: #a89880;
+  color-scheme: light;
+}
+[data-theme="styleB"] body {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(181, 134, 11, .07) 0 2px, transparent 2px),
+    radial-gradient(circle at 88% 72%, rgba(165, 28, 28, .05) 0 2px, transparent 2px),
+    linear-gradient(180deg, #f8f1e4, #f2e7d3);
+  background-size: 34px 34px, 42px 42px, auto;
+  background-attachment: fixed;
+}
+[data-theme="styleB"] .brand-mark { border-radius: 8px; background: linear-gradient(135deg, #a51c1c, #7f1d1d); }
+[data-theme="styleB"] .hero h1 { color: #7f1d1d; letter-spacing: .02em; }
+[data-theme="styleB"] .hero .eyebrow { border-radius: 4px; background: #a51c1c; color: #fff8ec; }
+[data-theme="styleB"] .section h2::after {
+  content: ""; display: block; width: 72px; height: 3px; margin-top: 10px;
+  background: linear-gradient(90deg, #a51c1c, #b8860b, transparent);
+}
+[data-theme="styleB"] .section-index { border-radius: 4px; border-width: 2px; }
+[data-theme="styleB"] .card { border-top: 3px solid #b8860b; }
+[data-theme="styleB"] .card .tag { background: #a51c1c; color: #fff8ec; border-radius: 3px; }
+[data-theme="styleB"] .stat { border-top: 3px solid #a51c1c; }
+[data-theme="styleB"] .stat b { color: #7f1d1d; }
+[data-theme="styleB"] .btn-primary { border-radius: 6px; background: #a51c1c; }
+[data-theme="styleB"] .btn-secondary { border-radius: 6px; }
+[data-theme="styleB"] .site-footer { background: #efe2c9; border-top: 3px solid #a51c1c; }
+[data-theme="styleB"] .principle {
+  display: inline-block; padding: 8px 16px; border: 2px solid #a51c1c; border-radius: 4px; color: #7f1d1d;
+}
+[data-theme="styleB"] .doctrine-line { color: #7f1d1d; }
+[data-theme="styleB"] .globe-core { filter: url(#glow) sepia(.3); }
+
+/* ========== C · 极光清新自然 ========== */
+[data-theme="styleC"] {
+  --bg: #f0faf9;
+  --surface: #ffffff;
+  --surface-2: #e6f5f2;
+  --border: #c4e5df;
+  --text: #14332f;
+  --muted: #5c7a75;
+  --accent: #0d9488;
+  --accent-2: #0284c7;
+  --accent-soft: #d7f2ec;
+  --accent-contrast: #ffffff;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --radius: 22px;
+  --shadow: 0 12px 40px rgba(13, 148, 136, .12);
+  --font-display: var(--font);
+  --header-bg: rgba(255, 255, 255, .86);
+  --on-header: #14332f;
+  --dot-a: #10b981;
+  --dot-b: #38bdf8;
+  --dot-c: #94a3b8;
+  color-scheme: light;
+}
+[data-theme="styleC"] body {
+  background-image:
+    radial-gradient(760px 520px at 85% 5%, rgba(56, 189, 248, .18), transparent 60%),
+    radial-gradient(700px 600px at 5% 45%, rgba(16, 185, 129, .15), transparent 62%),
+    radial-gradient(800px 500px at 55% 100%, rgba(2, 132, 199, .12), transparent 60%),
+    linear-gradient(180deg, #f2fbfa, #eaf6f4);
+  background-attachment: fixed;
+}
+[data-theme="styleC"] .brand-mark { border-radius: 50% 50% 50% 16px; background: linear-gradient(135deg, #0d9488, #38bdf8); }
+[data-theme="styleC"] .hero h1 { color: #0f766e; }
+[data-theme="styleC"] .hero .eyebrow { background: linear-gradient(90deg, #0d9488, #38bdf8); color: #fff; }
+[data-theme="styleC"] .card { box-shadow: 0 10px 34px rgba(13, 148, 136, .1), inset 0 1px 0 rgba(255,255,255,.7); }
+[data-theme="styleC"] .card:hover { box-shadow: 0 18px 46px rgba(13, 148, 136, .2); }
+[data-theme="styleC"] .stat { border-radius: 18px; }
+[data-theme="styleC"] .section-index { background: linear-gradient(135deg, #0d9488, #38bdf8); color: #fff; border-color: transparent; }
+[data-theme="styleC"] .btn-primary { background: linear-gradient(135deg, #0d9488, #0284c7); border-color: transparent; }
+[data-theme="styleC"] .asset-node { border-radius: 18px; }
+[data-theme="styleC"] .step-list > li::before { border-radius: 10px; background: linear-gradient(135deg, #0d9488, #38bdf8); }
+[data-theme="styleC"] th { background: #e6f5f2; }
+[data-theme="styleC"] .site-footer { background: rgba(230, 245, 242, .7); }
+[data-theme="styleC"] .principle { color: #0f766e; }
+[data-theme="styleC"] .globe-core { filter: url(#glow) hue-rotate(20deg); }
+
+/* ---------- 风格专属小修饰 ---------- */
+[data-theme="styleA"] .style-chip.active,
+[data-theme="styleB"] .style-chip.active,
+[data-theme="styleC"] .style-chip.active { box-shadow: 0 0 0 2px var(--accent), 0 6px 18px rgba(0,0,0,.15); }
+
+/* 主题切换时的平滑过渡 */
+body, .card, .stat, .callout, .step-list > li, .site-header, .site-footer { transition: background .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease; }
+
+/* portable edition note */
+.portable-note{margin-top:14px;font-size:12px;line-height:1.6;opacity:.72;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">E</span>
+    <span>
+      <strong data-i18n="brandTitle">EACO 全球百国百城算力网络</strong>
+      <small data-i18n="brandSub">Earth's Best Coin · AI + RWA + Web3 · 地球村</small>
+    </span>
+  </div>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="#overview" data-i18n="navOverview">概览</a>
+    <a href="#methods" data-i18n="navMethods">连接方式</a>
+    <a href="#economy" data-i18n="navEconomy">稳定机制</a>
+    <a href="#aitoken" data-i18n="navAiToken">AI TOKEN</a>
+    <a href="#proposal" data-i18n="navProposal">DAO 提案</a>
+    <a href="#steps" data-i18n="navSteps">部署步骤</a>
+    <a href="#cities" data-i18n="navCities">百国百城</a>
+    <a href="#faq" data-i18n="navFaq">百问百答</a>
+    <a href="#converter" data-i18n="navConverter">换算器</a>
+  </nav>
+  <div class="controls">
+    <label><span data-i18n="ctrlTheme">风格</span>
+      <select id="themeSelect" aria-label="界面风格">
+        <option value="styleA">星际 · 深空科技</option>
+        <option value="styleB">丝路 · 东方典籍</option>
+        <option value="styleC">极光 · 清新自然</option>
+      </select>
+    </label>
+    <label><span data-i18n="ctrlLang">语言</span>
+      <select id="langSelect" aria-label="界面语言"></select>
+    </label>
+    <label><span data-i18n="ctrlCurrency">货币</span>
+      <select id="currencySelect" aria-label="计价货币"></select>
+    </label>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. 概览 -->
+  <section id="overview" class="section hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow">分布式算力 · 地球村 · 100 国 100 城</p>
+        <h1 data-i18n="heroTitle">在 100 个国家部署算力，用 EACO Web3 连接</h1>
+        <p class="lead" data-i18n="heroLead">把每一座城市变成算力节点，把每一次贡献变成可审计的价值。连接方式、稳定机制、DAO 提案、部署步骤、百城清单与百问百答，构成完整闭环。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#methods" data-i18n="heroBtnExplore">探索连接方式</a>
+          <a class="btn btn-secondary" href="#cities" data-i18n="heroBtnCities">浏览百国百城</a>
+        </div>
+        <div class="hero-style-picker" role="group" aria-label="页面风格">
+          <button type="button" class="style-chip" data-theme-btn="styleA"><span class="dot dot-a"></span><span data-i18n="styleNameA">星际</span></button>
+          <button type="button" class="style-chip" data-theme-btn="styleB"><span class="dot dot-b"></span><span data-i18n="styleNameB">丝路</span></button>
+          <button type="button" class="style-chip" data-theme-btn="styleC"><span class="dot dot-c"></span><span data-i18n="styleNameC">极光</span></button>
+        </div>
+        <div class="stat-grid" id="statGrid" aria-label="概览数据"></div>
+        <p class="notice" data-i18n="frameworkNotice">提示：所有涉及分配数量的口径均标注“待澄清”；未接入实时行情与汇率源前，页面不展示任何价格或收益数据。</p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="globe-wrap">
+          <svg class="globe" viewBox="0 0 520 520" role="img" aria-label="地球村算力网络示意图">
+            <defs>
+              <radialGradient id="globeGrad" cx="38%" cy="32%" r="70%">
+                <stop offset="0%" stop-color="var(--g1)"/>
+                <stop offset="55%" stop-color="var(--g2)"/>
+                <stop offset="100%" stop-color="var(--g3)"/>
+              </radialGradient>
+              <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="var(--g1)"/>
+                <stop offset="100%" stop-color="var(--g4)"/>
+              </linearGradient>
+              <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="7" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <circle cx="260" cy="260" r="238" class="orbit orbit-1"/>
+            <circle cx="260" cy="260" r="196" class="orbit orbit-2"/>
+            <circle cx="260" cy="260" r="150" class="orbit orbit-3"/>
+            <ellipse cx="260" cy="260" rx="238" ry="84" class="orbit-tilt" transform="rotate(-24 260 260)"/>
+            <ellipse cx="260" cy="260" rx="238" ry="84" class="orbit-tilt" transform="rotate(34 260 260)"/>
+            <circle cx="260" cy="260" r="112" fill="url(#globeGrad)" class="globe-core"/>
+            <ellipse cx="260" cy="260" rx="112" ry="38" class="globe-line"/>
+            <ellipse cx="260" cy="260" rx="112" ry="78" class="globe-line"/>
+            <ellipse cx="260" cy="260" rx="38" ry="112" class="globe-line"/>
+            <path d="M175 210 Q210 185 248 205 T330 224 M180 285 Q225 265 262 292 T338 278 M214 168 Q236 214 220 262 T244 350 M292 172 Q276 224 298 268 T286 348"
+                  class="globe-land"/>
+            <g class="nodes">
+              <circle cx="260" cy="22" r="6" class="node node-a"/>
+              <circle cx="456" cy="260" r="5" class="node node-b"/>
+              <circle cx="260" cy="498" r="6" class="node node-a"/>
+              <circle cx="64" cy="260" r="5" class="node node-b"/>
+              <circle cx="398" cy="122" r="4" class="node node-c"/>
+              <circle cx="122" cy="398" r="4" class="node node-c"/>
+              <circle cx="398" cy="398" r="4" class="node node-c"/>
+              <circle cx="122" cy="122" r="4" class="node node-c"/>
+            </g>
+            <g class="arcs">
+              <path d="M260 22 Q398 96 456 260" class="link-arc"/>
+              <path d="M456 260 Q398 424 260 498" class="link-arc"/>
+              <path d="M260 498 Q122 424 64 260" class="link-arc"/>
+              <path d="M64 260 Q122 96 260 22" class="link-arc"/>
+              <path d="M122 122 Q260 60 398 122" class="link-arc"/>
+              <path d="M122 398 Q260 460 398 398" class="link-arc"/>
+            </g>
+            <circle cx="260" cy="260" r="6" class="pulseCore"/>
+          </svg>
+          <div class="globe-badge badge-top"><span data-i18n="badgeCountries">100 国</span></div>
+          <div class="globe-badge badge-right"><span data-i18n="badgeCities">100 城</span></div>
+          <div class="globe-badge badge-bottom"><span data-i18n="badgeWeb3">EACO Web3</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="village-panel" id="villagePanel">
+      <div class="village-head">
+        <h3 data-i18n="villageTitle">地球村节点图谱</h3>
+        <p data-i18n="villageIntro">每个光点代表一座代表城市，颜色对应友好度定性分级；悬停查看明细。</p>
+      </div>
+      <div class="village-map" id="villageMap" aria-label="百城节点图谱"></div>
+      <div class="village-legend">
+        <span><i class="legend-dot tier-a"></i><span data-i18n="legendA">A · 高</span></span>
+        <span><i class="legend-dot tier-b"></i><span data-i18n="legendB">B · 中</span></span>
+        <span><i class="legend-dot tier-c"></i><span data-i18n="legendC">C · 观察</span></span>
+        <output id="villageHover" aria-live="polite"></output>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 连接方式 -->
+  <section id="methods" class="section">
+    <div class="section-head">
+      <span class="section-index">01</span>
+      <h2 data-i18n="methodsTitle">一、100 个国家部署算力的连接方式</h2>
+    </div>
+    <p data-i18n="methodsIntro">以下为架构层方式，按“接入—确权—调度—结算—治理”分层，均为框架性方案，落地前需逐国完成合规与技术评估。</p>
+    <div class="card-grid" id="methodGrid"></div>
+  </section>
+
+  <!-- 3. 稳定机制 -->
+  <section id="economy" class="section">
+    <div class="section-head">
+      <span class="section-index">02</span>
+      <h2 data-i18n="economyTitle">二、EACO + USDT/USDC + eCNH + SOL 稳定 AI 算力经济的方法</h2>
+    </div>
+    <p data-i18n="economyIntro">四类资产分工：稳定币计价、eCNH 本币结算、SOL 承载高性能清算、EACO 承担治理与激励。下列方法不承诺收益，参数须经 DAO 与合规审查后确定。</p>
+    <div class="asset-flow" aria-label="四类资产分工">
+      <div class="asset-node"><strong>USDT/USDC</strong><span data-i18n="assetPricing">计价锚</span></div>
+      <span class="asset-arrow">→</span>
+      <div class="asset-node"><strong>eCNH</strong><span data-i18n="assetSettle">本币结算</span></div>
+      <span class="asset-arrow">→</span>
+      <div class="asset-node"><strong>SOL</strong><span data-i18n="assetClear">高性能清算</span></div>
+      <span class="asset-arrow">→</span>
+      <div class="asset-node"><strong>EACO</strong><span data-i18n="assetGovern">治理与激励</span></div>
+    </div>
+    <div class="card-grid" id="economyGrid"></div>
+    <div class="callout">
+      <strong data-i18n="tokenNoteTitle">代币口径（必须逐字一致）</strong>
+      <ul>
+        <li>EACO：Solana SPL Token（经典 SPL）；<span data-i18n="tokenCaEaco">EACO CA（SPL Token）</span> <code data-ca-slot="EACO">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</code></li>
+        <li>eCNH：Solana SPL Token-2022；<span data-i18n="tokenCaEcnh">eCNH CA（SPL Token-2022）</span> <code data-ca-slot="ECNH">7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5</code>；<span data-i18n="tokenNoteEcnh">与 EACO 的代币程序不同，不可混用</span></li>
+        <li>USDT / USDC：Solana SPL Token（稳定币，以各发行方链上合约为准）</li>
+        <li>SOL：Solana 原生资产，用于 gas 与高性能结算</li>
+      </ul>
+      <p class="warn" data-i18n="caWarning">认准合约地址，谨防假币。</p>
+    </div>
+  </section>
+
+  <!-- 4. AI TOKEN 与算力计算单位 -->
+  <section id="aitoken" class="section">
+    <div class="section-head">
+      <span class="section-index">03</span>
+      <h2 data-i18n="aiTokenTitle">EACO 作为 AI TOKEN 的方式 + 百国百城算力计算单位</h2>
+    </div>
+    <p data-i18n="aiTokenIntro">EACO 不承担计价锚职能；其价值在于治理权、贡献计量与生态激励。算力侧采用统一计算单位，把 100 国异构硬件归一化为可比较、可结算、可审计的产出。</p>
+
+    <h3 data-i18n="aiRolesTitle">A. EACO 作为 AI TOKEN 的 10 种方式</h3>
+    <div class="card-grid" id="aiRoleGrid"></div>
+
+    <h3 data-i18n="unitTitle">B. 百国百城算力计算单位（五层归一）</h3>
+    <p data-i18n="unitIntro">从物理算力到治理权重逐层抽象。单位名称为框架建议，正式命名须经 DAO 治理确认。</p>
+    <div class="unit-ladder" id="unitLadder" aria-label="算力单位五层归一"></div>
+    <div class="table-wrap">
+      <table id="unitTable">
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="thLayer">层级</th>
+            <th scope="col" data-i18n="thUnit">单位</th>
+            <th scope="col" data-i18n="thFormula">定义 / 公式</th>
+            <th scope="col" data-i18n="thUse">用途</th>
+          </tr>
+        </thead>
+        <tbody id="unitTableBody"></tbody>
+      </table>
+    </div>
+
+    <h3 data-i18n="combineTitle">C. 两者如何结合（闭环）</h3>
+    <ol class="step-list" id="combineList"></ol>
+    <div class="callout">
+      <strong data-i18n="combineNoteTitle">口径提醒</strong>
+      <p data-i18n="combineNoteBody">EACO 不直接计价、不承诺收益、不作为稳定币；计价用 USDT/USDC，本币结算用 eCNH（SPL Token-2022），清算用 SOL。算力单位的系数与参数均标注“待治理确认”。</p>
+      <p class="warn" data-i18n="caWarning">认准合约地址，谨防假币。</p>
+    </div>
+  </section>
+
+  <!-- 5. DAO 治理提案 -->
+  <section id="proposal" class="section">
+    <div class="section-head">
+      <span class="section-index">04</span>
+      <h2 data-i18n="proposalTitle">全球算力 DAO 治理提案（草稿框架）</h2>
+    </div>
+    <p data-i18n="proposalIntro">按五段模板起草：Summary / Motivation / Specification / Risks / Vote。预算科目与具体数量口径存在重叠，统一标注“待澄清”，不自行取数。</p>
+    <div class="proposal-grid" id="proposalGrid"></div>
+    <div class="callout">
+      <strong data-i18n="proposalCompliance">合规审查结论（待补）</strong>
+      <p data-i18n="proposalComplianceBody">需在逐国开展：数据跨境、加密资产监管、AI 算力出口管制、能源与环保许可、税务与反洗钱审查。本框架不构成法律或投资建议。</p>
+    </div>
+  </section>
+
+  <!-- 6. 部署步骤 -->
+  <section id="steps" class="section">
+    <div class="section-head">
+      <span class="section-index">05</span>
+      <h2 data-i18n="stepsTitle">EACO 全球百国百城算力部署的具体步骤</h2>
+    </div>
+    <p data-i18n="stepsIntro">从 0 到 100 国的分阶段执行清单，每一步都设置可验收产出，避免“只有概念、没有闭环”。</p>
+    <ol class="step-list" id="stepList"></ol>
+  </section>
+
+  <!-- 7. 百国百城 -->
+  <section id="cities" class="section">
+    <div class="section-head">
+      <span class="section-index">06</span>
+      <h2 data-i18n="citiesTitle">对华语华夏文化友好的 100 个国家与 100 座城市</h2>
+    </div>
+    <p data-i18n="citiesIntro">按国家列出代表城市，共 100 国 / 100 城。分级为编辑性定性判断（依据华人社群、华语教育与人文交流的公开可见度），非官方排名，需逐项核实。</p>
+    <div class="filters">
+      <label><span data-i18n="filterSearch">搜索</span>
+        <input id="citySearch" type="search" data-i18n-ph="searchPlaceholder" placeholder="国家 / 城市 / 语言">
+      </label>
+      <label><span data-i18n="filterRegion">区域</span>
+        <select id="regionFilter"><option value="all" data-i18n="allRegions">全部</option></select>
+      </label>
+      <label><span data-i18n="filterTier">友好度</span>
+        <select id="tierFilter"><option value="all" data-i18n="allTiers">全部</option></select>
+      </label>
+      <button type="button" class="btn btn-ghost" id="exportCsv" data-i18n="exportCsv">导出 CSV</button>
+      <output id="cityCount" aria-live="polite"></output>
+    </div>
+    <div class="table-wrap">
+      <table id="cityTable">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col" data-i18n="thCountry">国家 / 地区</th>
+            <th scope="col" data-i18n="thCity">代表城市</th>
+            <th scope="col" data-i18n="thRegion">区域</th>
+            <th scope="col" data-i18n="thLang">主要语言</th>
+            <th scope="col" data-i18n="thCurrency">法定货币</th>
+            <th scope="col" data-i18n="thTier">友好度（定性）</th>
+          </tr>
+        </thead>
+        <tbody id="cityTableBody"></tbody>
+      </table>
+    </div>
+    <p class="empty-state" id="cityEmpty" hidden data-i18n="emptyResult">没有匹配的结果，请调整筛选条件。</p>
+    <p class="notice" data-i18n="citiesNotice">说明：中国香港、中国澳门、中国台湾均以中国境内城市节点呈现，不作为独立国家列出；上表“国家 / 地区”列中的主权国家共 100 个，代表城市共 100 座。</p>
+  </section>
+
+  <!-- 8. 百问百答 -->
+  <section id="faq" class="section">
+    <div class="section-head">
+      <span class="section-index">07</span>
+      <h2 data-i18n="faqTitle">通过 EACO 部署算力的 100 个常见问答</h2>
+    </div>
+    <p data-i18n="faqIntro">按 10 类主题各 10 问组织。点击问题展开；内容为框架性说明，不含收益承诺。</p>
+    <div class="filters">
+      <label><span data-i18n="filterSearch">搜索</span>
+        <input id="faqSearch" type="search" data-i18n-ph="faqPlaceholder" placeholder="搜索问题关键词">
+      </label>
+      <label><span data-i18n="filterCategory">分类</span>
+        <select id="faqFilter"><option value="all" data-i18n="allCategories">全部分类</option></select>
+      </label>
+      <button type="button" class="btn btn-ghost" id="faqToggle" data-i18n="faqExpandAll">全部展开</button>
+      <output id="faqCount" aria-live="polite"></output>
+    </div>
+    <div id="faqList" class="faq-list"></div>
+    <p class="empty-state" id="faqEmpty" hidden data-i18n="emptyResult">没有匹配的结果，请调整筛选条件。</p>
+  </section>
+
+  <!-- 9. 换算器 -->
+  <section id="converter" class="section">
+    <div class="section-head">
+      <span class="section-index">08</span>
+      <h2 data-i18n="converterTitle">货币兑换与算力计价框架</h2>
+    </div>
+    <p data-i18n="converterIntro">法币汇率在运行时从公开接口获取；若获取失败则明确提示，不显示任何硬编码或编造的汇率。代币价格由使用者自行输入，页面不提供行情数据。</p>
+    <div class="converter" id="converterBox">
+      <label><span data-i18n="convFrom">从</span>
+        <select id="convFrom"></select>
+      </label>
+      <button type="button" class="swap-btn" id="swapUnits" aria-label="交换单位" title="交换">⇄</button>
+      <label><span data-i18n="convAmount">数量</span>
+        <input id="convAmount" type="number" min="0" step="any" value="100">
+      </label>
+      <label><span data-i18n="convTo">到</span>
+        <select id="convTo"></select>
+      </label>
+      <button id="convButton" type="button" data-i18n="convButton">换算</button>
+      <output id="convResult" aria-live="polite"></output>
+    </div>
+    <div class="quick-pair" role="group" aria-label="常用换算对">
+      <span data-i18n="quickPairs">常用：</span>
+      <button type="button" data-pair="USD,CNY">USD → CNY</button>
+      <button type="button" data-pair="USDT,eCNH">USDT → eCNH</button>
+      <button type="button" data-pair="SOL,USD">SOL → USD</button>
+      <button type="button" data-pair="EACO,USDT">EACO → USDT</button>
+    </div>
+    <fieldset class="manual-price">
+      <legend data-i18n="manualPriceTitle">代币手动计价（由使用者输入，非行情数据）</legend>
+      <label>EACO <input id="priceEACO" type="number" min="0" step="any" placeholder="—"></label>
+      <label>USDT <input id="priceUSDT" type="number" min="0" step="any" placeholder="—"></label>
+      <label>USDC <input id="priceUSDC" type="number" min="0" step="any" placeholder="—"></label>
+      <label>eCNH（CA: <span data-ca-slot="ECNH">7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5</span>）<input id="priceECNH" type="number" min="0" step="any" placeholder="—"></label>
+      <label>SOL <input id="priceSOL" type="number" min="0" step="any" placeholder="—"></label>
+      <p class="notice" data-i18n="manualPriceNotice">未填写的价格不参与计算；页面不记录、不上报任何输入。</p>
+      <p class="warn" data-i18n="caWarning">认准合约地址，谨防假币。</p>
+    </fieldset>
+  </section>
+</main>
+
+<!-- 10. EACO 基本信息（置底） -->
+<footer id="eaco-info" class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <div>
+        <h2 data-i18n="footerTitle">EACO 基本信息</h2>
+        <p data-i18n="footerTagline">地球最好的 AI + RWA + Web3 代币</p>
+      </div>
+    </div>
+    <button type="button" class="btn btn-ghost" id="copyAllCa" data-i18n="copyAllCa">复制全部 CA</button>
+  </div>
+
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3 data-i18n="footerFacts">基础信息</h3>
+      <dl class="fact-list">
+        <dt data-i18n="factName">名称</dt>
+        <dd>Earth's Best Coin = EACO = E ｜ 中文：地球最好币</dd>
+        <dt data-i18n="factPosition">定位</dt>
+        <dd data-i18n="factPositionValue">Solana 链上「地球最好的 AI + RWA + Web3 代币」</dd>
+        <dt data-i18n="factSupply">总供应量</dt>
+        <dd>13.5 亿枚（1.35 billion）</dd>
+        <dt data-i18n="factLp">LP</dt>
+        <dd>10% 永久锁定（= 1.35 亿枚对应LP）</dd>
+      </dl>
+    </div>
+    <div class="footer-col">
+      <h3 data-i18n="footerContracts">合约地址</h3>
+      <dl class="fact-list">
+        <dt data-i18n="factCa">EACO 合约地址（SPL Token · Solana Mint）</dt>
+        <dd><code data-ca-slot="EACO">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</code> <button class="copy-ca" type="button" data-copy-ca="EACO" data-i18n="copyCa">复制</button></dd>
+        <dt data-i18n="factEcnhCa">eCNH 合约地址（SPL Token-2022）</dt>
+        <dd><code data-ca-slot="ECNH">7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5</code> <button class="copy-ca" type="button" data-copy-ca="ECNH" data-i18n="copyCa">复制</button></dd>
+      </dl>
+      <p class="warn" data-i18n="caWarning">认准合约地址，谨防假币。</p>
+    </div>
+    <div class="footer-col">
+      <h3 data-i18n="footerLinks">链接</h3>
+      <ul class="link-list">
+        <li><a href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener">官网 · earths-best-coin</a></li>
+        <li><a href="https://ucoinGroup.github.io/eacoSWAP/" target="_blank" rel="noopener">eacoSWAP</a></li>
+        <li><a href="https://github.com/ucoingroup/eacoagent" target="_blank" rel="noopener">eacoagent (GitHub)</a></li>
+        <li><a href="https://discord.gg/bWCDME9Pkc" target="_blank" rel="noopener">Discord 社区</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-doctrine">
+    <h3 data-i18n="fourTitle">四要素（等号必写全）</h3>
+    <p class="doctrine-line">EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization</p>
+    <p class="doctrine-line">EACO = 正能量 × 积极态度 × 全球协作 × 持续优化</p>
+    <p data-i18n="fourAlt">另有等价表述（早期资料）：Energy × Attitude × Cooperation × Optimization，缩写同为 EACO，可互为解释，不可当作两个不同概念。</p>
+
+    <h3 data-i18n="goalsTitle">核心目标（五条，原样保留）</h3>
+    <ol class="goals">
+      <li>提升个体认知</li>
+      <li>提升组织效率</li>
+      <li>推动社会文明进步</li>
+      <li>促进地球可持续发展</li>
+      <li>融合 100 个认知模型</li>
+    </ol>
+    <p class="principle" data-i18n="principle">最高原则：一切文明为人类文明服务，包括 EACO。</p>
+  </div>
+
+  <p class="portable-note">PORTABLE EDITION · 单文件便携版：样式与脚本已全部内嵌，无外部资源依赖，可离线打开；实时汇率需联网获取。</p>
+  <p class="disclaimer" data-i18n="disclaimer">免责声明：本页内容不构成投资建议；加密资产波动剧烈；请自行核实合约地址与当地合规要求。不含价格预测、收益承诺与募资承诺。</p>
+  <p class="pending" data-i18n="pendingNote">待澄清口径：LP 10% 永久锁定（1.35 亿枚对应LP）与早期生态资料中的流动性 200M、DAO 基金 250M、城市配额 700M、未来城市 200M、未分配储备 650M 存在统计口径重叠；涉及分配类计算前须先确认口径，不得自行取数。</p>
+</footer>
+
+<button type="button" class="back-to-top" id="backToTop" aria-label="返回顶部" title="返回顶部">↑</button>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* === js/data.js (inlined) === */
+/* EACO Global Compute · 结构化数据（框架版）
+ * 口径纪律：
+ * 1) 分配数量存在口径冲突，统一标注“待澄清”，不自行取数；
+ * 2) 代币类型：EACO = Solana SPL Token；eCNH = Solana SPL Token-2022；
+ * 3) 不提供价格、收益预测；不展示硬编码汇率；
+ * 4) 每次展示 CA 均提示“认准合约地址，谨防假币”。
+ */
+(function (global) {
+  'use strict';
+
+  /* ---------------- 合约地址（逐字复制，不得改大小写） ---------------- */
+  const CA = {
+    EACO: 'DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH',
+    ECNH: '7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5'
+  };
+
+  /* ---------------- 概览数据 ---------------- */
+  const STATS = [
+    { value: '100', label: '目标国家 / 地区节点' },
+    { value: '100', label: '代表城市算力枢纽' },
+    { value: '10 类', label: 'Web3 连接与结算方式' },
+    { value: '100 条', label: '部署常见问答' },
+    { value: '5 段式', label: 'DAO 治理提案模板' }
+  ];
+
+  /* ---------------- 100 国算力连接方式 ---------------- */
+  const METHODS = [
+    {
+      tag: '01 · 身份层',
+      title: '钱包 DID + 节点身份绑定',
+      body: '以 Solana 钱包作为节点身份根，绑定设备指纹与地理位置声明，形成可验证但可选择性披露的节点 DID。',
+      points: ['一套钱包对应一个节点身份', '地理位置由多源证明交叉校验', '隐私数据不上链，仅上链承诺哈希']
+    },
+    {
+      tag: '02 · 接入层',
+      title: '轻量边缘节点（Edge Node）',
+      body: '在个人设备、迷你主机、NAS 上部署轻量代理，贡献闲置 CPU/GPU 算力，适合 100 国的低门槛铺开。',
+      points: ['安装包小于 50MB（目标）', '按任务切片调度', '离线自动退出，不惩罚网络波动']
+    },
+    {
+      tag: '03 · 接入层',
+      title: '城市算力枢纽（City Hub）',
+      body: '每座代表城市设一个区域聚合节点，汇聚周边边缘算力，承担任务分发、计量与本地结算。',
+      points: ['一城一枢纽，双层拓扑', '本地语言与货币适配', '枢纽由 DAO 治理，不得单点控制']
+    },
+    {
+      tag: '04 · 计量层',
+      title: 'PoUW 有用工作量证明',
+      body: '把算力贡献绑定到真实 AI 任务（推理、渲染、数据清洗），以有效产出而非空转哈希作为计量依据。',
+      points: ['任务结果多方校验', '拒绝重复与无效计算', '计量记录上链可审计']
+    },
+    {
+      tag: '05 · 确权层',
+      title: 'RWA 设备资产上链',
+      body: '把服务器、GPU、机柜与能源合约映射为链上 RWA 凭证，明确权属、折旧与收益分配边界。',
+      points: ['设备序列号与链上凭证绑定', '折旧规则由治理决定', '权属争议走仲裁流程']
+    },
+    {
+      tag: '06 · 调度层',
+      title: 'DAO 任务市场与配额',
+      body: '任务需求方发布算力订单，节点按信誉、时延、价格竞价；城市配额作为治理参数，具体数量待澄清。',
+      points: ['公开订单簿', '信誉分影响中单率', '城市配额口径待澄清']
+    },
+    {
+      tag: '07 · 结算层',
+      title: '稳定币 + eCNH 双轨清算',
+      body: 'USDT/USDC 承担跨境硬通货计价，eCNH（SPL Token-2022）承担本币侧记账与结算，SOL 承担高性能清算。',
+      points: ['EACO 不直接充当计价锚', '清算与治理职责分离', '汇率来源运行时获取']
+    },
+    {
+      tag: '08 · 治理层',
+      title: 'EACO 治理与激励',
+      body: 'EACO（SPL Token）用于提案投票、节点信誉加权与生态激励，不承担稳定币职能。',
+      points: ['投票快照与资格明确', '激励参数经治理确定', '不承诺收益与回购']
+    },
+    {
+      tag: '09 · 跨链层',
+      title: '区域链桥与多链结算',
+      body: '在合规允许的地区，通过受审计的跨链桥连接其他公链与本地支付网络，扩展结算半径。',
+      points: ['桥接合约须审计', '限额与风控参数治理化', '优先使用 Solana 原生结算']
+    },
+    {
+      tag: '10 · 合规层',
+      title: '本地实体与合规沙盒',
+      body: '每个国家节点对应当地法律实体或合作方，完成数据跨境、税务与加密监管评估后再上线。',
+      points: ['合规前置，未通过不部署', '数据本地化优先', '定期复审与退出机制']
+    }
+  ];
+
+  /* ---------------- 稳定 AI 算力经济的方法 ---------------- */
+  const ECONOMY = [
+    {
+      tag: '方法 01',
+      title: '稳定币计价锚',
+      body: '算力服务以 USDT/USDC 报价，形成相对稳定的计价单位，避免用治理代币直接计价带来的波动。'
+    },
+    {
+      tag: '方法 02',
+      title: 'eCNH 本币结算轨',
+      body: 'eCNH 为 SPL Token-2022，用于华语圈节点的本币侧记账与结算；其发行与储备口径需另行确认。'
+    },
+    {
+      tag: '方法 03',
+      title: 'SOL 高性能清算',
+      body: '利用 Solana 高吞吐、低费用的特性，承载高频小额算力结算与任务状态更新。'
+    },
+    {
+      tag: '方法 04',
+      title: 'EACO 治理与激励分离',
+      body: 'EACO 仅用于治理、信誉与激励，不充当价值锚；把“治理权”与“计价权”分开以降低系统性风险。'
+    },
+    {
+      tag: '方法 05',
+      title: '四资产兑换回路',
+      body: '建立 EACO ↔ SOL ↔ USDT/USDC ↔ eCNH 的可审计兑换回路，汇率在运行时从公开数据源获取。'
+    },
+    {
+      tag: '方法 06',
+      title: '算力代币化凭证',
+      body: '把预付费算力发行成可转让凭证，凭证以稳定币背书，节点交付算力后销毁凭证完成闭环。'
+    },
+    {
+      tag: '方法 07',
+      title: '动态稳定调节池',
+      body: '设置调节池吸收短期供需冲击；池的规则与参数由 DAO 治理，具体规模待澄清。'
+    },
+    {
+      tag: '方法 08',
+      title: '地域购买力系数',
+      body: '按地区引入购买力调整系数，使 100 国节点的实际收益与本地成本匹配，系数由治理定期复审。'
+    },
+    {
+      tag: '方法 09',
+      title: '链上金库透明化',
+      body: '结算与调节池资金进入多签金库，链上可查，定期出具审计报告。'
+    },
+    {
+      tag: '方法 10',
+      title: '合规与反洗钱网关',
+      body: '兑换入口接入 KYC/AML 与地区限制，禁止在监管不明确地区提供兑换服务。'
+    }
+  ];
+
+  /* ---------------- EACO 作为 AI TOKEN 的 10 种方式 ---------------- */
+  const AI_ROLES = [
+    { tag: '方式 01', title: '治理权凭证', body: 'EACO 作为 DAO 投票权载体，决定算力单位参数、城市配额、地域系数与预算科目；不产生收益权。' },
+    { tag: '方式 02', title: '算力贡献激励', body: '按节点的有效算力单位（ECU）与校验通过率分配生态激励，激励对象为实际交付算力的节点。' },
+    { tag: '方式 03', title: '节点信誉质押', body: '节点以 EACO 质押作为服务质量保证金，违约或合谋按治理规则扣减；质押不承诺回报。' },
+    { tag: '方式 04', title: '数据贡献凭证', body: '高质量训练数据、标注与清洗贡献经校验后记为贡献凭证，作为治理权重与激励依据。' },
+    { tag: '方式 05', title: '模型与 Agent 激励', body: '开源模型、AI Agent 与工具贡献者按调用量与评测结果获得生态激励，走同一治理流程。' },
+    { tag: '方式 06', title: 'RWA 治理映射', body: 'GPU、机柜与能源合约映射为 RWA 凭证后，其治理权由 EACO 持有者共同行使。' },
+    { tag: '方式 07', title: 'AI Agent 服务入口', body: 'Agent 调用网络算力时以 EACO 完成身份与权限验证，实际计价仍使用稳定币。' },
+    { tag: '方式 08', title: '城市枢纽授权', body: '城市枢纽的准入与退出由 EACO 持有人投票决定，避免单点控制与中心化运维。' },
+    { tag: '方式 09', title: '生态公共物品资助', body: '多语言包、审计工具与合规矩阵等公共物品由 DAO 用 EACO 科目资助，支出接受链上审计。' },
+    { tag: '方式 10', title: '社区身份与声誉', body: 'EACO 持有记录与贡献历史共同构成社区声誉，用于治理参与与任务优先级，不构成资产收益。' }
+  ];
+
+  /* ---------------- 算力计算单位（五层归一） ---------------- */
+  const COMPUTE_UNITS = [
+    { layer: 'L0 · 物理层', unit: 'PHU（Physical Hardware Unit）', formula: 'FLOPS / TOPS、显存容量、带宽、能耗的硬件画像', use: '节点上报原始能力，仅描述硬件，不参与结算' },
+    { layer: 'L1 · 有效层', unit: 'EPU（Effective Power Unit）', formula: 'PHU × 任务匹配系数 × 在线率 × 校验通过率', use: '城市枢纽归一化，消除异构硬件与地域差异' },
+    { layer: 'L2 · 服务层', unit: 'ECU（EACO Compute Unit）', formula: 'EPU × 有效服务时长（算力 × 时间）', use: '任务市场统一下单单位，PoUW 计量产出' },
+    { layer: 'L3 · 结算层', unit: 'CC（Compute Credit）', formula: 'ECU × 地域购买力系数 × 稳定币汇率', use: '以 USDT/USDC 计价、eCNH 本币结算、SOL 清算' },
+    { layer: 'L4 · 治理层', unit: 'EACO 治理权重', formula: '质押量 × 声誉系数 × 累计有效 ECU 贡献', use: '投票与激励分配，不用于计价、不承诺收益' }
+  ];
+
+  /* ---------------- 两者结合闭环 ---------------- */
+  const COMBINE_STEPS = [
+    { title: '第 1 步 · 硬件上报', body: '节点向城市枢纽上报 L0 物理画像（算力、显存、带宽、能耗），由枢纽签名存证。', accept: '产出：节点硬件档案' },
+    { title: '第 2 步 · 枢纽归一', body: '枢纽按任务类型计算 L1 有效算力 EPU，过滤离线与低校验通过率的贡献。', accept: '产出：归一化 EPU 快照' },
+    { title: '第 3 步 · 任务下单', body: '需求方以 ECU 发布算力订单，市场按时延、声誉、地域合规约束撮合节点。', accept: '产出：ECU 订单与撮合记录' },
+    { title: '第 4 步 · PoUW 计量', body: '多节点交叉校验任务结果，通过后记入有效 ECU，重复与无效计算不计入。', accept: '产出：有效 ECU 计量哈希' },
+    { title: '第 5 步 · 双轨结算', body: '有效 ECU 按地域系数换算为 CC：USDT/USDC 计价、eCNH 本地结算、SOL 高性能清算。', accept: '产出：对账闭环记录' },
+    { title: '第 6 步 · 治理回流', body: '按 ECU 贡献与声誉更新 EACO 治理权重，节点参与参数投票与生态激励分配。', accept: '产出：治理快照与激励记录' },
+    { title: '第 7 步 · 地域平衡', body: '每半年复审购买力系数与城市配额，使 100 国节点的实际成本与收益匹配。', accept: '产出：系数复审提案' },
+    { title: '第 8 步 · 链上审计', body: '计量、结算与治理记录上链可查，金库多签并定期审计，防止单点篡改。', accept: '产出：审计报告' }
+  ];
+
+  /* ---------------- DAO 治理提案（五段式） ---------------- */
+  const PROPOSAL = [
+    {
+      title: 'Summary · 摘要',
+      body: '提案名称：EACO 全球百国百城算力网络启动提案。目标是在 100 个国家 / 100 座城市建立由 DAO 治理的边缘算力节点网络，采用 USDT/USDC、eCNH、SOL 完成结算，EACO 承担治理与激励。',
+      note: '支出科目：涉及 EACO 分配的部分挂“未分配储备 650M”科目，但该科目与其他早期分配项存在统计口径重叠，具体数量待澄清；单科目超过 5% 时须拆分多期。'
+    },
+    {
+      title: 'Motivation · 动机',
+      body: 'AI 算力需求全球化，但供给集中在少数地区。通过边缘节点与城市枢纽，可提升算力可及性、降低单点故障风险，并让本地社区参与价值创造。',
+      note: '最高原则：一切文明为人类文明服务，包括 EACO。'
+    },
+    {
+      title: 'Specification · 规格',
+      body: '1) 节点身份：Solana 钱包 DID；2) 计量：PoUW 有用工作量证明；3) 结算：USDT/USDC + eCNH + SOL；4) 治理：EACO 投票；5) 部署：分五期推进，每期验收后进入下一期。',
+      note: '城市配额、节点奖励、储备规模等数量参数均标注“待澄清”，本提案不自行取数。'
+    },
+    {
+      title: 'Risks · 风险',
+      body: '包括：加密资产价格波动、稳定币脱锚、eCNH 储备与发行口径未定、跨境数据与算力监管差异、节点离线与服务波动、跨链桥安全风险、治理攻击与合谋。',
+      note: '风险段不得省略；任何激励设计不得构成收益承诺或募资承诺。'
+    },
+    {
+      title: 'Vote · 投票',
+      body: '投票方式：链上快照投票。资格：快照时点持有 EACO 的钱包地址。快照时点：提案进入投票前 1 个区块高度（具体高度在投票公告中写明）。',
+      note: '通过门槛、投票周期与委托规则须在正式提案中另行明确；本框架不预设数值。'
+    }
+  ];
+
+  /* ---------------- 部署步骤 ---------------- */
+  const STEPS = [
+    { title: '第 0 步 · 口径确认', body: '确认 EACO 分配口径（LP 10% 永久锁定与早期生态分配的重叠部分），确认 eCNH 发行与储备口径。', accept: '产出：口径确认备忘录（待补）' },
+    { title: '第 1 步 · 合规地图', body: '按 100 国清单逐国评估数据跨境、加密监管、AI 算力出口限制与税务要求，分级为可部署 / 观察 / 禁止。', accept: '产出：国别合规矩阵' },
+    { title: '第 2 步 · 协议与合约', body: '完成节点注册、PoUW 计量、结算与治理合约开发，并进行第三方安全审计。', accept: '产出：审计报告 + 测试网地址' },
+    { title: '第 3 步 · 节点软件', body: '发布轻量边缘节点与城市枢纽软件，支持多语言安装向导。', accept: '产出：可安装版本 + 100 语安装文档框架' },
+    { title: '第 4 步 · 首批枢纽', body: '在华语文化友好度 A 级城市建立首批枢纽，验证结算与调度闭环。', accept: '产出：首批节点运行 30 天稳定性报告' },
+    { title: '第 5 步 · 结算回路', body: '接入 USDT/USDC 报价、eCNH 结算、SOL 清算，汇率运行时获取。', accept: '产出：对账闭环验证' },
+    { title: '第 6 步 · DAO 治理上线', body: '发布治理框架与投票流程，节点与代币持有人共同参与参数决策。', accept: '产出：首次治理投票记录' },
+    { title: '第 7 步 · 城市复制', body: '按区域分批复制到 100 城，复用枢纽模板并做本地化适配。', accept: '产出：城市上线清单' },
+    { title: '第 8 步 · 信誉与安全', body: '建立节点信誉、惩罚与申诉机制，定期演练跨链与清算故障。', accept: '产出：安全演练报告' },
+    { title: '第 9 步 · 审计与披露', body: '金库与结算定期审计并向社区披露，保持链上可验证。', accept: '产出：季度审计报告' },
+    { title: '第 10 步 · 持续复审', body: '每半年复审合规地图、购买力系数与城市配额，动态增删节点。', accept: '产出：半年度复审提案' }
+  ];
+
+  /* ---------------- 100 国 / 100 城数据 ----------------
+   * 字段：国名(中文/英文)、城市(中文/英文)、区域、主要语言、法定货币、友好度(编辑性定性标注)
+   * 友好度说明：基于华人社群、华语教育与人文交流的公开可见度做的定性标注，非官方排名，需核实。
+   * 中国香港、中国澳门、中国台湾均以中国境内城市节点呈现，不列为国家。
+   */
+  const CITY_DATA = [
+    ['中国', 'China', '上海', 'Shanghai', '东亚', '中文 zh-CN', 'CNY', 'A'],
+    ['新加坡', 'Singapore', '新加坡', 'Singapore', '东南亚', '英语/华语 en-SG', 'SGD', 'A'],
+    ['马来西亚', 'Malaysia', '吉隆坡', 'Kuala Lumpur', '东南亚', '马来语/华语 ms-MY', 'MYR', 'A'],
+    ['泰国', 'Thailand', '曼谷', 'Bangkok', '东南亚', '泰语 th-TH', 'THB', 'A'],
+    ['越南', 'Vietnam', '胡志明市', 'Ho Chi Minh City', '东南亚', '越南语 vi-VN', 'VND', 'A'],
+    ['印度尼西亚', 'Indonesia', '雅加达', 'Jakarta', '东南亚', '印尼语 id-ID', 'IDR', 'A'],
+    ['菲律宾', 'Philippines', '马尼拉', 'Manila', '东南亚', '英语/菲律宾语 fil-PH', 'PHP', 'B'],
+    ['柬埔寨', 'Cambodia', '金边', 'Phnom Penh', '东南亚', '高棉语 km-KH', 'KHR', 'B'],
+    ['老挝', 'Laos', '万象', 'Vientiane', '东南亚', '老挝语 lo-LA', 'LAK', 'B'],
+    ['缅甸', 'Myanmar', '仰光', 'Yangon', '东南亚', '缅甸语 my-MM', 'MMK', 'B'],
+    ['文莱', 'Brunei', '斯里巴加湾市', 'Bandar Seri Begawan', '东南亚', '马来语 ms-BN', 'BND', 'B'],
+    ['东帝汶', 'Timor-Leste', '帝力', 'Dili', '东南亚', '葡萄牙语/德顿语 pt-TL', 'USD', 'C'],
+    ['日本', 'Japan', '东京', 'Tokyo', '东亚', '日语 ja-JP', 'JPY', 'B'],
+    ['韩国', 'South Korea', '首尔', 'Seoul', '东亚', '韩语 ko-KR', 'KRW', 'B'],
+    ['蒙古', 'Mongolia', '乌兰巴托', 'Ulaanbaatar', '东亚', '蒙古语 mn-MN', 'MNT', 'B'],
+    ['印度', 'India', '孟买', 'Mumbai', '南亚', '印地语/英语 hi-IN', 'INR', 'B'],
+    ['巴基斯坦', 'Pakistan', '卡拉奇', 'Karachi', '南亚', '乌尔都语/英语 ur-PK', 'PKR', 'B'],
+    ['孟加拉国', 'Bangladesh', '达卡', 'Dhaka', '南亚', '孟加拉语 bn-BD', 'BDT', 'B'],
+    ['尼泊尔', 'Nepal', '加德满都', 'Kathmandu', '南亚', '尼泊尔语 ne-NP', 'NPR', 'B'],
+    ['斯里兰卡', 'Sri Lanka', '科伦坡', 'Colombo', '南亚', '僧伽罗语/泰米尔语 si-LK', 'LKR', 'B'],
+    ['马尔代夫', 'Maldives', '马累', 'Male', '南亚', '迪维希语 dv-MV', 'MVR', 'C'],
+    ['不丹', 'Bhutan', '廷布', 'Thimphu', '南亚', '宗卡语 dz-BT', 'BTN', 'C'],
+    ['阿富汗', 'Afghanistan', '喀布尔', 'Kabul', '南亚', '普什图语/达里语 ps-AF', 'AFN', 'C'],
+    ['哈萨克斯坦', 'Kazakhstan', '阿拉木图', 'Almaty', '中亚', '哈萨克语/俄语 kk-KZ', 'KZT', 'B'],
+    ['乌兹别克斯坦', 'Uzbekistan', '塔什干', 'Tashkent', '中亚', '乌兹别克语 uz-UZ', 'UZS', 'B'],
+    ['吉尔吉斯斯坦', 'Kyrgyzstan', '比什凯克', 'Bishkek', '中亚', '吉尔吉斯语/俄语 ky-KG', 'KGS', 'B'],
+    ['塔吉克斯坦', 'Tajikistan', '杜尚别', 'Dushanbe', '中亚', '塔吉克语 tg-TJ', 'TJS', 'C'],
+    ['土库曼斯坦', 'Turkmenistan', '阿什哈巴德', 'Ashgabat', '中亚', '土库曼语 tk-TM', 'TMT', 'C'],
+    ['阿联酋', 'United Arab Emirates', '迪拜', 'Dubai', '西亚', '阿拉伯语/英语 ar-AE', 'AED', 'A'],
+    ['沙特阿拉伯', 'Saudi Arabia', '利雅得', 'Riyadh', '西亚', '阿拉伯语 ar-SA', 'SAR', 'B'],
+    ['卡塔尔', 'Qatar', '多哈', 'Doha', '西亚', '阿拉伯语 ar-QA', 'QAR', 'B'],
+    ['科威特', 'Kuwait', '科威特城', 'Kuwait City', '西亚', '阿拉伯语 ar-KW', 'KWD', 'B'],
+    ['阿曼', 'Oman', '马斯喀特', 'Muscat', '西亚', '阿拉伯语 ar-OM', 'OMR', 'B'],
+    ['巴林', 'Bahrain', '麦纳麦', 'Manama', '西亚', '阿拉伯语 ar-BH', 'BHD', 'B'],
+    ['土耳其', 'Turkiye', '伊斯坦布尔', 'Istanbul', '西亚', '土耳其语 tr-TR', 'TRY', 'B'],
+    ['伊朗', 'Iran', '德黑兰', 'Tehran', '西亚', '波斯语 fa-IR', 'IRR', 'C'],
+    ['伊拉克', 'Iraq', '巴格达', 'Baghdad', '西亚', '阿拉伯语/库尔德语 ar-IQ', 'IQD', 'C'],
+    ['以色列', 'Israel', '特拉维夫', 'Tel Aviv', '西亚', '希伯来语 he-IL', 'ILS', 'B'],
+    ['约旦', 'Jordan', '安曼', 'Amman', '西亚', '阿拉伯语 ar-JO', 'JOD', 'C'],
+    ['黎巴嫩', 'Lebanon', '贝鲁特', 'Beirut', '西亚', '阿拉伯语 ar-LB', 'LBP', 'C'],
+    ['叙利亚', 'Syria', '大马士革', 'Damascus', '西亚', '阿拉伯语 ar-SY', 'SYP', 'C'],
+    ['埃及', 'Egypt', '开罗', 'Cairo', '北非', '阿拉伯语 ar-EG', 'EGP', 'B'],
+    ['俄罗斯', 'Russia', '莫斯科', 'Moscow', '欧洲', '俄语 ru-RU', 'RUB', 'B'],
+    ['英国', 'United Kingdom', '伦敦', 'London', '欧洲', '英语 en-GB', 'GBP', 'B'],
+    ['法国', 'France', '巴黎', 'Paris', '欧洲', '法语 fr-FR', 'EUR', 'B'],
+    ['德国', 'Germany', '法兰克福', 'Frankfurt', '欧洲', '德语 de-DE', 'EUR', 'B'],
+    ['意大利', 'Italy', '米兰', 'Milan', '欧洲', '意大利语 it-IT', 'EUR', 'B'],
+    ['西班牙', 'Spain', '马德里', 'Madrid', '欧洲', '西班牙语 es-ES', 'EUR', 'B'],
+    ['葡萄牙', 'Portugal', '里斯本', 'Lisbon', '欧洲', '葡萄牙语 pt-PT', 'EUR', 'B'],
+    ['荷兰', 'Netherlands', '阿姆斯特丹', 'Amsterdam', '欧洲', '荷兰语/英语 nl-NL', 'EUR', 'B'],
+    ['比利时', 'Belgium', '布鲁塞尔', 'Brussels', '欧洲', '荷兰语/法语 nl-BE', 'EUR', 'C'],
+    ['瑞士', 'Switzerland', '苏黎世', 'Zurich', '欧洲', '德语/法语/意大利语 de-CH', 'CHF', 'B'],
+    ['奥地利', 'Austria', '维也纳', 'Vienna', '欧洲', '德语 de-AT', 'EUR', 'C'],
+    ['瑞典', 'Sweden', '斯德哥尔摩', 'Stockholm', '欧洲', '瑞典语 sv-SE', 'SEK', 'C'],
+    ['挪威', 'Norway', '奥斯陆', 'Oslo', '欧洲', '挪威语 nb-NO', 'NOK', 'C'],
+    ['丹麦', 'Denmark', '哥本哈根', 'Copenhagen', '欧洲', '丹麦语 da-DK', 'DKK', 'C'],
+    ['芬兰', 'Finland', '赫尔辛基', 'Helsinki', '欧洲', '芬兰语 fi-FI', 'EUR', 'C'],
+    ['波兰', 'Poland', '华沙', 'Warsaw', '欧洲', '波兰语 pl-PL', 'PLN', 'B'],
+    ['捷克', 'Czechia', '布拉格', 'Prague', '欧洲', '捷克语 cs-CZ', 'CZK', 'C'],
+    ['匈牙利', 'Hungary', '布达佩斯', 'Budapest', '欧洲', '匈牙利语 hu-HU', 'HUF', 'C'],
+    ['希腊', 'Greece', '雅典', 'Athens', '欧洲', '希腊语 el-GR', 'EUR', 'C'],
+    ['爱尔兰', 'Ireland', '都柏林', 'Dublin', '欧洲', '英语 en-IE', 'EUR', 'C'],
+    ['罗马尼亚', 'Romania', '布加勒斯特', 'Bucharest', '欧洲', '罗马尼亚语 ro-RO', 'RON', 'C'],
+    ['保加利亚', 'Bulgaria', '索非亚', 'Sofia', '欧洲', '保加利亚语 bg-BG', 'BGN', 'C'],
+    ['塞尔维亚', 'Serbia', '贝尔格莱德', 'Belgrade', '欧洲', '塞尔维亚语 sr-RS', 'RSD', 'C'],
+    ['克罗地亚', 'Croatia', '萨格勒布', 'Zagreb', '欧洲', '克罗地亚语 hr-HR', 'EUR', 'C'],
+    ['乌克兰', 'Ukraine', '基辅', 'Kyiv', '欧洲', '乌克兰语 uk-UA', 'UAH', 'C'],
+    ['白俄罗斯', 'Belarus', '明斯克', 'Minsk', '欧洲', '白俄罗斯语/俄语 be-BY', 'BYN', 'C'],
+    ['摩尔多瓦', 'Moldova', '基希讷乌', 'Chisinau', '欧洲', '罗马尼亚语 ro-MD', 'MDL', 'C'],
+    ['爱沙尼亚', 'Estonia', '塔林', 'Tallinn', '欧洲', '爱沙尼亚语 et-EE', 'EUR', 'C'],
+    ['拉脱维亚', 'Latvia', '里加', 'Riga', '欧洲', '拉脱维亚语 lv-LV', 'EUR', 'C'],
+    ['立陶宛', 'Lithuania', '维尔纽斯', 'Vilnius', '欧洲', '立陶宛语 lt-LT', 'EUR', 'C'],
+    ['美国', 'United States', '洛杉矶', 'Los Angeles', '北美', '英语 en-US', 'USD', 'A'],
+    ['加拿大', 'Canada', '温哥华', 'Vancouver', '北美', '英语/法语 en-CA', 'CAD', 'A'],
+    ['墨西哥', 'Mexico', '墨西哥城', 'Mexico City', '北美', '西班牙语 es-MX', 'MXN', 'B'],
+    ['巴西', 'Brazil', '圣保罗', 'Sao Paulo', '南美', '葡萄牙语 pt-BR', 'BRL', 'B'],
+    ['阿根廷', 'Argentina', '布宜诺斯艾利斯', 'Buenos Aires', '南美', '西班牙语 es-AR', 'ARS', 'C'],
+    ['智利', 'Chile', '圣地亚哥', 'Santiago', '南美', '西班牙语 es-CL', 'CLP', 'C'],
+    ['秘鲁', 'Peru', '利马', 'Lima', '南美', '西班牙语 es-PE', 'PEN', 'C'],
+    ['哥伦比亚', 'Colombia', '波哥大', 'Bogota', '南美', '西班牙语 es-CO', 'COP', 'C'],
+    ['巴拿马', 'Panama', '巴拿马城', 'Panama City', '中美', '西班牙语 es-PA', 'PAB', 'C'],
+    ['哥斯达黎加', 'Costa Rica', '圣何塞', 'San Jose', '中美', '西班牙语 es-CR', 'CRC', 'C'],
+    ['乌拉圭', 'Uruguay', '蒙得维的亚', 'Montevideo', '南美', '西班牙语 es-UY', 'UYU', 'C'],
+    ['厄瓜多尔', 'Ecuador', '基多', 'Quito', '南美', '西班牙语 es-EC', 'USD', 'C'],
+    ['古巴', 'Cuba', '哈瓦那', 'Havana', '加勒比', '西班牙语 es-CU', 'CUP', 'C'],
+    ['牙买加', 'Jamaica', '金斯敦', 'Kingston', '加勒比', '英语 en-JM', 'JMD', 'C'],
+    ['特立尼达和多巴哥', 'Trinidad and Tobago', '西班牙港', 'Port of Spain', '加勒比', '英语 en-TT', 'TTD', 'C'],
+    ['玻利维亚', 'Bolivia', '拉巴斯', 'La Paz', '南美', '西班牙语 es-BO', 'BOB', 'C'],
+    ['巴拉圭', 'Paraguay', '亚松森', 'Asuncion', '南美', '西班牙语/瓜拉尼语 es-PY', 'PYG', 'C'],
+    ['澳大利亚', 'Australia', '悉尼', 'Sydney', '大洋洲', '英语 en-AU', 'AUD', 'A'],
+    ['新西兰', 'New Zealand', '奥克兰', 'Auckland', '大洋洲', '英语/毛利语 en-NZ', 'NZD', 'B'],
+    ['斐济', 'Fiji', '苏瓦', 'Suva', '大洋洲', '英语/斐济语 en-FJ', 'FJD', 'C'],
+    ['巴布亚新几内亚', 'Papua New Guinea', '莫尔兹比港', 'Port Moresby', '大洋洲', '英语 en-PG', 'PGK', 'C'],
+    ['萨摩亚', 'Samoa', '阿皮亚', 'Apia', '大洋洲', '萨摩亚语/英语 sm-WS', 'WST', 'C'],
+    ['汤加', 'Tonga', '努库阿洛法', "Nuku'alofa", '大洋洲', '汤加语/英语 to-TO', 'TOP', 'C'],
+    ['南非', 'South Africa', '约翰内斯堡', 'Johannesburg', '南部非洲', '英语 en-ZA', 'ZAR', 'B'],
+    ['尼日利亚', 'Nigeria', '拉各斯', 'Lagos', '西非', '英语 en-NG', 'NGN', 'B'],
+    ['肯尼亚', 'Kenya', '内罗毕', 'Nairobi', '东非', '斯瓦希里语/英语 sw-KE', 'KES', 'B'],
+    ['埃塞俄比亚', 'Ethiopia', '亚的斯亚贝巴', 'Addis Ababa', '东非', '阿姆哈拉语 am-ET', 'ETB', 'C'],
+    ['加纳', 'Ghana', '阿克拉', 'Accra', '西非', '英语 en-GH', 'GHS', 'C']
+  ].map(function (row, i) {
+    return {
+      no: i + 1, country: row[0], countryEn: row[1], city: row[2], cityEn: row[3],
+      region: row[4], lang: row[5], currency: row[6], tier: row[7]
+    };
+  });
+
+  /* 中国境内补充枢纽节点（不列入 100 国计数） */
+  const CN_HUBS = ['北京', '上海', '深圳', '广州', '杭州', '成都', '中国香港', '中国澳门', '中国台北'];
+
+  /* ---------------- 100 问答 ----------------
+   * 10 类 × 10 问。内容为框架性说明，不含收益承诺。
+   */
+  const FAQ = [
+    // 01 基础认知
+    ['基础认知', '什么是 EACO 全球百国百城算力网络？', '以 100 个国家 / 100 座城市为目标，用 Solana 上的 EACO 代币连接节点身份、治理与激励，用稳定币与 eCNH 完成结算的分布式算力网络框架。'],
+    ['基础认知', 'EACO 是什么代币？', "EACO = Earth's Best Coin = E，中文“地球最好币”，是 Solana 链上 AI + RWA + Web3 代币，代币标准为经典 SPL Token。"],
+    ['基础认知', 'eCNH 与 EACO 是同一种代币吗？', '不是。EACO 是经典 SPL Token，CA：DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH；eCNH 是 SPL Token-2022，CA：7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5。两者代币程序不同，不可混用。'],
+    ['基础认知', 'EACO 的总供应量是多少？', '13.5 亿枚（1.35 billion）。'],
+    ['基础认知', 'LP 的口径是什么？', '权威口径为 LP 10% 永久锁定（= 1.35 亿枚对应LP）；早期生态资料另有重叠口径，涉及分配计算前须先确认。'],
+    ['基础认知', 'EACO 的四要素是什么？', 'EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization；中文为 正能量 × 积极态度 × 全球协作 × 持续优化。'],
+    ['基础认知', 'EACO 的核心目标有哪些？', '提升个体认知、提升组织效率、推动社会文明进步、促进地球可持续发展、融合 100 个认知模型。'],
+    ['基础认知', '网络的最高原则是什么？', '一切文明为人类文明服务，包括 EACO。'],
+    ['基础认知', '这个页面是最终版吗？', '不是，当前是内容与代码框架版；UI 视觉设计后续补入。'],
+    ['基础认知', '页面是否提供投资建议？', '不提供。页面不构成投资建议，不含价格预测、收益承诺与募资承诺。'],
+
+    // 02 网络连接
+    ['网络连接', '100 个国家如何连接到同一网络？', '通过统一的节点协议：钱包 DID 身份 + 城市枢纽聚合 + 公共任务市场，接入同一套 Solana 合约与结算层。'],
+    ['网络连接', '普通用户如何参与？', '部署轻量边缘节点代理，贡献闲置 CPU/GPU 算力，由城市枢纽统一调度。'],
+    ['网络连接', '城市枢纽的作用是什么？', '汇聚区域边缘算力、分发任务、完成本地计量与结算，并向 DAO 上报状态。'],
+    ['网络连接', '节点离线会被罚没吗？', '框架设计不对网络波动做惩罚，但长期无产出会影响信誉分。'],
+    ['网络连接', '什么是 PoUW？', '有用工作量证明，以真实 AI 任务的有效产出作为算力计量依据，而非空转计算。'],
+    ['网络连接', '任务结果如何校验？', '由多个独立节点交叉验证，结果哈希上链，争议进入申诉流程。'],
+    ['网络连接', '是否必须公开节点位置？', '不必。位置用于区域调度，可选择性披露，链上仅存承诺哈希。'],
+    ['网络连接', '跨链桥是否必需？', '非必需。优先使用 Solana 原生结算，仅在合规地区使用受审计的桥。'],
+    ['网络连接', '网络如何处理时区差异？', '任务与结算统一使用 UTC 时间戳，本地时间仅用于展示。'],
+    ['网络连接', '节点身份可以转移吗？', '可由治理规则定义转移流程，需重新绑定钱包 DID 与设备凭证。'],
+
+    // 03 硬件与部署
+    ['硬件与部署', '最低硬件要求是什么？', '轻量边缘节点可在常见迷你主机、NAS 或多核 PC 上运行；具体配置以发布版说明为准。'],
+    ['硬件与部署', '需要 GPU 吗？', '推理与渲染任务需要 GPU，数据清洗等任务可用 CPU；按任务类型匹配。'],
+    ['硬件与部署', '数据中心节点如何接入？', '以城市枢纽身份接入，通过 RWA 凭证映射设备权属与折旧。'],
+    ['硬件与部署', '电力成本如何计入？', '按地区购买力系数与能源合约计入结算，具体规则由 DAO 治理。'],
+    ['硬件与部署', '部署是否需要本地实体？', '多数司法辖区需要本地合作方或实体，合规前置，未通过不部署。'],
+    ['硬件与部署', '设备折旧怎么处理？', 'RWA 凭证绑定折旧规则，规则与周期由治理确定。'],
+    ['硬件与部署', '如何避免单点故障？', '一城多枢纽备份、任务多节点冗余、定期故障演练。'],
+    ['硬件与部署', '软件支持哪些语言？', '框架预留 100 语安装文档入口，当前先完成中文与英文。'],
+    ['硬件与部署', '能否在家里部署？', '可以，但需遵守当地法规与网络政策，并注意数据合规。'],
+    ['硬件与部署', '部署后如何验收？', '以连续运行稳定性报告、任务完成率与对账结果为验收依据。'],
+
+    // 04 代币与结算
+    ['代币与结算', 'EACO 在结算中扮演什么角色？', '治理、信誉与激励，不作为计价锚。'],
+    ['代币与结算', '为什么用 USDT/USDC 计价？', '稳定币价格波动相对较小，适合作为算力服务的计价单位。'],
+    ['代币与结算', 'eCNH 的代币标准是什么？', 'SPL Token-2022，CA：7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5；与 EACO 的经典 SPL Token 不同，不可混用。'],
+    ['代币与结算', 'SOL 的作用是什么？', '承载高频小额清算与任务状态更新，利用 Solana 的吞吐与低费用。'],
+    ['代币与结算', '四种资产如何分工？', 'USDT/USDC 计价，eCNH 本币结算，SOL 清算，EACO 治理与激励。'],
+    ['代币与结算', '结算是否实时？', '任务完成后按周期清算，频率由治理参数决定。'],
+    ['代币与结算', '金库如何管理？', '多签金库、链上可查、定期审计。'],
+    ['代币与结算', '能否只用一种代币结算？', '技术上可以，但会失去双轨计价与治理分离的风险隔离效果。'],
+    ['代币与结算', '结算失败怎么办？', '进入对账与仲裁流程，链上记录不可篡改。'],
+    ['代币与结算', '是否有收益承诺？', '没有。任何收益预期都不属于本框架的承诺范围。'],
+
+    // 05 兑换与稳定
+    ['兑换与稳定', '如何稳定算力经济？', '通过稳定币计价锚、eCNH 本币轨、SOL 清算、EACO 治理分离与动态调节池组合实现。'],
+    ['兑换与稳定', '汇率从哪里来？', '运行时从公开数据源获取；获取失败时页面明确提示，不显示硬编码汇率。'],
+    ['兑换与稳定', '什么是算力凭证？', '预付费算力发行的可转让凭证，以稳定币背书，交付后销毁。'],
+    ['兑换与稳定', '动态调节池做什么？', '吸收短期供需冲击，参数由 DAO 治理，规模待澄清。'],
+    ['兑换与稳定', '地域购买力系数是什么？', '按地区调整结算参数，使本地成本与收益匹配，定期复审。'],
+    ['兑换与稳定', '稳定币脱锚怎么办？', '暂停相关兑换对，启动风险预案并交由治理投票处理。'],
+    ['兑换与稳定', 'eCNH 的储备口径明确吗？', '尚待澄清，本框架不自行取数。'],
+    ['兑换与稳定', '兑换入口是否需要 KYC？', '在监管要求地区需要，接入 KYC/AML 网关与地区限制。'],
+    ['兑换与稳定', '是否支持法币出入金？', '由本地合规合作方提供，框架只定义接口与口径。'],
+    ['兑换与稳定', '如何防止套利冲击？', '设置限额、手续费与风控参数，由治理动态调整。'],
+
+    // 06 DAO 治理
+    ['DAO 治理', '提案采用什么模板？', '五段式：Summary / Motivation / Specification / Risks / Vote。'],
+    ['DAO 治理', '谁可以投票？', '快照时点持有 EACO 的钱包地址。'],
+    ['DAO 治理', '快照时点如何确定？', '提案进入投票前 1 个区块高度，具体高度在投票公告写明。'],
+    ['DAO 治理', '支出科目挂在哪里？', '挂“未分配储备 650M”科目，但口径重叠待澄清，超 5% 须拆分多期。'],
+    ['DAO 治理', '城市配额如何决定？', '由治理参数确定，具体数量待澄清。'],
+    ['DAO 治理', '节点信誉如何影响治理？', '信誉分影响任务中单率，治理权重规则由提案明确。'],
+    ['DAO 治理', '提案能否包含募资？', '不能，本框架不含募资承诺。'],
+    ['DAO 治理', '风险段可以省略吗？', '不可以，风险段是提案必填项。'],
+    ['DAO 治理', '治理攻击如何防范？', '多签、时间锁、投票门槛与委托规则共同防护。'],
+    ['DAO 治理', '治理结论如何执行？', '通过多签金库与合约参数更新执行，并公开记录。'],
+
+    // 07 合规与风险
+    ['合规与风险', '最大的合规风险是什么？', '数据跨境、加密资产监管差异、算力出口管制与税务口径不统一。'],
+    ['合规与风险', '未通过合规评估能部署吗？', '不能，合规前置是硬约束。'],
+    ['合规与风险', '用户数据是否上链？', '不上链原始数据，仅上链承诺哈希与计量结果。'],
+    ['合规与风险', '加密资产波动风险如何提示？', '页面固定展示免责声明，提示波动剧烈与自行核实义务。'],
+    ['合规与风险', '假币风险如何防范？', '每次展示 CA 都提示“认准合约地址，谨防假币”。'],
+    ['合规与风险', '跨链桥风险如何控制？', '只使用受审计桥，设置限额与风控参数。'],
+    ['合规与风险', '节点合谋如何处理？', '多源校验、信誉惩罚与申诉仲裁。'],
+    ['合规与风险', '地区监管变化时怎么办？', '启动退出机制，暂停节点并迁移数据。'],
+    ['合规与风险', '本页是否构成法律建议？', '不构成，需咨询当地持牌专业机构。'],
+    ['合规与风险', '如何核实合约地址？', '以官方渠道公布的 CA 为准，逐字核对后再交互。EACO CA：DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH；eCNH CA：7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5。认准合约地址，谨防假币。'],
+
+    // 08 城市与选址
+    ['城市与选址', '100 国清单是如何排的？', '按区域分组，每国列一座代表城市，共 100 国 / 100 城。'],
+    ['城市与选址', '友好度分级是什么意思？', '基于华人社群、华语教育与人文交流公开可见度的编辑性定性标注，非官方排名，需核实。'],
+    ['城市与选址', '为什么首批选 A 级城市？', '华语社群与网络条件相对成熟，便于验证闭环。'],
+    ['城市与选址', '中国境内枢纽有哪些？', '北京、上海、深圳、广州、杭州、成都、中国香港、中国澳门、中国台北等。'],
+    ['城市与选址', '中国香港、澳门、台湾如何呈现？', '均作为中国境内城市节点呈现，不作为独立国家列出。'],
+    ['城市与选址', '城市枢纽是否只能有一个？', '建议一城一枢纽，但可设备份节点提升韧性。'],
+    ['城市与选址', '语言如何影响部署？', '安装向导、文档与结算界面需本地化，框架已预留多语言入口。'],
+    ['城市与选址', '货币如何影响部署？', '法定货币决定本地结算适配；汇率运行时获取，不硬编码。'],
+    ['城市与选址', '如何新增城市？', '通过 DAO 提案，完成合规评估后纳入清单。'],
+    ['城市与选址', '城市清单会定期更新吗？', '建议每半年复审一次，动态增删。'],
+
+    // 09 运营与运维
+    ['运营与运维', '节点如何监控？', '心跳、任务完成率、信誉分与收益对账四组指标。'],
+    ['运营与运维', '任务调度原则是什么？', '按时延、信誉、价格与区域合规约束综合排序。'],
+    ['运营与运维', '如何防止无效计算？', '结果交叉校验与哈希上链，重复任务不计入产出。'],
+    ['运营与运维', '争议如何处理？', '链上证据 + 申诉窗口 + 仲裁小组裁决。'],
+    ['运营与运维', '节点升级如何灰度？', '先在测试网验证，再按区域分批发布。'],
+    ['运营与运维', '审计频率如何设定？', '金库与结算建议季度审计，重大变更即时审计。'],
+    ['运营与运维', '如何披露运营数据？', '链上可查 + 定期社区报告。'],
+    ['运营与运维', '离线节点数据如何恢复？', '从枢纽同步任务状态与计量快照。'],
+    ['运营与运维', '是否支持多语言客服？', '框架预留入口，按城市语言配置。'],
+    ['运营与运维', '如何衡量网络健康度？', '在线节点数、任务完成率、结算成功率与争议率。'],
+
+    // 10 生态与路线图
+    ['生态与路线图', '当前处于什么阶段？', '框架阶段：内容结构与代码骨架完成，UI 设计待补。'],
+    ['生态与路线图', '下一步是什么？', '补 UI 设计、接实时汇率源、完善多语言包与合规矩阵。'],
+    ['生态与路线图', '100 个认知模型如何融合？', '作为长期目标，先建立分类与映射框架，再逐模型接入。'],
+    ['生态与路线图', 'RWA 在生态中的位置？', '映射算力设备与能源资产，明确权属与折旧。'],
+    ['生态与路线图', '与 eacoSWAP 如何协作？', '作为兑换入口之一，具体集成以官方公告为准。'],
+    ['生态与路线图', '社区入口有哪些？', 'GitHub 仓库与 Discord 社区，链接见页脚。'],
+    ['生态与路线图', '开发者如何参与？', '从节点软件、语言包、合规矩阵与审计工具四类贡献入手。'],
+    ['生态与路线图', '是否发布路线图时间表？', '框架版不设时间表，避免不可验证的承诺。'],
+    ['生态与路线图', '生态链接在哪里核实？', '以页脚列出的官方链接为准，逐条自行核实。'],
+    ['生态与路线图', '如何反馈错误？', '通过社区渠道提交，经复核后更新框架内容。']
+  ].map(function (row, i) {
+    return { no: i + 1, cat: row[0], q: row[1], a: row[2] };
+  });
+
+  /* ---------------- 多语言字典（框架） ----------------
+   * 当前提供 zh / en 两套 UI 文案；其余语言通过 LANGUAGES 列表预留，
+   * 未配置字典时回退英文并在界面提示“语言包待接入”。
+   */
+  const I18N = {
+    zh: {
+      brandTitle: 'EACO 全球百国百城算力网络', brandSub: 'Earth\'s Best Coin · AI + RWA + Web3 · 地球村',
+      heroBtnExplore: '探索连接方式', heroBtnCities: '浏览百国百城',
+      styleNameA: '星际', styleNameB: '丝路', styleNameC: '极光',
+      badgeCountries: '100 国', badgeCities: '100 城', badgeWeb3: 'EACO Web3',
+      villageTitle: '地球村节点图谱', villageIntro: '每个光点代表一座代表城市，颜色对应友好度定性分级；悬停查看明细，点击跳转。',
+      legendA: 'A · 高', legendB: 'B · 中', legendC: 'C · 观察',
+      assetPricing: '计价锚', assetSettle: '本币结算', assetClear: '高性能清算', assetGovern: '治理与激励',
+      exportCsv: '导出 CSV', exported: '已导出', emptyResult: '没有匹配的结果，请调整筛选条件。',
+      faqExpandAll: '全部展开', faqCollapseAll: '全部收起',
+      quickPairs: '常用：',
+      footerTagline: '地球最好的 AI + RWA + Web3 代币',
+      copyAllCa: '复制全部 CA', copiedAllCa: '已复制全部 CA',
+      footerFacts: '基础信息', footerContracts: '合约地址', footerLinks: '链接',
+      navOverview: '概览', navMethods: '连接方式', navEconomy: '稳定机制', navAiToken: 'AI TOKEN', navProposal: 'DAO 提案',
+      navSteps: '部署步骤', navCities: '百国百城', navFaq: '百问百答', navConverter: '换算器',
+      ctrlTheme: '风格', ctrlLang: '语言', ctrlCurrency: '货币',
+      heroEyebrow: '分布式算力 · 地球村 · 100 国 100 城',
+      heroTitle: '在 100 个国家部署算力，用 EACO Web3 连接',
+      heroLead: '把每一座城市变成算力节点，把每一次贡献变成可审计的价值。连接方式、稳定机制、DAO 提案、部署步骤、百城清单与百问百答，构成完整闭环。',
+      frameworkNotice: '提示：所有涉及分配数量的口径均标注“待澄清”；未接入实时行情与汇率源前，页面不展示任何价格或收益数据。',
+      methodsTitle: '一、100 个国家部署算力的连接方式',
+      methodsIntro: '以下为架构层方式，按“接入—确权—调度—结算—治理”分层，均为框架性方案，落地前需逐国完成合规与技术评估。',
+      economyTitle: '二、EACO + USDT/USDC + eCNH + SOL 稳定 AI 算力经济的方法',
+      economyIntro: '四类资产分工：稳定币计价、eCNH 本币结算、SOL 承载高性能清算、EACO 承担治理与激励。下列方法不承诺收益，参数须经 DAO 与合规审查后确定。',
+      aiTokenTitle: '补充：EACO 作为 AI TOKEN 的方式 + 百国百城算力计算单位',
+      aiTokenIntro: 'EACO 不承担计价锚职能；其价值在于治理权、贡献计量与生态激励。算力侧采用统一计算单位，把 100 国异构硬件归一化为可比较、可结算、可审计的产出。',
+      aiRolesTitle: 'A. EACO 作为 AI TOKEN 的 10 种方式',
+      unitTitle: 'B. 百国百城算力计算单位（五层归一）',
+      unitIntro: '从物理算力到治理权重逐层抽象。单位名称为框架建议，正式命名须经 DAO 治理确认。',
+      thLayer: '层级', thUnit: '单位', thFormula: '定义 / 公式', thUse: '用途',
+      combineTitle: 'C. 两者如何结合（闭环）',
+      combineNoteTitle: '口径提醒',
+      combineNoteBody: 'EACO 不直接计价、不承诺收益、不作为稳定币；计价用 USDT/USDC，本币结算用 eCNH（SPL Token-2022），清算用 SOL。算力单位的系数与参数均标注“待治理确认”。',
+      tokenNoteTitle: '代币口径（必须逐字一致）',
+      tokenNoteEcnh: '与 EACO 的代币程序不同，不可混用',
+      tokenCaEaco: 'EACO CA（SPL Token）',
+      tokenCaEcnh: 'eCNH CA（SPL Token-2022）',
+      caWarning: '认准合约地址，谨防假币。',
+      proposalTitle: '三、全球算力 DAO 治理提案（草稿框架）',
+      proposalIntro: '按五段模板起草：Summary / Motivation / Specification / Risks / Vote。预算科目与具体数量口径存在重叠，统一标注“待澄清”，不自行取数。',
+      proposalCompliance: '合规审查结论（待补）',
+      proposalComplianceBody: '需在逐国开展：数据跨境、加密资产监管、AI 算力出口管制、能源与环保许可、税务与反洗钱审查。本框架不构成法律或投资建议。',
+      stepsTitle: '四、EACO 全球百国百城算力部署的具体步骤',
+      stepsIntro: '从 0 到 100 国的分阶段执行清单，每一步都设置可验收产出，避免“只有概念、没有闭环”。',
+      citiesTitle: '五、对华语华夏文化友好的 100 个国家与 100 座城市',
+      citiesIntro: '按国家列出代表城市，共 100 国 / 100 城。分级为编辑性定性判断（依据华人社群、华语教育与人文交流的公开可见度），非官方排名，需逐项核实。',
+      filterSearch: '搜索', searchPlaceholder: '国家 / 城市 / 语言',
+      filterRegion: '区域', allRegions: '全部',
+      filterTier: '友好度', allTiers: '全部',
+      thCountry: '国家 / 地区', thCity: '代表城市', thRegion: '区域', thLang: '主要语言',
+      thCurrency: '法定货币', thTier: '友好度（定性）',
+      citiesNotice: '说明：中国香港、中国澳门、中国台湾均以中国境内城市节点呈现，不作为独立国家列出；上表“国家 / 地区”列中的主权国家共 100 个，代表城市共 100 座。',
+      faqTitle: '六、通过 EACO 部署算力的 100 个常见问答',
+      faqIntro: '按 10 类主题各 10 问组织。点击问题展开；内容为框架性说明，不含收益承诺。',
+      faqPlaceholder: '搜索问题关键词', filterCategory: '分类', allCategories: '全部分类',
+      converterTitle: '七、货币兑换与算力计价框架',
+      converterIntro: '法币汇率在运行时从公开接口获取；若获取失败则明确提示，不显示任何硬编码或编造的汇率。代币价格由使用者自行输入，页面不提供行情数据。',
+      convFrom: '从', convAmount: '数量', convTo: '到', convButton: '换算',
+      manualPriceTitle: '代币手动计价（由使用者输入，非行情数据）',
+      manualPriceNotice: '未填写的价格不参与计算；页面不记录、不上报任何输入。',
+      footerTitle: 'EACO 基本信息', factName: '名称', factPosition: '定位',
+      factPositionValue: 'Solana 链上「地球最好的 AI + RWA + Web3 代币」',
+      factCa: 'EACO 合约地址（SPL Token · Solana Mint）',
+      factEcnhCa: 'eCNH 合约地址（SPL Token-2022）',
+      factSupply: '总供应量', factLp: 'LP', factSite: '官网', factLinks: '生态链接',
+      copyCa: '复制', copied: '已复制', copyFailed: '复制失败，请手动选择',
+      fourTitle: '四要素（等号必写全）',
+      fourAlt: '另有等价表述（早期资料）：Energy × Attitude × Cooperation × Optimization，缩写同为 EACO，可互为解释，不可当作两个不同概念。',
+      goalsTitle: '核心目标（五条，原样保留）',
+      principle: '最高原则：一切文明为人类文明服务，包括 EACO。',
+      disclaimer: '免责声明：本页内容不构成投资建议；加密资产波动剧烈；请自行核实合约地址与当地合规要求。不含价格预测、收益承诺与募资承诺。',
+      pendingNote: '待澄清口径：LP 10% 永久锁定（1.35 亿枚对应LP）与早期生态资料中的流动性 200M、DAO 基金 250M、城市配额 700M、未来城市 200M、未分配储备 650M 存在统计口径重叠；涉及分配类计算前须先确认口径，不得自行取数。',
+      langFallback: '当前语言包待接入，已回退英文。',
+      rateUnavailable: '汇率源暂不可用，未显示任何汇率。请稍后重试。',
+      rateSource: '汇率来源： exchangerate.host（运行时获取）',
+      noPrice: '未填写完整代币价格，无法换算。',
+      convOk: '换算结果', convSame: '请选择不同的计价单位。',
+      invalidAmount: '请输入有效的非负数量。'
+    },
+    en: {
+      brandTitle: 'EACO Global 100-Country Compute Network', brandSub: 'Earth\'s Best Coin · AI + RWA + Web3 · Global Village',
+      heroBtnExplore: 'Explore connections', heroBtnCities: 'Browse 100 cities',
+      styleNameA: 'Cosmic', styleNameB: 'Silk Road', styleNameC: 'Aurora',
+      badgeCountries: '100 countries', badgeCities: '100 cities', badgeWeb3: 'EACO Web3',
+      villageTitle: 'Global village node map', villageIntro: 'Each dot is a representative city; color shows the qualitative tier. Hover for details, click to jump.',
+      legendA: 'A · High', legendB: 'B · Medium', legendC: 'C · Watch',
+      assetPricing: 'Pricing anchor', assetSettle: 'Local settlement', assetClear: 'High-throughput clearing', assetGovern: 'Governance & incentives',
+      exportCsv: 'Export CSV', exported: 'Exported', emptyResult: 'No matches. Please adjust the filters.',
+      faqExpandAll: 'Expand all', faqCollapseAll: 'Collapse all',
+      quickPairs: 'Quick pairs:',
+      footerTagline: 'The best AI + RWA + Web3 token for planet Earth',
+      copyAllCa: 'Copy all CAs', copiedAllCa: 'All CAs copied',
+      footerFacts: 'Basic facts', footerContracts: 'Contract addresses', footerLinks: 'Links',
+      navOverview: 'Overview', navMethods: 'Connection', navEconomy: 'Stability', navAiToken: 'AI TOKEN', navProposal: 'DAO Proposal',
+      navSteps: 'Deployment', navCities: '100 Cities', navFaq: '100 FAQ', navConverter: 'Converter',
+      ctrlTheme: 'Theme', ctrlLang: 'Language', ctrlCurrency: 'Currency',
+      heroEyebrow: 'Distributed Compute · Global Village · 100 Countries, 100 Cities',
+      heroTitle: 'Deploying compute in 100 countries, connected via EACO Web3',
+      heroLead: 'Turn every city into a compute node and every contribution into auditable value. Connection methods, stability mechanisms, DAO proposal, deployment steps, 100-city list and 100 FAQs form a complete loop.',
+      frameworkNotice: 'Note: all allocation quantities are marked "to be clarified"; no price or yield data is shown before live rate sources are connected.',
+      methodsTitle: '1. Ways to connect compute across 100 countries',
+      methodsIntro: 'Architecture-layer options across identity, access, metering, settlement and governance. Each requires country-level compliance and technical review before rollout.',
+      economyTitle: '2. Stabilizing the AI compute economy with EACO + USDT/USDC + eCNH + SOL',
+      economyIntro: 'Stablecoins price the service, eCNH settles locally, SOL handles high-throughput clearing, and EACO handles governance and incentives. No yield is promised.',
+      aiTokenTitle: 'Supplement: EACO as an AI TOKEN + compute units for 100 countries and cities',
+      aiTokenIntro: 'EACO is not a pricing anchor; its value lies in governance, contribution metering and ecosystem incentives. A unified compute-unit stack normalizes heterogeneous hardware across 100 countries into comparable, settleable and auditable output.',
+      aiRolesTitle: 'A. 10 ways EACO acts as an AI TOKEN',
+      unitTitle: 'B. Compute units for 100 countries and cities (five-layer normalization)',
+      unitIntro: 'Abstraction from physical compute to governance weight. Unit names are framework proposals; formal naming requires DAO governance approval.',
+      thLayer: 'Layer', thUnit: 'Unit', thFormula: 'Definition / formula', thUse: 'Purpose',
+      combineTitle: 'C. How they connect (closed loop)',
+      combineNoteTitle: 'Specification reminder',
+      combineNoteBody: 'EACO is not used for pricing, does not promise yield and is not a stablecoin; pricing uses USDT/USDC, local settlement uses eCNH (SPL Token-2022), clearing uses SOL. All unit coefficients and parameters are marked "pending governance confirmation".',
+      tokenNoteTitle: 'Token specifications (must be exact)',
+      tokenNoteEcnh: 'Different token program from EACO; not interchangeable',
+      tokenCaEaco: 'EACO CA (SPL Token)',
+      tokenCaEcnh: 'eCNH CA (SPL Token-2022)',
+      caWarning: 'Verify the contract address. Beware of counterfeit tokens.',
+      proposalTitle: '3. Global Compute DAO Governance Proposal (draft framework)',
+      proposalIntro: 'Five sections: Summary / Motivation / Specification / Risks / Vote. Budget lines overlap with earlier allocation data, so all quantities are "to be clarified".',
+      proposalCompliance: 'Compliance review (pending)',
+      proposalComplianceBody: 'Country-level review required: cross-border data, crypto regulation, AI compute export controls, energy permits, tax and AML. Not legal or investment advice.',
+      stepsTitle: '4. Concrete steps to deploy compute in 100 countries and 100 cities',
+      stepsIntro: 'A phased checklist from 0 to 100 countries, each phase with verifiable deliverables.',
+      citiesTitle: '5. 100 countries and 100 cities friendly to Chinese-language culture',
+      citiesIntro: 'One representative city per country, 100 in total. Tiers are editorial qualitative judgments based on publicly visible Chinese communities, education and cultural exchange; not official rankings.',
+      filterSearch: 'Search', searchPlaceholder: 'Country / city / language',
+      filterRegion: 'Region', allRegions: 'All', filterTier: 'Tier', allTiers: 'All',
+      thCountry: 'Country / region', thCity: 'Representative city', thRegion: 'Region', thLang: 'Main language',
+      thCurrency: 'Currency', thTier: 'Tier (qualitative)',
+      citiesNotice: 'Note: Hong Kong, Macao and Taiwan, China are presented as Chinese domestic city nodes, not as separate countries.',
+      faqTitle: '6. 100 FAQs on deploying compute via EACO',
+      faqIntro: '10 topics with 10 questions each. Click a question to expand. No yield promises.',
+      faqPlaceholder: 'Search keywords', filterCategory: 'Category', allCategories: 'All',
+      converterTitle: '7. Currency exchange and compute pricing framework',
+      converterIntro: 'Fiat rates are fetched at runtime from a public endpoint. If unavailable, the page says so explicitly and shows no hardcoded rates. Token prices are entered by the user.',
+      convFrom: 'From', convAmount: 'Amount', convTo: 'To', convButton: 'Convert',
+      manualPriceTitle: 'Manual token pricing (user input, not market data)',
+      manualPriceNotice: 'Blank prices are excluded; nothing is stored or transmitted.',
+      footerTitle: 'EACO basic information', factName: 'Name', factPosition: 'Positioning',
+      factPositionValue: 'The best AI + RWA + Web3 token on Solana for planet Earth',
+      factCa: 'EACO contract address (SPL Token · Solana Mint)',
+      factEcnhCa: 'eCNH contract address (SPL Token-2022)',
+      factSupply: 'Total supply', factLp: 'LP', factSite: 'Website', factLinks: 'Ecosystem links',
+      copyCa: 'Copy', copied: 'Copied', copyFailed: 'Copy failed; please select manually',
+      fourTitle: 'Four elements (write the full equation)',
+      fourAlt: 'Equivalent early formulation: Energy × Attitude × Cooperation × Optimization; same acronym, complementary explanations.',
+      goalsTitle: 'Five core goals (verbatim)',
+      principle: 'Highest principle: all civilizations serve human civilization, including EACO.',
+      disclaimer: 'Disclaimer: not investment advice; crypto assets are volatile; verify the contract address and local compliance yourself. No price prediction, yield promise or fundraising.',
+      pendingNote: 'To be clarified: LP 10% permanently locked (135 million corresponding to LP) overlaps with early ecosystem allocations (liquidity 200M, DAO fund 250M, city quota 700M, future city 200M, unallocated reserve 650M). Confirm before any allocation calculation.',
+      langFallback: 'Language pack pending; falling back to English.',
+      rateUnavailable: 'Rate source unavailable. No rates displayed. Please retry.',
+      rateSource: 'Rate source: exchangerate.host (fetched at runtime)',
+      noPrice: 'Token prices incomplete; cannot convert.',
+      convOk: 'Result', convSame: 'Please choose different units.',
+      invalidAmount: 'Please enter a valid non-negative amount.'
+    }
+  };
+
+  /* 100 种语言（按国家清单去重扩展），未配置字典时回退英文 */
+  const LANGUAGES = [
+    ['zh-CN', '中文（简体）'], ['en', 'English'], ['ja', '日本語'], ['ko', '한국어'],
+    ['th', 'ไทย'], ['vi', 'Tiếng Việt'], ['id', 'Bahasa Indonesia'], ['ms', 'Bahasa Melayu'],
+    ['fil', 'Filipino'], ['km', 'ខ្មែរ'], ['lo', 'ລາວ'], ['my', 'မြန်မာ'],
+    ['pt', 'Português'], ['ru', 'Русский'], ['hi', 'हिन्दी'], ['ur', 'اردو'],
+    ['bn', 'বাংলা'], ['ne', 'नेपाली'], ['si', 'සිංහල'], ['dv', 'ދިވެހި'],
+    ['dz', 'རྫོང་ཁ'], ['ps', 'پښتو'], ['kk', 'Қазақша'], ['uz', 'Oʻzbekcha'],
+    ['ky', 'Кыргызча'], ['tg', 'Тоҷикӣ'], ['tk', 'Türkmençe'], ['ar', 'العربية'],
+    ['tr', 'Türkçe'], ['fa', 'فارسی'], ['ku', 'Kurdî'], ['he', 'עברית'],
+    ['fr', 'Français'], ['de', 'Deutsch'], ['it', 'Italiano'], ['es', 'Español'],
+    ['nl', 'Nederlands'], ['sv', 'Svenska'], ['nb', 'Norsk'], ['da', 'Dansk'],
+    ['fi', 'Suomi'], ['pl', 'Polski'], ['cs', 'Čeština'], ['hu', 'Magyar'],
+    ['el', 'Ελληνικά'], ['ro', 'Română'], ['bg', 'Български'], ['sr', 'Српски'],
+    ['hr', 'Hrvatski'], ['uk', 'Українська'], ['be', 'Беларуская'], ['et', 'Eesti'],
+    ['lv', 'Latviešu'], ['lt', 'Lietuvių'], ['gn', 'Guaraní'], ['sw', 'Kiswahili'],
+    ['am', 'አማርኛ'], ['sm', 'Gagana Samoa'], ['to', 'Lea faka-Tonga'], ['en-AU', 'English (AU)'],
+    ['en-NZ', 'English (NZ)'], ['en-CA', 'English (CA)'], ['en-JM', 'English (JM)'], ['en-TT', 'English (TT)'],
+    ['en-ZA', 'English (ZA)'], ['en-NG', 'English (NG)'], ['en-GH', 'English (GH)'], ['en-PG', 'English (PG)'],
+    ['en-FJ', 'English (FJ)'], ['en-IE', 'English (IE)'], ['en-SG', 'English (SG)'], ['zh-SG', '华语（新加坡）'],
+    ['ms-BN', 'Bahasa Melayu (BN)'], ['pt-BR', 'Português (BR)'], ['pt-TL', 'Português (TL)'], ['es-MX', 'Español (MX)'],
+    ['es-AR', 'Español (AR)'], ['es-CL', 'Español (CL)'], ['es-PE', 'Español (PE)'], ['es-CO', 'Español (CO)'],
+    ['es-PA', 'Español (PA)'], ['es-CR', 'Español (CR)'], ['es-UY', 'Español (UY)'], ['es-EC', 'Español (EC)'],
+    ['es-CU', 'Español (CU)'], ['es-BO', 'Español (BO)'], ['es-PY', 'Español (PY)'], ['de-CH', 'Deutsch (CH)'],
+    ['de-AT', 'Deutsch (AT)'], ['fr-FR', 'Français (FR)'], ['nl-BE', 'Nederlands (BE)'], ['it-IT', 'Italiano (IT)'],
+    ['ru-RU', 'Русский (RU)'], ['tr-TR', 'Türkçe (TR)'], ['ar-AE', 'العربية (AE)'], ['ar-SA', 'العربية (SA)'],
+    ['ar-QA', 'العربية (QA)'], ['ar-KW', 'العربية (KW)'], ['ar-OM', 'العربية (OM)'], ['ar-BH', 'العربية (BH)'],
+    ['ar-IQ', 'العربية (IQ)'], ['ar-JO', 'العربية (JO)'], ['ar-LB', 'العربية (LB)'], ['ar-SY', 'العربية (SY)'],
+    ['ar-EG', 'العربية (EG)'], ['ar-MA', 'العربية (MA)'], ['fa-IR', 'فارسی (IR)'], ['he-IL', 'עברית (IL)'],
+    ['th-TH', 'ไทย (TH)'], ['vi-VN', 'Tiếng Việt (VN)'], ['id-ID', 'Bahasa Indonesia (ID)'], ['ms-MY', 'Bahasa Melayu (MY)'],
+    ['fil-PH', 'Filipino (PH)'], ['km-KH', 'ខ្មែរ (KH)'], ['lo-LA', 'ລາວ (LA)'], ['my-MM', 'မြန်မာ (MM)'],
+    ['ja-JP', '日本語 (JP)'], ['ko-KR', '한국어 (KR)'], ['mn-MN', 'Монгол'], ['hi-IN', 'हिन्दी (IN)'],
+    ['ur-PK', 'اردو (PK)'], ['bn-BD', 'বাংলা (BD)'], ['ne-NP', 'नेपाली (NP)'], ['si-LK', 'සිංහල (LK)'],
+    ['kk-KZ', 'Қазақша (KZ)'], ['uz-UZ', 'Oʻzbekcha (UZ)'], ['ky-KG', 'Кыргызча (KG)'], ['tg-TJ', 'Тоҷикӣ (TJ)'],
+    ['tk-TM', 'Türkmençe (TM)'], ['ps-AF', 'پښتو (AF)'], ['dz-BT', 'རྫོང་ཁ (BT)'], ['dv-MV', 'ދިވެހި (MV)'],
+    ['ru-BY', 'Русский (BY)'], ['ro-MD', 'Română (MD)'], ['sv-SE', 'Svenska (SE)'], ['nb-NO', 'Norsk (NO)'],
+    ['da-DK', 'Dansk (DK)'], ['fi-FI', 'Suomi (FI)'], ['pl-PL', 'Polski (PL)'], ['cs-CZ', 'Čeština (CZ)'],
+    ['hu-HU', 'Magyar (HU)'], ['el-GR', 'Ελληνικά (GR)'], ['ro-RO', 'Română (RO)'], ['bg-BG', 'Български (BG)'],
+    ['sr-RS', 'Српски (RS)'], ['hr-HR', 'Hrvatski (HR)'], ['uk-UA', 'Українська (UA)'], ['et-EE', 'Eesti (EE)'],
+    ['lv-LV', 'Latviešu (LV)'], ['lt-LT', 'Lietuvių (LT)'], ['en-US', 'English (US)'], ['en-GB', 'English (UK)'],
+    ['es-ES', 'Español (ES)'], ['pt-PT', 'Português (PT)'], ['fr-BE', 'Français (BE)'], ['nl-NL', 'Nederlands (NL)'],
+    ['am-ET', 'አማርኛ (ET)'], ['sw-KE', 'Kiswahili (KE)'], ['sw-TZ', 'Kiswahili (TZ)'], ['sm-WS', 'Gagana Samoa (WS)'],
+    ['to-TO', 'Lea faka-Tonga (TO)'], ['gn-PY', 'Guaraní (PY)'], ['en-ZM', 'English (ZM)'], ['en-UG', 'English (UG)'],
+    ['en-RW', 'English (RW)'], ['rw-RW', 'Ikinyarwanda'], ['es-VE', 'Español (VE)'], ['en-IN', 'English (IN)']
+  ];
+
+  /* 计价单位：法币 + 5 类资产（资产价格由用户输入） */
+  const CURRENCIES = [
+    { code: 'USD', name: '美元', type: 'fiat' },
+    { code: 'CNY', name: '人民币', type: 'fiat' },
+    { code: 'EUR', name: '欧元', type: 'fiat' },
+    { code: 'SGD', name: '新加坡元', type: 'fiat' },
+    { code: 'JPY', name: '日元', type: 'fiat' },
+    { code: 'KRW', name: '韩元', type: 'fiat' },
+    { code: 'GBP', name: '英镑', type: 'fiat' },
+    { code: 'AUD', name: '澳元', type: 'fiat' },
+    { code: 'CAD', name: '加元', type: 'fiat' },
+    { code: 'THB', name: '泰铢', type: 'fiat' },
+    { code: 'VND', name: '越南盾', type: 'fiat' },
+    { code: 'IDR', name: '印尼盾', type: 'fiat' },
+    { code: 'MYR', name: '马来西亚林吉特', type: 'fiat' },
+    { code: 'PHP', name: '菲律宾比索', type: 'fiat' },
+    { code: 'INR', name: '印度卢比', type: 'fiat' },
+    { code: 'BRL', name: '巴西雷亚尔', type: 'fiat' },
+    { code: 'ZAR', name: '南非兰特', type: 'fiat' },
+    { code: 'KES', name: '肯尼亚先令', type: 'fiat' },
+    { code: 'AED', name: '阿联酋迪拉姆', type: 'fiat' },
+    { code: 'SAR', name: '沙特里亚尔', type: 'fiat' },
+    { code: 'EACO', name: 'EACO（SPL Token）', type: 'asset' },
+    { code: 'USDT', name: 'USDT（SPL Token）', type: 'asset' },
+    { code: 'USDC', name: 'USDC（SPL Token）', type: 'asset' },
+    { code: 'eCNH', name: 'eCNH（SPL Token-2022）', type: 'asset' },
+    { code: 'SOL', name: 'SOL（原生资产）', type: 'asset' }
+  ];
+
+  global.EACO_DATA = {
+    STATS: STATS,
+    METHODS: METHODS,
+    ECONOMY: ECONOMY,
+    AI_ROLES: AI_ROLES,
+    COMPUTE_UNITS: COMPUTE_UNITS,
+    COMBINE_STEPS: COMBINE_STEPS,
+    PROPOSAL: PROPOSAL,
+    STEPS: STEPS,
+    CITY_DATA: CITY_DATA,
+    CN_HUBS: CN_HUBS,
+    FAQ: FAQ,
+    I18N: I18N,
+    LANGUAGES: LANGUAGES,
+    CURRENCIES: CURRENCIES,
+    CA: CA
+  };
+})(window);
+
+/* === js/app.js (inlined) === */
+/* EACO Global Compute · 页面交互
+ * 无第三方依赖；汇率运行时获取，失败时明确提示，不硬编码。
+ * 偏好（主题/语言/货币）本地持久化，失败时优雅降级。
+ */
+(function (global) {
+  'use strict';
+
+  const D = global.EACO_DATA;
+  if (!D) { console.error('EACO_DATA not loaded'); return; }
+
+  const $ = function (sel) { return document.querySelector(sel); };
+  const el = function (tag, cls, html) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  };
+  const esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+
+  /* ---------- 本地偏好（优雅降级） ---------- */
+  const PREFS_KEY = 'eaco_global_compute_prefs';
+  const prefs = {
+    get: function () {
+      try { return JSON.parse(global.localStorage.getItem(PREFS_KEY) || '{}') || {}; }
+      catch (e) { return {}; }
+    },
+    set: function (patch) {
+      try {
+        const next = Object.assign(prefs.get(), patch);
+        global.localStorage.setItem(PREFS_KEY, JSON.stringify(next));
+      } catch (e) { /* 隐私模式或沙箱：忽略持久化 */ }
+    }
+  };
+
+  let currentLang = 'zh';
+
+  function t(key) {
+    const pack = D.I18N[currentLang] || D.I18N.en;
+    return pack[key] != null ? pack[key] : (D.I18N.en[key] != null ? D.I18N.en[key] : key);
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const box = $('#toast');
+    box.textContent = msg;
+    box.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { box.classList.remove('show'); }, 2800);
+  }
+
+  /* ---------- 基础区块渲染 ---------- */
+  function renderStats() {
+    const box = $('#statGrid');
+    box.innerHTML = '';
+    D.STATS.forEach(function (s) {
+      const card = el('div', 'stat');
+      card.appendChild(el('b', null, esc(s.value)));
+      card.appendChild(el('span', null, esc(s.label)));
+      box.appendChild(card);
+    });
+  }
+
+  function renderCards(targetId, list) {
+    const box = $(targetId);
+    box.innerHTML = '';
+    list.forEach(function (item) {
+      const card = el('article', 'card');
+      card.appendChild(el('span', 'tag', esc(item.tag)));
+      card.appendChild(el('h3', null, esc(item.title)));
+      card.appendChild(el('p', null, esc(item.body)));
+      if (item.points && item.points.length) {
+        const ul = el('ul');
+        item.points.forEach(function (p) { ul.appendChild(el('li', null, esc(p))); });
+        card.appendChild(ul);
+      }
+      box.appendChild(card);
+    });
+  }
+
+  function renderSteps(targetId, list) {
+    const box = $(targetId);
+    box.innerHTML = '';
+    list.forEach(function (step) {
+      const li = el('li');
+      li.appendChild(el('h3', null, esc(step.title)));
+      li.appendChild(el('p', null, esc(step.body)));
+      li.appendChild(el('span', 'accept', esc(step.accept)));
+      box.appendChild(li);
+    });
+  }
+
+  /* ---------- 地球村节点图谱 ---------- */
+  function renderVillage() {
+    const box = $('#villageMap');
+    const out = $('#villageHover');
+    box.innerHTML = '';
+    D.CITY_DATA.forEach(function (c) {
+      const dot = el('button', 'village-dot tier-' + c.tier.toLowerCase());
+      dot.type = 'button';
+      dot.title = c.country + ' · ' + c.city + ' · ' + c.tier;
+      dot.setAttribute('aria-label', dot.title);
+      function show() { out.textContent = c.country + ' · ' + c.city + ' · ' + c.currency + ' · ' + c.tier; }
+      dot.addEventListener('mouseenter', show);
+      dot.addEventListener('focus', show);
+      dot.addEventListener('click', function () {
+        show();
+        $('#citySearch').value = c.city;
+        renderCityTable();
+        $('#cities').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      box.appendChild(dot);
+    });
+  }
+
+  /* ---------- AI TOKEN / 单位阶梯 ---------- */
+  function renderAiToken() {
+    renderCards('#aiRoleGrid', D.AI_ROLES);
+
+    const body = $('#unitTableBody');
+    body.innerHTML = '';
+    D.COMPUTE_UNITS.forEach(function (u) {
+      const tr = el('tr');
+      [u.layer, u.unit, u.formula, u.use].forEach(function (v) {
+        tr.appendChild(el('td', null, esc(v)));
+      });
+      body.appendChild(tr);
+    });
+
+    const ladder = $('#unitLadder');
+    ladder.innerHTML = '';
+    D.COMPUTE_UNITS.forEach(function (u) {
+      const step = el('div', 'unit-step');
+      step.appendChild(el('span', 'layer', esc(u.layer)));
+      step.appendChild(el('span', 'unit-name', esc(u.unit)));
+      step.appendChild(el('span', 'formula', esc(u.formula)));
+      ladder.appendChild(step);
+    });
+
+    renderSteps('#combineList', D.COMBINE_STEPS);
+  }
+
+  function renderProposal() {
+    const box = $('#proposalGrid');
+    box.innerHTML = '';
+    D.PROPOSAL.forEach(function (sec) {
+      const card = el('article', 'card');
+      card.appendChild(el('h3', null, esc(sec.title)));
+      card.appendChild(el('p', null, esc(sec.body)));
+      card.appendChild(el('p', 'notice', esc(sec.note)));
+      box.appendChild(card);
+    });
+  }
+
+  /* ---------- 城市表格与筛选 ---------- */
+  let currentCities = D.CITY_DATA.slice();
+
+  function initCityFilters() {
+    const regionSel = $('#regionFilter');
+    const tierSel = $('#tierFilter');
+    Array.from(new Set(D.CITY_DATA.map(function (c) { return c.region; }))).sort().forEach(function (r) {
+      const o = el('option', null, esc(r));
+      o.value = r;
+      regionSel.appendChild(o);
+    });
+    ['A', 'B', 'C'].forEach(function (tier) {
+      const o = el('option', null, tier + ' · ' + (tier === 'A' ? '高' : tier === 'B' ? '中' : '观察'));
+      o.value = tier;
+      tierSel.appendChild(o);
+    });
+  }
+
+  function renderCityTable() {
+    const body = $('#cityTableBody');
+    body.innerHTML = '';
+    const q = ($('#citySearch').value || '').trim().toLowerCase();
+    const region = $('#regionFilter').value;
+    const tier = $('#tierFilter').value;
+    currentCities = D.CITY_DATA.filter(function (c) {
+      if (region !== 'all' && c.region !== region) return false;
+      if (tier !== 'all' && c.tier !== tier) return false;
+      if (!q) return true;
+      return [c.country, c.countryEn, c.city, c.cityEn, c.lang, c.currency, c.region]
+        .join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    currentCities.forEach(function (c) {
+      const tr = el('tr');
+      tr.appendChild(el('td', null, String(c.no)));
+      tr.appendChild(el('td', null, esc(c.country) + ' <small>(' + esc(c.countryEn) + ')</small>'));
+      tr.appendChild(el('td', null, esc(c.city) + ' <small>(' + esc(c.cityEn) + ')</small>'));
+      tr.appendChild(el('td', null, esc(c.region)));
+      tr.appendChild(el('td', null, esc(c.lang)));
+      tr.appendChild(el('td', null, esc(c.currency)));
+      tr.appendChild(el('td', 'tier-' + c.tier.toLowerCase(), esc(c.tier)));
+      body.appendChild(tr);
+    });
+    $('#cityCount').textContent = currentCities.length + ' / ' + D.CITY_DATA.length;
+    $('#cityEmpty').hidden = currentCities.length !== 0;
+  }
+
+  function exportCityCsv() {
+    const header = ['#', '国家', '英文国名', '城市', '英文城市', '区域', '主要语言', '法定货币', '友好度'];
+    const rows = currentCities.map(function (c) {
+      return [c.no, c.country, c.countryEn, c.city, c.cityEn, c.region, c.lang, c.currency, c.tier];
+    });
+    const quote = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
+    const csv = '\ufeff' + [header].concat(rows).map(function (r) { return r.map(quote).join(','); }).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = el('a');
+    a.href = url;
+    a.download = 'EACO_百国百城_' + currentCities.length + '条.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast(t('exported') + ': ' + currentCities.length);
+  }
+
+  /* ---------- FAQ ---------- */
+  let currentFaq = D.FAQ.slice();
+
+  function initFaqFilters() {
+    const sel = $('#faqFilter');
+    Array.from(new Set(D.FAQ.map(function (f) { return f.cat; }))).forEach(function (cat) {
+      const o = el('option', null, esc(cat));
+      o.value = cat;
+      sel.appendChild(o);
+    });
+  }
+
+  function renderFaq() {
+    const box = $('#faqList');
+    box.innerHTML = '';
+    const q = ($('#faqSearch').value || '').trim().toLowerCase();
+    const cat = $('#faqFilter').value;
+    currentFaq = D.FAQ.filter(function (f) {
+      if (cat !== 'all' && f.cat !== cat) return false;
+      if (!q) return true;
+      return (f.q + ' ' + f.a + ' ' + f.cat).toLowerCase().indexOf(q) !== -1;
+    });
+    currentFaq.forEach(function (f) {
+      const item = el('div', 'faq-item');
+      const btn = el('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.appendChild(el('span', null, esc(f.q)));
+      btn.appendChild(el('span', 'qno', '#' + f.no + ' · ' + esc(f.cat)));
+      btn.addEventListener('click', function () {
+        const open = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      item.appendChild(btn);
+      item.appendChild(el('div', 'faq-answer', esc(f.a)));
+      box.appendChild(item);
+    });
+    $('#faqCount').textContent = currentFaq.length + ' / ' + D.FAQ.length;
+    $('#faqEmpty').hidden = currentFaq.length !== 0;
+    syncFaqToggleLabel();
+  }
+
+  function toggleAllFaq() {
+    const items = Array.prototype.slice.call($('#faqList').querySelectorAll('.faq-item'));
+    if (!items.length) return;
+    const shouldOpen = items.some(function (i) { return !i.classList.contains('open'); });
+    items.forEach(function (i) {
+      i.classList.toggle('open', shouldOpen);
+      i.querySelector('button').setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+    });
+    syncFaqToggleLabel();
+  }
+
+  function syncFaqToggleLabel() {
+    const items = $('#faqList').querySelectorAll('.faq-item');
+    const allOpen = items.length > 0 && Array.prototype.every.call(items, function (i) { return i.classList.contains('open'); });
+    $('#faqToggle').textContent = allOpen ? t('faqCollapseAll') : t('faqExpandAll');
+  }
+
+  /* ---------- 语言 / 主题 ---------- */
+  function applyI18n() {
+    document.documentElement.lang = $('#langSelect').value;
+    document.querySelectorAll('[data-i18n]').forEach(function (n) {
+      const v = t(n.getAttribute('data-i18n'));
+      if (n.tagName === 'INPUT') {
+        if (n.hasAttribute('data-i18n-ph')) n.placeholder = t(n.getAttribute('data-i18n-ph'));
+      } else if (n.tagName === 'BUTTON') {
+        if (n.hasAttribute('data-i18n')) n.textContent = v;
+      } else n.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (n) {
+      n.placeholder = t(n.getAttribute('data-i18n-ph'));
+    });
+    syncFaqToggleLabel();
+  }
+
+  function initLang() {
+    const sel = $('#langSelect');
+    D.LANGUAGES.forEach(function (pair) {
+      const o = el('option', null, pair[1] + ' · ' + pair[0]);
+      o.value = pair[0];
+      sel.appendChild(o);
+    });
+    const saved = prefs.get().lang || (/^zh/i.test(String((global.navigator && global.navigator.language) || '')) ? 'zh-CN' : 'en-US');
+    sel.value = saved;
+    setLangByCode(saved, false);
+    sel.addEventListener('change', function () {
+      const code = sel.value;
+      setLangByCode(code, true);
+      prefs.set({ lang: code });
+    });
+  }
+
+  function setLangByCode(code, notify) {
+    const base = code.split('-')[0];
+    if (base === 'zh') currentLang = 'zh';
+    else if (D.I18N[base]) currentLang = base;
+    else currentLang = 'en';
+    applyI18n();
+    document.documentElement.lang = (currentLang === 'zh' ? 'zh-CN' : 'en');
+    if (notify && currentLang === 'en' && base !== 'en') toast(t('langFallback'));
+  }
+
+  const THEMES = ['styleA', 'styleB', 'styleC'];
+  function applyTheme(theme, save) {
+    const value = THEMES.indexOf(theme) !== -1 ? theme : 'styleA';
+    document.documentElement.setAttribute('data-theme', value);
+    $('#themeSelect').value = value;
+    document.querySelectorAll('[data-theme-btn]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-theme-btn') === value);
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme-btn') === value ? 'true' : 'false');
+    });
+    if (save) {
+      prefs.set({ theme: value });
+      toast(t('ctrlTheme') + ': ' + $('#themeSelect').selectedOptions[0].textContent);
+    }
+  }
+
+  function initTheme() {
+    applyTheme(prefs.get().theme || 'styleA', false);
+    $('#themeSelect').addEventListener('change', function () { applyTheme(this.value, true); });
+    document.querySelectorAll('[data-theme-btn]').forEach(function (b) {
+      b.addEventListener('click', function () { applyTheme(b.getAttribute('data-theme-btn'), true); });
+    });
+  }
+
+  /* ---------- 滚动：进度 / 返回顶部 / 导航高亮 ---------- */
+  function initScroll() {
+    const progress = $('#scrollProgress');
+    const top = $('#backToTop');
+    function onScroll() {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+      top.classList.toggle('show', h.scrollTop > 480);
+    }
+    global.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    top.addEventListener('click', function () { global.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    if ('IntersectionObserver' in global) {
+      const links = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+        });
+      }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+      document.querySelectorAll('main section[id]').forEach(function (s) { obs.observe(s); });
+    }
+  }
+
+  /* ---------- 汇率与换算 ---------- */
+  let rateCache = null;
+  let rateError = false;
+  const RATE_URL = 'https://open.er-api.com/v6/latest/USD';
+
+  function fetchRates() {
+    if (rateCache) return Promise.resolve(rateCache);
+    if (rateError) return Promise.reject(new Error('rate unavailable'));
+    const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+    const finish = function () { if (timer) clearTimeout(timer); };
+    return fetch(RATE_URL, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { finish(); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (json) {
+        if (!json || json.result !== 'success' || !json.rates) throw new Error('bad payload');
+        rateCache = json.rates;
+        return rateCache;
+      })
+      .catch(function (e) { finish(); rateError = true; throw e; });
+  }
+
+  function initCurrency() {
+    const from = $('#convFrom');
+    const to = $('#convTo');
+    D.CURRENCIES.forEach(function (c) {
+      [from, to].forEach(function (sel) {
+        const o = el('option', null, c.code + ' · ' + c.name);
+        o.value = c.code;
+        sel.appendChild(o);
+      });
+    });
+    const saved = prefs.get().pair || ['USD', 'CNY'];
+    from.value = saved[0] || 'USD';
+    to.value = saved[1] || 'CNY';
+    from.addEventListener('change', savePair);
+    to.addEventListener('change', savePair);
+
+    document.querySelectorAll('[data-pair]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const parts = b.getAttribute('data-pair').split(',');
+        from.value = parts[0];
+        to.value = parts[1];
+        savePair();
+        doConvert();
+      });
+    });
+    $('#swapUnits').addEventListener('click', function () {
+      const a = from.value;
+      from.value = to.value;
+      to.value = a;
+      savePair();
+      doConvert();
+    });
+  }
+
+  function savePair() {
+    prefs.set({ pair: [$('#convFrom').value, $('#convTo').value] });
+  }
+
+  function manualUsdPrice(code) {
+    const map = { EACO: '#priceEACO', USDT: '#priceUSDT', USDC: '#priceUSDC', eCNH: '#priceECNH', SOL: '#priceSOL' };
+    const sel = map[code];
+    if (!sel) return null;
+    const v = parseFloat($(sel).value);
+    return isFinite(v) && v >= 0 ? v : null;
+  }
+
+  function unitToUsd(code, rates) {
+    const item = D.CURRENCIES.find(function (c) { return c.code === code; });
+    if (!item) return null;
+    if (item.type === 'asset') return manualUsdPrice(code);
+    if (!rates || !rates[code]) return null;
+    return 1 / rates[code];
+  }
+
+  function usdToUnit(code, rates) {
+    const item = D.CURRENCIES.find(function (c) { return c.code === code; });
+    if (!item) return null;
+    if (item.type === 'asset') {
+      const p = manualUsdPrice(code);
+      return (p != null && p > 0) ? 1 / p : null;
+    }
+    if (!rates || !rates[code]) return null;
+    return rates[code];
+  }
+
+  function doConvert() {
+    const out = $('#convResult');
+    const amount = parseFloat($('#convAmount').value);
+    const from = $('#convFrom').value;
+    const to = $('#convTo').value;
+    if (!isFinite(amount) || amount < 0) { out.textContent = t('invalidAmount'); return; }
+    if (from === to) { out.textContent = t('convSame'); return; }
+
+    const hasFiat = D.CURRENCIES.some(function (c) {
+      return c.type === 'fiat' && (c.code === from || c.code === to);
+    });
+
+    function finish(rates) {
+      const inUsd = unitToUsd(from, rates);
+      const outRate = usdToUnit(to, rates);
+      if (inUsd == null || outRate == null) { out.textContent = t('noPrice'); return; }
+      const result = amount * inUsd * outRate;
+      const digits = result >= 1000 ? 2 : 6;
+      out.textContent = t('convOk') + ': ' + amount + ' ' + from + ' ≈ ' +
+        result.toLocaleString('zh-CN', { maximumFractionDigits: digits }) + ' ' + to +
+        '（' + t('rateSource') + '）';
+    }
+
+    fetchRates().then(finish).catch(function () {
+      if (hasFiat) { out.textContent = t('rateUnavailable'); return; }
+      finish(null);
+    });
+  }
+
+  /* ---------- CA 单一数据源注入与复制 ---------- */
+  function injectCa() {
+    document.querySelectorAll('[data-ca-slot]').forEach(function (node) {
+      const key = node.getAttribute('data-ca-slot');
+      if (D.CA[key]) node.textContent = D.CA[key];
+    });
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); })
+        .catch(function () { fallbackCopy(text, okMsg); });
+    } else fallbackCopy(text, okMsg);
+  }
+
+  function fallbackCopy(text, okMsg) {
+    const ta = el('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast(okMsg); }
+    catch (e) { toast(t('copyFailed')); }
+    document.body.removeChild(ta);
+  }
+
+  function initCopy() {
+    document.querySelectorAll('.copy-ca').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const key = btn.getAttribute('data-copy-ca');
+        const ca = D.CA[key];
+        if (ca) copyText(ca, t('copied') + ': ' + ca);
+      });
+    });
+    $('#copyAllCa').addEventListener('click', function () {
+      const text = 'EACO (SPL Token): ' + D.CA.EACO + '\n' + 'eCNH (SPL Token-2022): ' + D.CA.ECNH + '\n' + t('caWarning');
+      copyText(text, t('copiedAllCa'));
+    });
+  }
+
+  /* ---------- 启动 ---------- */
+  document.addEventListener('DOMContentLoaded', function () {
+    injectCa();
+    renderStats();
+    renderVillage();
+    renderCards('#methodGrid', D.METHODS);
+    renderCards('#economyGrid', D.ECONOMY);
+    renderAiToken();
+    renderProposal();
+    renderSteps('#stepList', D.STEPS);
+    initCityFilters();
+    renderCityTable();
+    initFaqFilters();
+    renderFaq();
+    initLang();
+    initTheme();
+    initCurrency();
+    initCopy();
+    initScroll();
+
+    ['#citySearch', '#regionFilter', '#tierFilter'].forEach(function (s) {
+      $(s).addEventListener('input', renderCityTable);
+      $(s).addEventListener('change', renderCityTable);
+    });
+    ['#faqSearch', '#faqFilter'].forEach(function (s) {
+      $(s).addEventListener('input', renderFaq);
+      $(s).addEventListener('change', renderFaq);
+    });
+    $('#convButton').addEventListener('click', doConvert);
+    $('#convAmount').addEventListener('keydown', function (e) { if (e.key === 'Enter') doConvert(); });
+    $('#exportCsv').addEventListener('click', exportCityCsv);
+    $('#faqToggle').addEventListener('click', toggleAllFaq);
+  });
+})(window);
+
+</script>
+</body>
+</html>
