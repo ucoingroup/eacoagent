@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="从 8 个 GitHub 开源项目看 AI 与命理:算法是硬的,效果别当真。整理 10 个可复用工程 Skill,赋能 EACO 地球村。">
+<title>EACO | AI + 玄学开源地图 · 算法是硬的,效果别当真</title>
+<style>
+/* ============ 主题变量 ============ */
+:root{
+  --font-sans: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono: "SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --maxw: 1140px;
+}
+body[data-theme="cosmic"]{
+  --bg:#070b1c; --bg-soft:#0e1430; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --text:#eef2ff; --dim:#a8b2da; --accent:#5eead4; --accent-2:#a78bfa; --accent-3:#f0abfc;
+  --border:rgba(255,255,255,.13); --shadow:0 22px 70px rgba(0,0,0,.5);
+  --chip:rgba(94,234,212,.12); --warn:#fbbf24;
+  background:
+    radial-gradient(1100px 560px at 12% -8%, rgba(94,234,212,.10), transparent 62%),
+    radial-gradient(1000px 520px at 88% 6%, rgba(167,139,250,.16), transparent 62%),
+    radial-gradient(2px 2px at 24px 36px, rgba(255,255,255,.32) 50%, transparent 51%),
+    radial-gradient(1px 1px at 128px 92px, rgba(255,255,255,.28) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 76px 168px, rgba(255,255,255,.22) 50%, transparent 51%),
+    var(--bg);
+  background-size: auto,auto,190px 190px,150px 150px,230px 230px,auto;
+  background-attachment: fixed;
+}
+body[data-theme="earth"]{
+  --bg:#f4f7f1; --bg-soft:#e9f0e5; --surface:#ffffff; --surface-2:#eff6ee;
+  --text:#173324; --dim:#567062; --accent:#1f7a4d; --accent-2:#2b6f9e; --accent-3:#a8762f;
+  --border:rgba(31,122,77,.20); --shadow:0 18px 48px rgba(23,51,36,.12);
+  --chip:rgba(31,122,77,.09); --warn:#a8762f;
+  background:
+    radial-gradient(900px 500px at 5% -10%, rgba(43,111,158,.09), transparent 60%),
+    radial-gradient(900px 480px at 95% 0%, rgba(31,122,77,.10), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 79px, rgba(31,122,77,.06) 80px),
+    repeating-linear-gradient(90deg, transparent 0 79px, rgba(31,122,77,.06) 80px),
+    var(--bg);
+  background-attachment: fixed;
+}
+body[data-theme="neon"]{
+  --bg:#0b0119; --bg-soft:#170329; --surface:rgba(255,46,151,.055); --surface-2:rgba(0,240,255,.075);
+  --text:#fdf4ff; --dim:#cba9dd; --accent:#ff2e97; --accent-2:#00f0ff; --accent-3:#fcee0a;
+  --border:rgba(255,46,151,.32); --shadow:0 0 40px rgba(255,46,151,.16);
+  --chip:rgba(255,46,151,.13); --warn:#fcee0a;
+  background:
+    radial-gradient(800px 420px at 10% -5%, rgba(255,46,151,.18), transparent 60%),
+    radial-gradient(900px 480px at 90% 8%, rgba(0,240,255,.13), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 59px, rgba(0,240,255,.045) 60px),
+    repeating-linear-gradient(90deg, transparent 0 59px, rgba(0,240,255,.045) 60px),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* ============ 基础 ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  margin:0; font-family:var(--font-sans); color:var(--text); line-height:1.75;
+  font-size:16px; -webkit-font-smoothing:antialiased; transition:background-color .45s ease,color .35s ease;
+}
+a{color:inherit;text-decoration:none}
+button,select{font-family:inherit}
+img{max-width:100%}
+::selection{background:var(--accent);color:#04121a}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--font-mono)}
+.grad{background:linear-gradient(100deg,var(--accent),var(--accent-2) 55%,var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ============ 顶部工具栏 ============ */
+.toolbar{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.toolbar-inner{max-width:var(--maxw);margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:18px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#06121c;box-shadow:0 0 22px color-mix(in srgb,var(--accent) 45%,transparent);
+}
+.nav{display:flex;gap:4px;align-items:center;flex:1;flex-wrap:wrap}
+.nav a{
+  padding:7px 12px;border-radius:999px;font-size:14px;color:var(--dim);font-weight:600;
+  border:1px solid transparent;transition:.2s;white-space:nowrap;
+}
+.nav a:hover{color:var(--text);background:var(--surface-2);border-color:var(--border)}
+.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ctl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);font-weight:700;letter-spacing:.05em}
+.ctl select{
+  appearance:none;background:var(--surface);color:var(--text);border:1px solid var(--border);
+  border-radius:10px;padding:7px 30px 7px 11px;font-size:13px;font-weight:600;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);
+  background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+.ctl select:focus-visible,.theme-btn:focus-visible,.nav a:focus-visible,.copy-btn:focus-visible,.menu-btn:focus-visible,.to-top:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;
+}
+.themes{display:flex;gap:6px}
+.theme-btn{
+  display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;cursor:pointer;
+  background:var(--surface);border:1px solid var(--border);color:var(--dim);font-size:12px;font-weight:700;transition:.2s;
+}
+.theme-btn:hover{color:var(--text);transform:translateY(-1px)}
+.theme-btn[aria-pressed="true"]{color:var(--text);border-color:var(--accent);background:var(--chip);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent) inset}
+.sw{width:12px;height:12px;border-radius:4px;display:inline-block;flex:none}
+.sw.cosmic{background:linear-gradient(135deg,#5eead4,#a78bfa)}
+.sw.earth{background:linear-gradient(135deg,#1f7a4d,#88c999)}
+.sw.neon{background:linear-gradient(135deg,#ff2e97,#00f0ff)}
+.menu-btn{display:none;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:18px;line-height:1}
+
+/* ============ Hero ============ */
+.hero{padding:88px 0 64px;position:relative;overflow:hidden}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;padding:7px 15px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:12px;
+  font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:26px;
+}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.hero h1{font-size:clamp(34px,6vw,68px);line-height:1.12;margin:0 0 22px;font-weight:900;letter-spacing:-.02em}
+.hero h1 .small{display:block;font-size:clamp(19px,2.6vw,30px);font-weight:700;margin-top:12px;color:var(--dim);letter-spacing:0}
+.hero-sub{font-size:clamp(16px,2vw,19px);color:var(--dim);max-width:800px;margin:0 0 30px}
+.stance{
+  border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:var(--radius-sm);
+  background:var(--surface);padding:18px 22px;max-width:900px;display:flex;gap:14px;align-items:flex-start;
+}
+.stance b{color:var(--warn);white-space:nowrap}
+.stance p{margin:0;color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;max-width:880px}
+.stat{border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);padding:18px 20px}
+.stat .num{font-size:30px;font-weight:900;line-height:1;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{font-size:13px;color:var(--dim);margin-top:8px;font-weight:600}
+
+/* ============ 通用 section ============ */
+section{padding:72px 0}
+.sec-head{margin-bottom:34px}
+.sec-num{font-family:var(--font-mono);font-size:13px;color:var(--accent);letter-spacing:.18em;font-weight:700}
+.sec-head h2{font-size:clamp(27px,4vw,42px);line-height:1.2;margin:10px 0 12px;font-weight:900;letter-spacing:-.01em}
+.sec-head p{margin:0;color:var(--dim);max-width:820px;font-size:16px}
+
+/* 分类卡片 */
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.cat{
+  position:relative;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);
+  padding:26px 26px 26px 30px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.cat:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:var(--shadow)}
+.cat::before{content:attr(data-n);position:absolute;right:14px;top:-14px;font-size:96px;font-weight:900;font-family:var(--font-mono);color:var(--accent);opacity:.07;line-height:1}
+.cat h3{margin:0 0 10px;font-size:21px;font-weight:800;position:relative}
+.cat p{margin:0;color:var(--dim);font-size:15px;position:relative}
+
+/* 项目卡片 */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.proj{
+  border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:24px;
+  display:flex;flex-direction:column;gap:14px;transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.proj:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent-2) 55%,transparent);box-shadow:var(--shadow)}
+.proj-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.proj-name{font-family:var(--font-mono);font-size:15px;font-weight:700;word-break:break-all;color:var(--text)}
+.proj-name::before{content:"›";color:var(--accent);margin-right:8px;font-size:19px}
+.tag{
+  display:inline-block;padding:4px 10px;border-radius:999px;background:var(--chip);
+  color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.04em;border:1px solid var(--border);white-space:nowrap;
+}
+.proj-desc{margin:0;font-size:15px}
+.proj-note{
+  margin:0;font-size:13.5px;color:var(--warn);border-top:1px dashed var(--border);padding-top:12px;
+}
+.proj-note::before{content:"!";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--warn);color:var(--bg);font-weight:900;font-size:11px;margin-right:8px}
+.proj-meta{font-family:var(--font-mono);font-size:12px;color:var(--dim);opacity:.9}
+
+/* Skill 卡片 */
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skill{
+  border:1px solid var(--border);border-radius:var(--radius);padding:22px;background:var(--surface);
+  position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.skill:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:var(--shadow)}
+.skill-idx{font-family:var(--font-mono);font-size:12px;color:var(--accent);font-weight:800;letter-spacing:.1em}
+.skill h3{margin:8px 0 6px;font-size:19px;font-weight:800;line-height:1.35}
+.skill .from{font-family:var(--font-mono);font-size:12px;color:var(--dim);margin-bottom:12px}
+.skill .from::before{content:"SOURCE: ";color:var(--accent-2);font-weight:800}
+.skill .desc{margin:0 0 14px;font-size:14.5px;color:var(--text)}
+.eaco-map{
+  border-top:1px solid var(--border);padding-top:12px;font-size:13.5px;color:var(--dim);
+  display:flex;gap:10px;align-items:flex-start;
+}
+.eaco-map b{color:var(--accent);white-space:nowrap}
+.eaco-map b::before{content:"EACO → "}
+
+/* 判断 / 实话 / 建议 */
+.judge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.judge{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:22px}
+.judge .jn{font-family:var(--font-mono);font-size:12px;color:var(--accent);font-weight:800}
+.judge h3{margin:8px 0 10px;font-size:18px}
+.judge p{margin:0;font-size:14.5px;color:var(--dim)}
+.concl{margin-top:18px;border:1px dashed var(--border);border-radius:var(--radius-sm);padding:18px 22px;background:var(--surface-2);font-size:15px}
+.truth-list{display:grid;gap:14px}
+.truth{
+  border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:var(--radius-sm);
+  background:var(--surface);padding:18px 22px;display:flex;gap:16px;align-items:flex-start;
+}
+.truth .tn{font-family:var(--font-mono);font-size:22px;font-weight:900;color:var(--warn);line-height:1.2;flex:none}
+.truth p{margin:0;font-size:15px}
+.read-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:read}
+.read{
+  border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:22px;position:relative;
+}
+.read::before{
+  counter-increment:read;content:"0" counter(read);font-family:var(--font-mono);font-size:13px;color:var(--accent);font-weight:800;
+}
+.read p{margin:8px 0 0;font-size:15px}
+.read-end{margin-top:18px;text-align:center;font-size:17px;font-weight:800;color:var(--accent)}
+
+/* ============ EACO 信息区 ============ */
+.eaco-zone{
+  position:relative;border:1px solid var(--border);border-radius:26px;padding:40px;
+  background:
+    radial-gradient(700px 320px at 0% 0%, color-mix(in srgb,var(--accent) 12%,transparent), transparent 65%),
+    radial-gradient(700px 320px at 100% 100%, color-mix(in srgb,var(--accent-2) 12%,transparent), transparent 65%),
+    var(--surface);
+  box-shadow:var(--shadow);
+}
+.eaco-zone::before{
+  content:"";position:absolute;inset:0;border-radius:26px;padding:1px;pointer-events:none;
+  background:linear-gradient(120deg,var(--accent),transparent 35%,transparent 65%,var(--accent-2));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.eaco-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.eaco-head .mark{
+  width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:26px;font-weight:900;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#06121c;flex:none;
+}
+.eaco-head h2{margin:0;font-size:clamp(24px,3.5vw,36px);font-weight:900;line-height:1.2}
+.eaco-lead{margin:0 0 26px;color:var(--dim);font-size:15px}
+.original-note{
+  font-size:12.5px;color:var(--dim);background:var(--surface-2);border:1px dashed var(--border);
+  padding:10px 14px;border-radius:10px;margin-bottom:26px;
+}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fact{border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px;background:var(--surface-2)}
+.fact .k{font-size:12px;color:var(--accent);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.fact .v{font-size:15px;font-weight:700;line-height:1.6;word-break:break-word}
+.fact.wide{grid-column:1/-1}
+.ca-box{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);border-radius:var(--radius-sm);
+  padding:14px 16px;background:var(--chip);
+}
+.ca-box code{font-family:var(--font-mono);font-size:13px;word-break:break-all;flex:1;min-width:240px;font-weight:700}
+.copy-btn{
+  border:1px solid var(--accent);background:var(--accent);color:#06121c;font-weight:800;font-size:13px;
+  padding:9px 16px;border-radius:10px;cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.copy-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.ca-hint{font-size:13px;color:var(--warn);font-weight:800;margin-top:10px}
+.elements{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
+.element{border-left:3px solid var(--accent);padding:6px 0 6px 14px;font-size:14.5px;font-weight:700}
+.element.en{border-left-color:var(--accent-2);font-family:var(--font-mono);font-size:13px;line-height:1.7}
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:goal}
+.goals li{counter-increment:goal;display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.goals li::before{
+  content:counter(goal,decimal-leading-zero);font-family:var(--font-mono);font-size:12px;font-weight:900;color:var(--accent);
+  width:28px;height:28px;border-radius:8px;background:var(--chip);display:grid;place-items:center;flex:none;border:1px solid var(--border);
+}
+.principle{margin-top:18px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 18px;background:var(--surface);font-size:15px;font-weight:700}
+.principle b{color:var(--accent)}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.link-btn{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface-2);
+  color:var(--text);padding:11px 18px;border-radius:12px;font-size:14px;font-weight:700;transition:.2s;
+}
+.link-btn:hover{border-color:var(--accent);background:var(--chip);transform:translateY(-2px)}
+.link-btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#06121c;border-color:transparent}
+.link-btn::after{content:"↗";font-size:15px}
+.disclaimer{
+  margin-top:28px;border:1px solid var(--warn);border-radius:var(--radius-sm);padding:16px 18px;
+  background:color-mix(in srgb,var(--warn) 8%,transparent);font-size:13.5px;line-height:1.7;
+}
+.disclaimer b{color:var(--warn)}
+.disclaimer p{margin:0}
+
+/* ============ Footer ============ */
+footer{border-top:1px solid var(--border);margin-top:40px;padding:36px 0 60px}
+.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;color:var(--dim);font-size:13.5px}
+.footer-brand{font-weight:800;color:var(--text)}
+.to-top{
+  position:fixed;right:24px;bottom:24px;z-index:40;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer;font-size:20px;
+  box-shadow:var(--shadow);backdrop-filter:blur(10px);transition:.2s;opacity:0;pointer-events:none;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--accent);color:#06121c;transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);z-index:80;
+  background:var(--text);color:var(--bg);padding:12px 22px;border-radius:999px;font-size:14px;font-weight:800;
+  opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* RTL */
+html[dir="rtl"] .stance{border-left:none;border-right:4px solid var(--warn)}
+html[dir="rtl"] .truth{border-left:none;border-right:4px solid var(--warn)}
+html[dir="rtl"] .element{border-left:none;border-right:3px solid var(--accent)}
+html[dir="rtl"] .element.en{border-right-color:var(--accent-2)}
+html[dir="rtl"] .proj-note::before{margin-right:0;margin-left:8px}
+html[dir="rtl"] .skill .from::before{content:"المصدر: "}
+html[dir="rtl"] .eaco-map b::before{content:"إيكاو ← "}
+
+/* ============ 响应式 ============ */
+@media(max-width:960px){
+  .nav{order:3;flex-basis:100%;display:none}
+  .nav.open{display:flex}
+  .menu-btn{display:block}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .judge-grid,.read-list{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .toolbar-inner{padding:10px 16px}
+  .hero{padding:60px 0 46px}
+  .wrap{padding:0 18px}
+  section{padding:54px 0}
+  .cat-grid,.proj-grid,.skill-grid,.facts,.elements{grid-template-columns:1fr}
+  .eaco-zone{padding:24px}
+  .fact.wide{grid-column:auto}
+  .controls{gap:10px}
+  .ctl span{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-theme="cosmic">
+
+<!-- 工具栏 -->
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <a class="brand" href="#top"><span class="brand-mark">E</span><span data-i18n="brand">EACO · AI玄学实验室</span></a>
+    <nav class="nav" id="nav">
+      <a href="#overview" data-i18n="nav_overview">四大分类</a>
+      <a href="#projects" data-i18n="nav_projects">八个项目</a>
+      <a href="#skills" data-i18n="nav_skills">十个Skill</a>
+      <a href="#judgement" data-i18n="nav_judgement">我的判断</a>
+      <a href="#truth" data-i18n="nav_truth">三句实话</a>
+      <a href="#eaco" data-i18n="nav_eaco">EACO 信息</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单" aria-expanded="false">☰</button>
+    <div class="controls">
+      <label class="ctl"><span data-i18n="select_lang">语言</span>
+        <select id="langSelect" aria-label="选择语言">
+          <option value="zh">简体中文</option>
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ar">العربية</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="pt">Português</option>
+          <option value="bn">বাংলা</option>
+          <option value="ru">Русский</option>
+          <option value="ja">日本語</option>
+        </select>
+      </label>
+      <div class="ctl"><span data-i18n="select_theme">风格</span>
+        <div class="themes" role="group" aria-label="设计风格">
+          <button class="theme-btn" data-theme="cosmic" aria-pressed="true"><i class="sw cosmic"></i><span data-i18n="theme_cosmic">深空</span></button>
+          <button class="theme-btn" data-theme="earth" aria-pressed="false"><i class="sw earth"></i><span data-i18n="theme_earth">地球村</span></button>
+          <button class="theme-btn" data-theme="neon" aria-pressed="false"><i class="sw neon"></i><span data-i18n="theme_neon">霓虹</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hero -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker" data-i18n="hero_kicker">GitHub 开源调研 · 2026</span>
+    <h1><span class="grad" data-i18n="hero_title">AI + 玄学：算法是硬的，效果别当真</span><span class="small" data-i18n="hero_subtitle">8 个开源项目、10 个可复用 Skill，以及它们如何赋能 EACO 地球村</span></h1>
+    <p class="hero-sub" data-i18n="hero_desc">这类项目里藏着两种完全不同的东西：一种是真算法，把几千年前的排盘规则写成可执行代码；另一种是话术包装，套个大模型就开始输出人生建议。分清楚这两种，比讨论「准不准」有用。</p>
+    <div class="stance"><b data-i18n="stance_label">先把立场说清楚</b><p data-i18n="stance_text">我不信命理，也不建议任何人拿它做决定。以下内容只谈代码结构、工程方法与产品化路径，不对命理有效性做任何背书。</p></div>
+    <div class="stats">
+      <div class="stat"><div class="num">08</div><div class="lbl" data-i18n="stat_projects">个开源项目</div></div>
+      <div class="stat"><div class="num">10</div><div class="lbl" data-i18n="stat_skills">个可复用 Skill</div></div>
+      <div class="stat"><div class="num">10</div><div class="lbl" data-i18n="stat_langs">种语言</div></div>
+      <div class="stat"><div class="num">03</div><div class="lbl" data-i18n="stat_themes">套设计风格</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 四大分类 -->
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">01 / OVERVIEW</div><h2 data-i18n="sec1_title">四类项目，四种工程价值</h2><p data-i18n="sec1_desc">从纯算法到商业化产品，同一主题下的四种完全不同的东西。看懂分类，才知道该从哪一层取经。</p></div>
+    <div class="cat-grid">
+      <div class="cat" data-n="01"><h3 data-i18n="cat1_t">第一类 · 纯算法，跟玄学没关系</h3><p data-i18n="cat1_d">排盘本质是历法换算加规则查表。给定出生时间，算出天干地支、节气位置、五行分布，全是确定性计算，输入相同输出永远相同。</p></div>
+      <div class="cat" data-n="02"><h3 data-i18n="cat2_t">第二类 · 把结果画出来</h3><p data-i18n="cat2_d">把推演出来的起伏画成股票 K 线图。红绿柱子一拉，什么时候顺、什么时候背，一眼看完。用成熟图表语言承接陌生信息。</p></div>
+      <div class="cat" data-n="03"><h3 data-i18n="cat3_t">第三类 · 封装成 Agent，这里有真东西</h3><p data-i18n="cat3_d">定位为 Agent Skill 运行时里的一个技能，一个输入口，六种方法。真正值得读的是它的输入、交付与边界契约设计。</p></div>
+      <div class="cat" data-n="04"><h3 data-i18n="cat4_t">第四类 · 做成产品卖出去</h3><p data-i18n="cat4_d">看的是工程完成度，不是算法。完整 Web 应用、可供集成的 API、公开语料微调的对话模型，三层路径都有人走通。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 八个项目 -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">02 / REPOSITORIES</div><h2 data-i18n="sec2_title">八个仓库，逐个拆开看</h2><p data-i18n="sec2_desc">按原文调研口径记录 star 数与更新时间。数据会变，看的是结构与方法，不是数字本身。</p></div>
+    <div class="proj-grid">
+      <article class="proj"><div class="proj-top"><span class="proj-name">kentang2017/kinqimen</span><span class="tag" data-i18n="tag_algo">纯算法</span></div><div class="proj-meta">175 ★ · Python · 2026.10</div><p class="proj-desc" data-i18n="p1_desc">这批里最硬的一个。做「三式」：奇门遁甲、大六壬、太乙神数；奇门细分金函玉镜日家奇门、拆补置闰时家奇门、刻家奇门三种排法。</p><p class="proj-note" data-i18n="p1_note">拆补与置闰两套起局规则历史上有争议，它两套都实现，让调用方自己选——不确定的地方不替你拍板。</p></article>
+      <article class="proj"><div class="proj-top"><span class="proj-name">allanpk716/BaziEval</span><span class="tag" data-i18n="tag_algo">纯算法</span></div><div class="proj-meta">162 ★ · C++ / Flask · 2019</div><p class="proj-desc" data-i18n="p2_desc">C++ 写八字五行计算，外面套一个 Flask 网页。核心是算法，界面只是壳。</p><p class="proj-note" data-i18n="p2_note">最后一次提交停在 2019 年。农历库、节气表这类跟着时间走的数据大概率已不准，更适合当算法参考而非直接使用。</p></article>
+      <article class="proj"><div class="proj-top"><span class="proj-name">gongzisahan/sizhu-programming</span><span class="tag" data-i18n="tag_model">领域建模</span></div><div class="proj-meta">114 ★ · 领域模型</div><p class="proj-desc" data-i18n="p3_desc">不急着做工具，而是把四柱当成一套领域模型来拆：天干地支是枚举，五行生克是关系，十神是派生属性。作者称它是「当老天是 Python 程序员」。</p><p class="proj-note" data-i18n="p3_note">价值在于把口头传承的规则逼成没有歧义的表述——这个转换过程本身就有意思，跟信不信无关。</p></article>
+      <article class="proj"><div class="proj-top"><span class="proj-name">miounet11/life-kline</span><span class="tag" data-i18n="tag_visual">可视化</span></div><div class="proj-meta">445 ★ · TypeScript · 自托管</div><p class="proj-desc" data-i18n="p4_desc">八个里 star 最高。把推演出的起伏画成股票 K 线图，红绿柱子一拉，一眼看完。支持自托管，含排盘录入、走势图、分析报告、个人面板。</p><p class="proj-note" data-i18n="p4_note">K 线的红绿来自真实交易，命理曲线是规则算出来的。形式一样、性质不同，看的时候别把可信度混在一起。</p></article>
+      <article class="proj"><div class="proj-top"><span class="proj-name">shizhilya/yuan</span><span class="tag" data-i18n="tag_agent">Agent Skill</span></div><div class="proj-meta">205 ★ · Skill 运行时</div><p class="proj-desc" data-i18n="p5_desc">八个里最值得读。定位为 Codex、Claude Code 与各类 Agent Skill 运行时里的一个技能：一个输入口，六种方法——八字、称骨、数字、西方占星、吠陀、紫微。</p><p class="proj-note" data-i18n="p5_note">它说自己是「不是形而上学路由器」，不把几套体系叠起来互相印证，因为那只会制造虚假的确定性。</p></article>
+      <article class="proj"><div class="proj-top"><span class="proj-name">Gochatsurtsumia/mystic-oracle</span><span class="tag" data-i18n="tag_product">产品化</span></div><div class="proj-meta">36 ★ · React / Node.js · Groq Llama 3</div><p class="proj-desc" data-i18n="p6_desc">React 加 Node.js 的完整 Web 应用，底层接 Groq 跑 Llama 3。前端动效和视觉氛围做得相当到位。</p><p class="proj-note" data-i18n="p6_note">想学「怎么把概念包装成有质感的网页」，可以直接当模板看。</p></article>
+      <article class="proj"><div class="proj-top"><span class="proj-name">apiverve/fortuneteller-api</span><span class="tag" data-i18n="tag_product">产品化</span></div><div class="proj-meta">44 ★ · C# · 2026.11</div><p class="proj-desc" data-i18n="p7_desc">做的不是应用而是 API：几个维度，多语言 SDK。2026 年 11 月仍在提交。</p><p class="proj-note" data-i18n="p7_note">这条路的想象空间在于被集成——你不做前端，你成为别人产品里的一个接口。</p></article>
+      <article class="proj"><div class="proj-top"><span class="proj-name">harshitaachadha/Zoltar</span><span class="tag" data-i18n="tag_product">产品化</span></div><div class="proj-meta">61 ★ · NLTK · 2023</div><p class="proj-desc" data-i18n="p8_desc">用 NLTK 做的对话模型，训练数据来自公开的占星讨论和新闻报道。停在 2023 年，技术上落后了。</p><p class="proj-note" data-i18n="p8_note">但「怎么用公开语料训练一个特定领域的对话模型」这个思路还能看。</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 十个 Skill -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">03 / SKILLS</div><h2 data-i18n="sec3_title">最有用的 10 个 Skill，赋能 EACO 地球</h2><p data-i18n="sec3_desc">把八个仓库里真正能复用的工程范式抽出来，逐一映射到 EACO 的目标：提升个体认知、提升组织效率、推动社会文明进步、促进地球可持续发展、融合 100 个认知模型。这里是方法论借鉴，不是命理有效性背书。</p></div>
+    <div class="skill-grid">
+      <article class="skill"><div class="skill-idx">SKILL 01</div><h3 data-i18n="s1_n">历法规则建模</h3><div class="from">kentang2017/kinqimen</div><p class="desc" data-i18n="s1_d">把时间、节气、干支换算写成确定性函数：同一输入永远同一输出，规则可测试、可回归。</p><div class="eaco-map"><b data-i18n="eaco_label">赋能</b><span data-i18n="s1_e">为「融合 100 个认知模型」提供可计算的时空底座，让文化规则进入可执行、可验证的工程形态。</span></div></article>
+      <article class="skill"><div class="skill-idx">SKILL 02</div><h3 data-i18n="s2_n">争议选项暴露</h3><div class="from">kentang2017/kinqimen</div><p class="desc" data-i18n="s2_d">遇到历史上有分歧的规则，不替用户拍板，把方案全部实现并交给调用方选择。</p><div class="eaco-map"><b data-i18n="eaco_label">赋能</b><span data-i18n="s2_e">服务「全球协作」：尊重多元路径，把分歧显式化而不是藏起来，提升组织决策的透明度。</span></div></article>
+      <article class="skill"><div class="skill-idx">SKILL 03</div><h3 data-i18n="s3_n">领域模型抽象</h3><div class="from">gongzisahan/sizhu-programming</div><p class="desc" data-i18n="s3_d">用枚举表达实体、用关系表达生克、用派生属性表达结论，把口头传承逼成无歧义表述。</p><div class="eaco-map"><b data-i18n="eaco_label">赋能</b><span data-i18n="s3_e">把社区共识转成清晰的数据契约，直接支撑「提升组织效率」与认知模型的标准化。</span></div></article>
+      <article class="skill"><div class="skill-idx">SKILL 04</div><h3 data-i18n="s4_n">确定性内核 + 可换外壳</h3><div class="from">allanpk716/BaziEval</div><p class="desc" data-i18n="s4_d">计算核心与展示层解耦：算法可独立审计，界面可随时替换，数据过期不污染核心逻辑。</p><div class="eaco-map"><b data-i18n="eaco_label">赋能</b><span data-i18n="s4_e">对应「AI + RWA + Web3」产品分层：让核心规则可审计、前端体验可迭代，降低长期维护成本。</span></div></article>
+      <article class="skill"><div class="skill-idx">SKILL 05</div><h3 data-i18n="s5_n">熟悉容器包装</h3><div class="from">miounet11/life-kline</div><p class="desc" data-i18n="s5_d">不是把复杂的东西讲简单，而是找一个用户已经会的框架——比如 K 线——把新东西装进去。</p><div class="eaco-map"><b data-i18n="eaco_label">赋能</b><span data-i18n="s5_e">降低 Web3 与 AI 的认知门槛，服务「提升个体认知」；用世界通用的图表语言讲全球故事。</span></div></article>
+      <article class="skill"><div class="skill-idx">SKILL 06</div><h3 data-i18n="s6_n">统一输入契约</h3><div class="from">shizhilya/yuan</div><p class="desc" data-i18n="s6_d">所有体系只认一份出生数据，不允许各算各的、各编各的，从源头消除口径漂移。</p><div class="eaco-map"><b data-i18n="eaco_label">赋能</b><span data-i18n="s6_e">对应「全球协作」的数据标准化：一个入口、一份事实来源，跨语言跨区域协作才有共同基准。</span></div></article>
+      <article class="skill"><div class="skill-idx">SKILL 07</div><h3 data-i18n="s7_n">统一交付契约</h3><div class="from">shizhilya/yuan</div><p class="desc" data-i18n="s7_d">只输出最终结论，不展示中间推导，不让用户看见一堆半成品，交付形态始终一致。</p><div class="eaco-map"><b data-i18n="eaco_label">赋能</b><span data-i18n="s7_e">提升产品体验的一致性：面向全球用户给出稳定、可读的结果，避免信息噪声稀释信任。</span></div></article>
+      <article class="skill"><div class="skill-idx">SKILL 08</div><h3 data-i18n="s8_n">边界声明，不编造</h3><div class="from">shizhilya/yuan</div><p class="desc" data-i18n="s8_d">能跑的就跑，跑不了的标成限制，永远不编造事实。代码最诚实的地方恰恰是承认自己哪里不靠谱。</p><div class="eaco-map"><b data-i18n="eaco_label">赋能</b><span data-i18n="s8_e">AI 产品的可信度来自诚实标注而非流畅话术，契合「持续优化」与对社区负责的长期主义。</span></div></article>
+      <article class="skill"><div class="skill-idx">SKILL 09</div><h3 data-i18n="s9_n">反虚假确定性</h3><div class="from">shizhilya/yuan</div><p class="desc" data-i18n="s9_d">不把几套体系叠在一起互相印证，因为那只会制造虚假的确定性。这条放在任何 AI 产品上都成立。</p><div class="eaco-map"><b data-i18n="eaco_label">赋能</b><span data-i18n="s9_e">服务「推动社会文明进步」：拒绝伪共识与信息回声，让讨论建立在可核查的事实上。</span></div></article>
+      <article class="skill"><div class="skill-idx">SKILL 10</div><h3 data-i18n="s10_n">分层产品化路径</h3><div class="from">mystic-oracle / fortuneteller-api / Zoltar</div><p class="desc" data-i18n="s10_d">算法库 → Web 应用 → API → 领域对话模型，每一层都有人做通，可以按自身资源选择合适的切入口。</p><div class="eaco-map"><b data-i18n="eaco_label">赋能</b><span data-i18n="s10_e">给「地球村」生态的开发者提供可复制路径：从工具到接口再到集成，支撑「促进地球可持续发展」的开放协作。</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 我的判断 -->
+<section id="judgement">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">04 / JUDGEMENT</div><h2 data-i18n="sec4_title">我的判断：值钱的东西不在「命理」两个字上</h2><p data-i18n="sec4_desc">真正能复用的是三样东西。它们跟主题无关，放到任何 AI 产品线里都成立。</p></div>
+    <div class="judge-grid">
+      <div class="judge"><div class="jn">01</div><h3 data-i18n="j1_t">排盘算法</h3><p data-i18n="j1_d">几百年的规则用代码固化下来，可以直接搬去别的文化计算场景。</p></div>
+      <div class="judge"><div class="jn">02</div><h3 data-i18n="j2_t">Skill 封装范式</h3><p data-i18n="j2_d">怎么定义输入、怎么约束输出、怎么声明边界，这套模板跟主题无关。</p></div>
+      <div class="judge"><div class="jn">03</div><h3 data-i18n="j3_t">产品化路径</h3><p data-i18n="j3_d">从算法库到 Web 应用到 API，每一层都有人做通了。</p></div>
+    </div>
+    <div class="concl" data-i18n="j_concl">至于那些人生建议，是规则表加语言模型生成的话术。它读起来像真的，是因为语言模型擅长写得像真的，跟它知不知道你的未来没有关系。</div>
+  </div>
+</section>
+
+<!-- 三句实话 -->
+<section id="truth">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">05 / REAL TALK</div><h2 data-i18n="sec5_title">三句实话</h2><p data-i18n="sec5_desc">在把任何代码拿去做产品之前，先把这三件事想清楚。</p></div>
+    <div class="truth-list">
+      <div class="truth"><div class="tn">01</div><p data-i18n="t1"><b>它没有科学依据。</b>八字、奇门、塔罗作为文化现象和文本系统值得研究，作为预测工具没有可验证的证据。任何一个项目 README 里都不会给你看准确率，因为没法测。</p></div>
+      <div class="truth"><div class="tn">02</div><p data-i18n="t2"><b>内容平台有限制。</b>这类内容在公众号、头条上属于敏感区，做号、做推广很容易触发审核。想拿这些代码做产品，先想清楚分发渠道，别把功能做完了才发现发不出去。</p></div>
+      <div class="truth"><div class="tn">03</div><p data-i18n="t3"><b>别拿它做决策。</b>工作、投资、看病、结婚，交给一个输出概率文本的模型，风险远大于收益。当成文化娱乐产品看界面设计、学工程结构，是它最合适的位置。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 阅读建议 -->
+<section id="reading">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">06 / HOW TO READ</div><h2 data-i18n="sec6_title">建议的读法</h2><p data-i18n="sec6_desc">八个仓库在 GitHub 上搜名字都能找到，全部开源。按这个顺序读，效率最高。</p></div>
+    <div class="read-list">
+      <div class="read"><p data-i18n="r1">先看 <span class="mono">yuan</span> 的 README，学边界设计——它怎么定义输入、交付与「不编造」的底线。</p></div>
+      <div class="read"><p data-i18n="r2">再看 <span class="mono">kinqimen</span> 的代码，学规则建模——怎么把争议规则变成可选项，而不是替用户拍板。</p></div>
+      <div class="read"><p data-i18n="r3">最后看 <span class="mono">life-kline</span>，学怎么把怪东西包装成人人能懂的样子。</p></div>
+    </div>
+    <div class="read-end" data-i18n="r_end">这三件事，比看命理有用。</div>
+  </div>
+</section>
+
+<!-- EACO 信息 -->
+<section id="eaco">
+  <div class="wrap">
+    <div class="eaco-zone">
+      <div class="eaco-head">
+        <div class="mark">E</div>
+        <div><h2 data-i18n="eaco_title">EACO · 地球最好币</h2><div class="sec-num">EARTH'S BEST COIN</div></div>
+      </div>
+      <p class="eaco-lead" data-i18n="eaco_lead">Solana 链上「地球最好的 AI + RWA + Web3 代币」。一切文明为人类文明服务，包括 EACO。</p>
+      <div class="original-note" data-i18n="original_note">以下为官方原文口径，以中文为准；译文仅供参考，名称、合约地址与数字不作翻译。</div>
+      <div class="facts">
+        <div class="fact"><div class="k" data-i18n="f_name">名称</div><div class="v">Earth's Best Coin = EACO = E ｜ 地球最好币</div></div>
+        <div class="fact"><div class="k" data-i18n="f_position">定位</div><div class="v">Solana 链上「地球最好的 AI + RWA + Web3 代币」</div></div>
+        <div class="fact wide"><div class="k" data-i18n="f_ca">合约地址 · Solana Mint</div><div class="ca-box"><code id="caText">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</code><button class="copy-btn" id="copyBtn" data-i18n="copy_ca">复制合约地址</button></div><div class="ca-hint" data-i18n="ca_hint">认准合约地址，谨防假币。</div></div>
+        <div class="fact"><div class="k" data-i18n="f_supply">总供应量</div><div class="v">13.5 亿枚（1.35 billion）</div></div>
+        <div class="fact"><div class="k" data-i18n="f_lp">流动性</div><div class="v">LP 10% 永久锁定（= 1.35 亿枚）</div></div>
+        <div class="fact wide"><div class="k" data-i18n="f_elements">四要素</div><div class="v">EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization</div><div class="elements"><div class="element">EACO = 正能量 × 积极态度 × 全球协作 × 持续优化</div><div class="element en">等价表述：Energy × Attitude × Cooperation × Optimization（缩写同为 EACO，互为解释）</div></div></div>
+        <div class="fact wide"><div class="k" data-i18n="f_goals">核心目标 · 五条</div><ol class="goals"><li>提升个体认知</li><li>提升组织效率</li><li>推动社会文明进步</li><li>促进地球可持续发展</li><li>融合 100 个认知模型</li></ol></div>
+        <div class="fact wide"><div class="k" data-i18n="f_principle">最高原则</div><div class="principle"><b data-i18n="principle_label">一切文明为人类文明服务，包括 EACO。</b></div></div>
+      </div>
+      <div class="links">
+        <a class="link-btn primary" href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener noreferrer">https://ucoingroup.github.io/earths-best-coin/</a>
+        <a class="link-btn" href="https://github.com/shizhilya/yuan" target="_blank" rel="noopener noreferrer">shizhilya/yuan</a>
+        <a class="link-btn" href="https://github.com/kentang2017/kinqimen" target="_blank" rel="noopener noreferrer">kentang2017/kinqimen</a>
+        <a class="link-btn" href="https://github.com/miounet11/life-kline" target="_blank" rel="noopener noreferrer">miounet11/life-kline</a>
+      </div>
+      <div class="disclaimer"><b data-i18n="disclaimer_title">免责声明</b><p data-i18n="disclaimer_text">本内容不构成投资建议；加密资产波动剧烈；请自行核实合约地址并遵守当地合规要求。认准合约地址，谨防假币。本项目仅以工程方法论与文化现象视角讨论，不对任何命理预测的有效性作背书，不含价格预测与收益承诺。</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div><span class="footer-brand">EACO · AI 玄学开源地图</span> · <span data-i18n="footer_note">算法是硬的，效果别当真。</span></div>
+    <div class="mono">10 LANGUAGES · 3 THEMES · OPEN SOURCE</div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ 多语言字典 ============ */
+const LANGS = ['zh','en','hi','ar','es','fr','pt','bn','ru','ja'];
+const LANG_IDX = {zh:0,en:1,hi:2,ar:3,es:4,fr:5,pt:6,bn:7,ru:8,ja:9};
+const DICT = {
+zh: {
+brand: "EACO · AI玄学实验室",
+nav_overview: "四大分类", nav_projects: "八个项目", nav_skills: "十个Skill", nav_judgement: "我的判断", nav_truth: "三句实话", nav_eaco: "EACO 信息",
+select_lang: "语言", select_theme: "风格", theme_cosmic: "深空", theme_earth: "地球村", theme_neon: "霓虹",
+hero_kicker: "GitHub 开源调研 · 2026", hero_title: "AI + 玄学：算法是硬的，效果别当真",
+hero_subtitle: "8 个开源项目、10 个可复用 Skill，以及它们如何赋能 EACO 地球村",
+hero_desc: "这类项目里藏着两种完全不同的东西：一种是真算法，把几千年前的排盘规则写成可执行代码；另一种是话术包装，套个大模型就开始输出人生建议。分清楚这两种，比讨论「准不准」有用。",
+stance_label: "先把立场说清楚",
+stance_text: "我不信命理，也不建议任何人拿它做决定。以下内容只谈代码结构、工程方法与产品化路径，不对命理有效性做任何背书。",
+stat_projects: "个开源项目", stat_skills: "个可复用 Skill", stat_langs: "种语言", stat_themes: "套设计风格",
+sec1_title: "四类项目，四种工程价值",
+sec1_desc: "从纯算法到商业化产品，同一主题下的四种完全不同的东西。看懂分类，才知道该从哪一层取经。",
+cat1_t: "第一类 · 纯算法，跟玄学没关系",
+cat1_d: "排盘本质是历法换算加规则查表。给定出生时间，算出天干地支、节气位置、五行分布，全是确定性计算，输入相同输出永远相同。",
+cat2_t: "第二类 · 把结果画出来",
+cat2_d: "把推演出来的起伏画成股票 K 线图。红绿柱子一拉，什么时候顺、什么时候背，一眼看完。用成熟图表语言承接陌生信息。",
+cat3_t: "第三类 · 封装成 Agent，这里有真东西",
+cat3_d: "定位为 Agent Skill 运行时里的一个技能，一个输入口，六种方法。真正值得读的是它的输入、交付与边界契约设计。",
+cat4_t: "第四类 · 做成产品卖出去",
+cat4_d: "看的是工程完成度，不是算法。完整 Web 应用、可供集成的 API、公开语料微调的对话模型，三层路径都有人走通。",
+sec2_title: "八个仓库，逐个拆开看",
+sec2_desc: "按原文调研口径记录 star 数与更新时间。数据会变，看的是结构与方法，不是数字本身。",
+tag_algo: "纯算法", tag_model: "领域建模", tag_visual: "可视化", tag_agent: "Agent Skill", tag_product: "产品化",
+p1_desc: "这批里最硬的一个。做「三式」：奇门遁甲、大六壬、太乙神数；奇门细分金函玉镜日家奇门、拆补置闰时家奇门、刻家奇门三种排法。",
+p1_note: "拆补与置闰两套起局规则历史上有争议，它两套都实现，让调用方自己选——不确定的地方不替你拍板。",
+p2_desc: "C++ 写八字五行计算，外面套一个 Flask 网页。核心是算法，界面只是壳。",
+p2_note: "最后一次提交停在 2019 年。农历库、节气表这类跟着时间走的数据大概率已不准，更适合当算法参考而非直接使用。",
+p3_desc: "不急着做工具，而是把四柱当成一套领域模型来拆：天干地支是枚举，五行生克是关系，十神是派生属性。作者称它是「当老天是 Python 程序员」。",
+p3_note: "价值在于把口头传承的规则逼成没有歧义的表述——这个转换过程本身就有意思，跟信不信无关。",
+p4_desc: "八个里 star 最高。把推演出的起伏画成股票 K 线图，红绿柱子一拉，一眼看完。支持自托管，含排盘录入、走势图、分析报告、个人面板。",
+p4_note: "K 线的红绿来自真实交易，命理曲线是规则算出来的。形式一样、性质不同，看的时候别把可信度混在一起。",
+p5_desc: "八个里最值得读。定位为 Codex、Claude Code 与各类 Agent Skill 运行时里的一个技能：一个输入口，六种方法——八字、称骨、数字、西方占星、吠陀、紫微。",
+p5_note: "它说自己是「不是形而上学路由器」，不把几套体系叠起来互相印证，因为那只会制造虚假的确定性。",
+p6_desc: "React 加 Node.js 的完整 Web 应用，底层接 Groq 跑 Llama 3。前端动效和视觉氛围做得相当到位。",
+p6_note: "想学「怎么把概念包装成有质感的网页」，可以直接当模板看。",
+p7_desc: "做的不是应用而是 API：几个维度，多语言 SDK。2026 年 11 月仍在提交。",
+p7_note: "这条路的想象空间在于被集成——你不做前端，你成为别人产品里的一个接口。",
+p8_desc: "用 NLTK 做的对话模型，训练数据来自公开的占星讨论和新闻报道。停在 2023 年，技术上落后了。",
+p8_note: "但「怎么用公开语料训练一个特定领域的对话模型」这个思路还能看。",
+sec3_title: "最有用的 10 个 Skill，赋能 EACO 地球",
+sec3_desc: "把八个仓库里真正能复用的工程范式抽出来，逐一映射到 EACO 的目标：提升个体认知、提升组织效率、推动社会文明进步、促进地球可持续发展、融合 100 个认知模型。这里是方法论借鉴，不是命理有效性背书。",
+eaco_label: "赋能",
+s1_n: "历法规则建模", s1_d: "把时间、节气、干支换算写成确定性函数：同一输入永远同一输出，规则可测试、可回归。", s1_e: "为「融合 100 个认知模型」提供可计算的时空底座，让文化规则进入可执行、可验证的工程形态。",
+s2_n: "争议选项暴露", s2_d: "遇到历史上有分歧的规则，不替用户拍板，把方案全部实现并交给调用方选择。", s2_e: "服务「全球协作」：尊重多元路径，把分歧显式化而不是藏起来，提升组织决策的透明度。",
+s3_n: "领域模型抽象", s3_d: "用枚举表达实体、用关系表达生克、用派生属性表达结论，把口头传承逼成无歧义表述。", s3_e: "把社区共识转成清晰的数据契约，直接支撑「提升组织效率」与认知模型的标准化。",
+s4_n: "确定性内核 + 可换外壳", s4_d: "计算核心与展示层解耦：算法可独立审计，界面可随时替换，数据过期不污染核心逻辑。", s4_e: "对应「AI + RWA + Web3」产品分层：让核心规则可审计、前端体验可迭代，降低长期维护成本。",
+s5_n: "熟悉容器包装", s5_d: "不是把复杂的东西讲简单，而是找一个用户已经会的框架——比如 K 线——把新东西装进去。", s5_e: "降低 Web3 与 AI 的认知门槛，服务「提升个体认知」；用世界通用的图表语言讲全球故事。",
+s6_n: "统一输入契约", s6_d: "所有体系只认一份出生数据，不允许各算各的、各编各的，从源头消除口径漂移。", s6_e: "对应「全球协作」的数据标准化：一个入口、一份事实来源，跨语言跨区域协作才有共同基准。",
+s7_n: "统一交付契约", s7_d: "只输出最终结论，不展示中间推导，不让用户看见一堆半成品，交付形态始终一致。", s7_e: "提升产品体验的一致性：面向全球用户给出稳定、可读的结果，避免信息噪声稀释信任。",
+s8_n: "边界声明，不编造", s8_d: "能跑的就跑，跑不了的标成限制，永远不编造事实。代码最诚实的地方恰恰是承认自己哪里不靠谱。", s8_e: "AI 产品的可信度来自诚实标注而非流畅话术，契合「持续优化」与对社区负责的长期主义。",
+s9_n: "反虚假确定性", s9_d: "不把几套体系叠在一起互相印证，因为那只会制造虚假的确定性。这条放在任何 AI 产品上都成立。", s9_e: "服务「推动社会文明进步」：拒绝伪共识与信息回声，让讨论建立在可核查的事实上。",
+s10_n: "分层产品化路径", s10_d: "算法库 → Web 应用 → API → 领域对话模型，每一层都有人做通，可以按自身资源选择合适的切入口。", s10_e: "给「地球村」生态的开发者提供可复制路径：从工具到接口再到集成，支撑「促进地球可持续发展」的开放协作。",
+sec4_title: "我的判断：值钱的东西不在「命理」两个字上",
+sec4_desc: "真正能复用的是三样东西。它们跟主题无关，放到任何 AI 产品线里都成立。",
+j1_t: "排盘算法", j1_d: "几百年的规则用代码固化下来，可以直接搬去别的文化计算场景。",
+j2_t: "Skill 封装范式", j2_d: "怎么定义输入、怎么约束输出、怎么声明边界，这套模板跟主题无关。",
+j3_t: "产品化路径", j3_d: "从算法库到 Web 应用到 API，每一层都有人做通了。",
+j_concl: "至于那些人生建议，是规则表加语言模型生成的话术。它读起来像真的，是因为语言模型擅长写得像真的，跟它知不知道你的未来没有关系。",
+sec5_title: "三句实话", sec5_desc: "在把任何代码拿去做产品之前，先把这三件事想清楚。",
+t1: "<b>它没有科学依据。</b>八字、奇门、塔罗作为文化现象和文本系统值得研究，作为预测工具没有可验证的证据。任何一个项目 README 里都不会给你看准确率，因为没法测。",
+t2: "<b>内容平台有限制。</b>这类内容在公众号、头条上属于敏感区，做号、做推广很容易触发审核。想拿这些代码做产品，先想清楚分发渠道，别把功能做完了才发现发不出去。",
+t3: "<b>别拿它做决策。</b>工作、投资、看病、结婚，交给一个输出概率文本的模型，风险远大于收益。当成文化娱乐产品看界面设计、学工程结构，是它最合适的位置。",
+sec6_title: "建议的读法", sec6_desc: "八个仓库在 GitHub 上搜名字都能找到，全部开源。按这个顺序读，效率最高。",
+r1: "先看 <span class=\"mono\">yuan</span> 的 README，学边界设计——它怎么定义输入、交付与「不编造」的底线。",
+r2: "再看 <span class=\"mono\">kinqimen</span> 的代码，学规则建模——怎么把争议规则变成可选项，而不是替用户拍板。",
+r3: "最后看 <span class=\"mono\">life-kline</span>，学怎么把怪东西包装成人人能懂的样子。",
+r_end: "这三件事，比看命理有用。",
+eaco_title: "EACO · 地球最好币",
+eaco_lead: "Solana 链上「地球最好的 AI + RWA + Web3 代币」。一切文明为人类文明服务，包括 EACO。",
+original_note: "以下为官方原文口径，以中文为准；译文仅供参考，名称、合约地址与数字不作翻译。",
+f_name: "名称", f_position: "定位", f_ca: "合约地址 · Solana Mint", f_supply: "总供应量", f_lp: "流动性", f_elements: "四要素", f_goals: "核心目标 · 五条", f_principle: "最高原则",
+principle_label: "一切文明为人类文明服务，包括 EACO。",
+copy_ca: "复制合约地址", copied: "已复制合约地址", ca_hint: "认准合约地址，谨防假币。",
+disclaimer_title: "免责声明",
+disclaimer_text: "本内容不构成投资建议；加密资产波动剧烈；请自行核实合约地址并遵守当地合规要求。认准合约地址，谨防假币。本项目仅以工程方法论与文化现象视角讨论，不对任何命理预测的有效性作背书，不含价格预测与收益承诺。",
+footer_note: "算法是硬的，效果别当真。"
+},
+en: {
+brand: "EACO · AI & Divination Lab",
+nav_overview: "Four Categories", nav_projects: "8 Repositories", nav_skills: "10 Skills", nav_judgement: "My Take", nav_truth: "Three Truths", nav_eaco: "EACO Info",
+select_lang: "Language", select_theme: "Style", theme_cosmic: "Cosmic", theme_earth: "Earth", theme_neon: "Neon",
+hero_kicker: "GITHUB OPEN SOURCE REVIEW · 2026", hero_title: "AI + Divination: The Algorithms Are Real, the Results Are Not",
+hero_subtitle: "8 open-source projects, 10 reusable skills, and how they empower the EACO global village",
+hero_desc: "These projects hide two completely different things: real algorithms that turn thousand-year-old charting rules into executable code, and rhetorical packaging where an LLM is bolted on to dispense life advice. Telling them apart is more useful than arguing about accuracy.",
+stance_label: "Let me be clear",
+stance_text: "I don't believe in divination, and I wouldn't recommend anyone use it to make decisions. What follows only covers code structure, engineering methods, and productization paths — no endorsement of divinatory validity.",
+stat_projects: "open-source projects", stat_skills: "reusable skills", stat_langs: "languages", stat_themes: "design themes",
+sec1_title: "Four Categories, Four Kinds of Engineering Value",
+sec1_desc: "From pure algorithms to commercial products — four entirely different things under one topic. Know the categories and you'll know which layer to learn from.",
+cat1_t: "Category 1 · Pure algorithms, nothing mystical",
+cat1_d: "Charting is calendar conversion plus rule lookup. Given a birth time, compute heavenly stems, earthly branches, solar-term positions, and the five-element distribution — all deterministic; same input, same output, always.",
+cat2_t: "Category 2 · Making the results visible",
+cat2_d: "Plot the derived ups and downs as a candlestick chart. One glance at the red and green bars tells you when things look smooth and when they don't. Familiar chart language carries unfamiliar information.",
+cat3_t: "Category 3 · Wrapped as an Agent — the real substance is here",
+cat3_d: "Positioned as one skill inside an Agent Skill runtime, with one input port and six methods. What's worth reading is its input, delivery, and boundary contracts.",
+cat4_t: "Category 4 · Packaged as a product to sell",
+cat4_d: "What matters is engineering completeness, not the algorithm. Full web apps, integrable APIs, and dialogue models fine-tuned on public corpora — all three paths have been walked.",
+sec2_title: "Eight Repositories, One by One",
+sec2_desc: "Star counts and update times follow the original research snapshot. Numbers change; what matters is structure and method.",
+tag_algo: "Pure algorithm", tag_model: "Domain model", tag_visual: "Visualization", tag_agent: "Agent Skill", tag_product: "Product",
+p1_desc: "The hardest-core one of the batch. It implements the \"three arts\": Qimen Dunjia, Da Liuren, and Taiyi Shenshu; Qimen further splits into three charting methods — Jinhan Yujing day-division, Chaibu/Zhirun hour-division, and Ke-division.",
+p1_note: "The Chaibu and Zhirun starting-rule dispute is historical; it implements both and lets the caller choose — where things are uncertain, it doesn't decide for you.",
+p2_desc: "BaZi five-element calculation in C++, wrapped in a Flask web page. The algorithm is the core; the interface is just a shell.",
+p2_note: "Last commit was in 2019. Time-sensitive data like lunar calendars and solar-term tables are likely outdated — better as an algorithm reference than for direct use.",
+p3_desc: "It doesn't rush to build a tool; it treats the four pillars as a domain model: stems and branches as enums, five-element relations as relationships, ten gods as derived attributes. The author calls it \"what if God were a Python programmer\".",
+p3_note: "Its value is forcing orally transmitted rules into unambiguous statements — the conversion itself is interesting, regardless of belief.",
+p4_desc: "The highest-starred of the eight. It plots derived fluctuations as a stock candlestick chart — red and green bars at a glance. Self-hostable, with chart input, trend graphs, analysis reports, and a personal dashboard.",
+p4_note: "Candlestick red and green come from real trades; the divination curve is computed from rules. Same form, different nature — don't conflate their credibility.",
+p5_desc: "The most worth reading of the eight. It positions itself as a skill inside Codex, Claude Code, and other Agent Skill runtimes: one input port, six methods — BaZi, Chenggu, numerology, Western astrology, Vedic astrology, and Ziwei.",
+p5_note: "It explicitly says it is \"not a metaphysical router\" — it doesn't stack systems to cross-validate, because that only manufactures false certainty.",
+p6_desc: "A complete React + Node.js web app backed by Groq running Llama 3. Front-end motion and visual atmosphere are very well executed.",
+p6_note: "If you want to learn how to package a concept into a polished web page, use it as a template.",
+p7_desc: "Not an app but an API: several dimensions, multi-language SDKs. Still seeing commits in November 2026.",
+p7_note: "The appeal here is integration — you don't build the front end; you become an interface inside someone else's product.",
+p8_desc: "A dialogue model built with NLTK, trained on public astrology discussions and news reports. Last activity in 2023, technically dated.",
+p8_note: "Still, the idea of training a domain-specific dialogue model on public corpora is worth studying.",
+sec3_title: "The 10 Most Useful Skills, Empowering the EACO Earth",
+sec3_desc: "Extracting the genuinely reusable engineering patterns from the eight repositories and mapping each to EACO's goals: raise individual awareness, raise organizational efficiency, advance social civilization, promote Earth's sustainable development, and integrate 100 cognitive models. This is methodological borrowing, not an endorsement of divinatory validity.",
+eaco_label: "Empowers",
+s1_n: "Calendar rule modeling", s1_d: "Write time, solar terms, and stem-branch conversion as deterministic functions: same input always yields the same output; rules are testable and regression-safe.", s1_e: "Provides a computable space-time foundation for \"integrating 100 cognitive models\", bringing cultural rules into executable, verifiable engineering form.",
+s2_n: "Exposing contested options", s2_d: "When historical rules disagree, don't pick for the user — implement every option and let the caller choose.", s2_e: "Serves \"global collaboration\": respects multiple paths, makes disagreement explicit instead of hidden, and improves decision transparency.",
+s3_n: "Domain model abstraction", s3_d: "Use enums for entities, relations for generation/control, derived attributes for conclusions — turning oral tradition into unambiguous statements.", s3_e: "Turns community consensus into clear data contracts, directly supporting \"organizational efficiency\" and cognitive-model standardization.",
+s4_n: "Deterministic core, swappable shell", s4_d: "Decouple the computation core from the presentation layer: the algorithm is independently auditable, the UI can be replaced, and stale data won't corrupt the logic.", s4_e: "Mirrors the \"AI + RWA + Web3\" product layering: auditable core rules, iterable front-end experience, lower long-term maintenance cost.",
+s5_n: "Familiar-container packaging", s5_d: "Not simplifying the complex, but finding a framework users already know — like a candlestick chart — and putting the new thing inside it.", s5_e: "Lowers the entry barrier for Web3 and AI, serving \"individual awareness\"; tells a global story in a universally understood visual language.",
+s6_n: "Unified input contract", s6_d: "All systems accept one birth-data format; no separate calculations, no invented inputs — eliminating specification drift at the source.", s6_e: "Maps to data standardization for \"global collaboration\": one entry point, one source of truth, a shared basis for cross-language and cross-region work.",
+s7_n: "Unified delivery contract", s7_d: "Output only the final conclusion, not intermediate reasoning or half-baked artifacts; the delivery shape is always consistent.", s7_e: "Improves consistency of experience: stable, readable results for a global audience, avoiding information noise that dilutes trust.",
+s8_n: "Declare boundaries, never fabricate", s8_d: "Run what can be run, mark the rest as limitations, never invent facts. The most honest part of the code is where it admits its limits.", s8_e: "AI product trust comes from honest labeling rather than fluent rhetoric — aligned with \"continuous optimization\" and long-term community responsibility.",
+s9_n: "Anti-false-certainty", s9_d: "Don't stack systems to cross-validate, because that only manufactures false certainty. This holds for any AI product.", s9_e: "Serves \"advancing social civilization\": rejects pseudo-consensus and echo chambers, keeping discussion grounded in verifiable facts.",
+s10_n: "Layered productization path", s10_d: "Algorithm library → Web app → API → domain dialogue model; every layer has been built, so you can pick an entry point matching your resources.", s10_e: "Offers a replicable path for \"global village\" developers — from tool to interface to integration — supporting open collaboration for a sustainable Earth.",
+sec4_title: "My Take: The Value Isn't in the Word \"Divination\"",
+sec4_desc: "Three things are genuinely reusable. They have nothing to do with the topic and hold for any AI product line.",
+j1_t: "Charting algorithms", j1_d: "Centuries of rules fixed in code, portable to other cultural-computation scenarios.",
+j2_t: "Skill packaging patterns", j2_d: "How to define inputs, constrain outputs, and declare boundaries — a template independent of subject matter.",
+j3_t: "Productization paths", j3_d: "From algorithm library to web app to API — every layer has already been done.",
+j_concl: "As for the life advice: it's rule tables plus language-model-generated rhetoric. It reads as true because language models are good at writing convincingly — not because they know anything about your future.",
+sec5_title: "Three Truths",
+sec5_desc: "Before taking any of this code into a product, think through these three things.",
+t1: "<b>It has no scientific basis.</b> BaZi, Qimen, and tarot are worth studying as cultural phenomena and text systems; as prediction tools there is no verifiable evidence. No project README shows an accuracy rate — because it can't be measured.",
+t2: "<b>Content platforms have restrictions.</b> On WeChat Official Accounts and Toutiao, this content sits in a sensitive zone; running an account or promoting it can easily trigger moderation. If you want to ship a product with this code, sort out distribution channels first.",
+t3: "<b>Don't use it for decisions.</b> Handing career, investment, healthcare, or marriage choices to a model that outputs probability-shaped text is far riskier than rewarding. As a cultural-entertainment product for studying UI design and engineering structure, it's in the right place.",
+sec6_title: "How to Read Them",
+sec6_desc: "All eight repositories are open source and findable by name on GitHub. Read in this order for the best return.",
+r1: "Start with <span class=\"mono\">yuan</span>'s README to learn boundary design — how it defines inputs, delivery, and the \"never fabricate\" bottom line.",
+r2: "Then read <span class=\"mono\">kinqimen</span>'s code to learn rule modeling — how contested rules become caller options rather than a decision made for you.",
+r3: "Finally, study <span class=\"mono\">life-kline</span> to learn how to package strange things into something everyone understands.",
+r_end: "These three things are more useful than reading fortunes.",
+eaco_title: "EACO · Earth's Best Coin",
+eaco_lead: "The best AI + RWA + Web3 token on Solana for Earth. All civilization serves human civilization, including EACO.",
+original_note: "The following follows the official original wording, with the Chinese version authoritative; translations are for reference only. Names, contract addresses, and figures are not translated.",
+f_name: "Name", f_position: "Positioning", f_ca: "Contract address · Solana Mint", f_supply: "Total supply", f_lp: "Liquidity", f_elements: "Four Elements", f_goals: "Five Core Goals", f_principle: "Highest Principle",
+principle_label: "All civilization serves human civilization, including EACO.",
+copy_ca: "Copy contract address", copied: "Contract address copied", ca_hint: "Verify the contract address — beware of counterfeit tokens.",
+disclaimer_title: "Disclaimer",
+disclaimer_text: "This content is not investment advice; crypto assets are highly volatile; verify the contract address yourself and comply with local regulations. Verify the contract address — beware of counterfeit tokens. This project discusses engineering methodology and cultural phenomena only, endorses no divinatory prediction, and contains no price forecasts or return promises.",
+footer_note: "The algorithms are real; the results are not."
+},
+hi: {
+brand: "EACO · AI और ज्योतिष प्रयोगशाला",
+nav_overview: "चार श्रेणियाँ", nav_projects: "आठ रेपो", nav_skills: "दस स्किल", nav_judgement: "मेरा मत", nav_truth: "तीन सच", nav_eaco: "EACO जानकारी",
+select_lang: "भाषा", select_theme: "शैली", theme_cosmic: "अंतरिक्ष", theme_earth: "पृथ्वी गाँव", theme_neon: "नियॉन",
+hero_kicker: "GITHUB ओपन सोर्स अध्ययन · 2026", hero_title: "AI + ज्योतिष: एल्गोरिद्म सच्चे हैं, परिणाम नहीं",
+hero_subtitle: "8 ओपन-सोर्स प्रोजेक्ट, 10 दोबारा इस्तेमाल होने वाले स्किल, और वे कैसे EACO ग्लोबल विलेज को सशक्त करते हैं",
+hero_desc: "इन प्रोजेक्ट में दो बिलकुल अलग चीज़ें छिपी हैं: एक तरफ़ असली एल्गोरिद्म जो हज़ारों साल पुराने राशि-निर्माण नियमों को चलने योग्य कोड में बदलते हैं; दूसरी तरफ़ भाषाई पैकेजिंग जहाँ LLM जोड़कर जीवन की सलाह दी जाती है। इन दोनों को अलग करना, 'सही है या नहीं' पर बहस करने से ज़्यादा काम का है।",
+stance_label: "पहले मेरा पक्ष स्पष्ट कर दूँ",
+stance_text: "मैं ज्योतिष में विश्वास नहीं करता और किसी को भी इससे फ़ैसले लेने की सलाह नहीं दूँगा। नीचे सिर्फ़ कोड संरचना, इंजीनियरिंग तरीक़े और प्रोडक्टाइज़ेशन पaths की बात है — ज्योतिष की प्रभावशीलता का समर्थन नहीं।",
+stat_projects: "ओपन-सोर्स प्रोजेक्ट", stat_skills: "दोबारा इस्तेमाल होने वाले स्किल", stat_langs: "भाषाएँ", stat_themes: "डिज़ाइन शैलियाँ",
+sec1_title: "चार श्रेणियाँ, चार तरह के इंजीनियरिंग मूल्य",
+sec1_desc: "शुद्ध एल्गोरिद्म से लेकर व्यावसायिक प्रोडक्ट तक — एक ही विषय के नीचे चार बिलकुल अलग चीज़ें। श्रेणियाँ समझो, तो पता चलता है कि किस परत से सीखना है।",
+cat1_t: "श्रेणी 1 · शुद्ध एल्गोरिद्म, ज्योतिष से कोई लेना-देना नहीं",
+cat1_d: "राशि-निर्माण मूलतः कैलेंडर रूपांतरण और नियम-लुकअप है। जन्म समय दिया हो, तो स्वर्गीय तने, पार्थिव शाखाएँ, सौर-पर्व स्थिति और पाँच तत्वों का वितरण निकाला जाता है — सब निश्चित गणना; एक ही इनपुट, हमेशा एक ही आउटपुट।",
+cat2_t: "श्रेणी 2 · नतीजों को दिखाना",
+cat2_d: "निकाले गए उतार-चढ़ाव को स्टॉक कैंडलस्टिक चार्ट की तरह खींचा जाता है। लाल-हरे बार देखते ही पता चल जाता है कि कब स्थिति अनुकूल है और कब नहीं। परिचित चार्ट भाषा अपरिचित जानकारी को संभालती है।",
+cat3_t: "श्रेणी 3 · Agent के रूप में पैक किया गया — असली सामग्री यहीं है",
+cat3_d: "इसे Agent Skill रनटाइम के अंदर एक स्किल के रूप में रखा गया है, एक इनपुट पोर्ट और छह तरीके। पढ़ने लायक इसका इनपुट, डिलिवरी और सीमा-अनुबंध डिज़ाइन है।",
+cat4_t: "श्रेणी 4 · प्रोडक्ट बनाकर बेचना",
+cat4_d: "यहाँ एल्गोरिद्म नहीं, इंजीनियरिंग की पूर्णता देखी जाती है। पूरा वेब ऐप, इंटीग्रेट होने योग्य API, और सार्वजनिक कोर्पस पर फ़ाइन-ट्यून किया गया डायलॉग मॉडल — तीनों रास्ते चलकर देखे गए हैं।",
+sec2_title: "आठ रेपॉज़िटरी, एक-एक करके",
+sec2_desc: "स्टार संख्या और अपडेट समय मूल शोध के अनुसार हैं। आँकड़े बदलते हैं; देखने की चीज़ संरचना और तरीक़ा है।",
+tag_algo: "शुद्ध एल्गोरिद्म", tag_model: "डोमेन मॉडल", tag_visual: "विज़ुअलाइज़ेशन", tag_agent: "Agent Skill", tag_product: "प्रोडक्ट",
+p1_desc: "इस समूह का सबसे कड़ा प्रोजेक्ट। यह 'तीन कलाओं' को लागू करता है: क़imen दुनजिया, दा लियूरेन और ताईयी शेनशू; क़िमेन आगे तीन राशि-विधियों में बँटता है — जिनहान यूजिंग दिवस-विभाजन, चाइबू/झिरुन घंटा-विभाजन, और के-विभाजन।",
+p1_note: "चाइबू और झिरुन की शुरुआती-नियम विवाद ऐतिहासिक है; यह दोनों लागू करता है और कॉलर को चुनने देता है — जहाँ अनिश्चितता है, वहाँ आपके लिए फ़ैसला नहीं करता।",
+p2_desc: "C++ में बाज़ी पाँच-तत्व गणना, ऊपर Flask वेब पेज। एल्गोरिद्म असली है, इंटरफ़ेस सिर्फ़ खोल है।",
+p2_note: "आख़िरी कमिट 2019 में रुकी। चंद्र-कैलेंडर और सौर-पर्व तालिकाएँ जैसे समय-निर्भर आँकड़े शायद पुराने हो गए हैं — सीधे इस्तेमाल से बेहतर है इसे एल्गोरिद्म संदर्भ मानना।",
+p3_desc: "यह जल्दी टूल बनाने की बजाय चार स्तंभों को डोमेन मॉडल की तरह तोड़ता है: तने और शाखाएँ enum हैं, पाँच तत्वों के संबंध relationships हैं, दस देवता व्युत्पन्न गुण हैं। लेखक इसे 'जब भगवान Python प्रोग्रामर हों' कहते हैं।",
+p3_note: "इसका मूल्य मौखिक रूप से चली आई राशियों को असंदिग्ध कथनों में ढालना है — यह रूपांतरण खुद दिलचस्प है, विश्वास से कोई लेना-देना नहीं।",
+p4_desc: "आठों में सबसे ज़्यादा स्टार। निकाले गए उतार-चढ़ाव को स्टॉक कैंडलस्टिक चार्ट में दिखाता है — लाल-हरे बार एक नज़र में। सेल्फ़-होस्टेबल, जिसमें राशि इनपुट, ट्रेंड ग्राफ़, विश्लेषण रिपोर्ट और पर्सनल डैशबोर्ड।",
+p4_note: "कैंडलस्टिक के लाल-हरे असली सौदों से आते हैं; ज्योतिष वक्र नियमों से निकाला जाता है। रूप एक जैसा, स्वभाव अलग — इनकी विश्वसनीयता को मिलाने की गलती न करें।",
+p5_desc: "आठों में पढ़ने के सबसे लायक। इसे Codex, Claude Code और अन्य Agent Skill रनटाइम के अंदर एक स्किल के रूप में रखा गया है: एक इनपुट पोर्ट, छह तरीके — बाज़ी, चेंगगू, अंक-ज्योतिष, पाश्चात्य ज्योतिष, वैदिक ज्योतिष और ज़िवेई।",
+p5_note: "यह खुद को 'तत्त्वज्ञान राऊटर नहीं' कहता है — यह कई प्रणालियों को एक-दूसरे को सही ठहराने के लिए स्टैक नहीं करता, क्योंकि इससे सिर्फ़ झूठी निश्चितता पैदा होती है।",
+p6_desc: "React + Node.js का पूरा वेब ऐप, नीचे Groq पर चलने वाला Llama 3। फ़्रंट-एंड एनिमेशन और दृश्य माहौल बहुत अच्छे हैं।",
+p6_note: "अगर आप सीखना चाहते हैं कि किसी अवधारणा को गुणवत्तापूर्ण वेब पेज में कैसे पैक किया जाए, तो इसे टेम्पलेट की तरह देखें।",
+p7_desc: "यह ऐप नहीं बल्कि API है: कुछ आयाम, बहु-भाषा SDK। 2026 के नवंबर में भी कमिट हो रहे हैं।",
+p7_note: "इस रास्ते की संभावना इंटीग्रेशन में है — आप फ़्रंट-एंड नहीं बनाते, आप दूसरे प्रोडक्ट के अंदर एक इंटरफ़ेस बन जाते हैं।",
+p8_desc: "NLTK से बनाया गया डायलॉग मॉडल, सार्वजनिक ज्योतिष चर्चाओं और समाचार रिपोर्ट पर प्रशिक्षित। 2023 में रुका, तकनीकी रूप से पुराना है।",
+p8_note: "फिर भी 'सार्वजनिक कोर्पस से विशिष्ट डोमेन का डायलॉग मॉडल कैसे सिखाएँ' यह विचार देखने लायक है।",
+sec3_title: "सबसे उपयोगी 10 स्किल, EACO पृथ्वी को सशक्त करना",
+sec3_desc: "आठ रेपो से सचमुच दोबारा इस्तेमाल होने वाले इंजीनियरिंग पैटर्न निकाले गए हैं, और हर एक को EACO के लक्ष्यों से जोड़ा गया है: व्यक्तिगत जागरूकता बढ़ाना, संगठनात्मक दक्षता बढ़ाना, सामाजिक सभ्यता को आगे बढ़ाना, पृथ्वी के सतत विकास को बढ़ावा देना, और 100 संज्ञानात्मक मॉडलों को एकीकृत करना। यह पद्धति-उधार है, ज्योतिष की प्रभावशीलता का समर्थन नहीं।",
+eaco_label: "सशक्त",
+s1_n: "कैलेंडर नियम मॉडलिंग", s1_d: "समय, सौर-पर्व और तने-शाखा रूपांतरण को निश्चित फ़ंक्शन के रूप में लिखें: एक ही इनपुट हमेशा एक ही आउटपुट; नियम परीक्षण योग्य और regression-सुरक्षित।", s1_e: "'100 संज्ञानात्मक मॉडलों को एकीकृत करने' के लिए गणना योग्य समय-स्थान आधार देता है, जिससे सांस्कृतिक नियम चलने योग्य और सत्यापन योग्य इंजीनियरिंग रूप में आते हैं।",
+s2_n: "विवादित विकल्पों को सामने रखना", s2_d: "जहाँ ऐतिहासिक नियमों में मतभेद हो, वहाँ उपयोगकर्ता के लिए फ़ैसला न करें — सभी विकल्प लागू करें और कॉलर को चुनने दें।", s2_e: "'वैश्विक सहयोग' की सेवा करता है: कई रास्तों का सम्मान करता है, मतभेद को छिपाने के बजाय स्पष्ट करता है, और निर्णय की पारदर्शिता बढ़ाता है।",
+s3_n: "डोमेन मॉडल एब्स्ट्रैक्शन", s3_d: "entities के लिए enum, उत्पत्ति-नियंत्रण के लिए relations, निष्कर्षों के लिए व्युत्पन्न गुण — मौखिक परंपरा को असंदिग्ध कथनों में ढालें।", s3_e: "सामुदायिक सहमति को स्पष्ट डेटा अनुबंधों में बदलता है, जो सीधे 'संगठनात्मक दक्षता' और संज्ञानात्मक मॉडल मानकीकरण को सहारा देता है।",
+s4_n: "निश्चित कोर, बदलने योग्य शेल", s4_d: "गणना कोर को प्रस्तुति परत से अलग करें: एल्गोरिद्म स्वतंत्र रूप से ऑडिट योग्य, UI कभी भी बदला जा सकता है, पुराना डेटा कोर तर्क को दूषित नहीं करता।", s4_e: "'AI + RWA + Web3' उत्पाद-परतों के अनुरूप: ऑडिट योग्य मुख्य नियम, बदलने योग्य फ़्रंट-एंड अनुभव, कम दीर्घकालिक रखरखाव लागत।",
+s5_n: "परिचित कंटेनर पैकेजिंग", s5_d: "जटिल चीज़ को सरल बनाना नहीं, बल्कि ऐसा ढाँचा खोजना जो उपयोगकर्ता पहले से जानता हो — जैसे कैंडलस्टिक चार्ट — और नई चीज़ उसमें डालना।", s5_e: "Web3 और AI की समझ की दहलीज़ कम करता है, 'व्यक्तिगत जागरूकता' की सेवा करता है; विश्वव्यापी चार्ट भाषा में वैश्विक कहानी कहता है।",
+s6_n: "एकसमान इनपुट अनुबंध", s6_d: "सभी प्रणालियाँ एक ही जन्म-डेटा स्वरूप मानती हैं; कोई अलग गणना, कोई गढ़ा इनपुट नहीं — स्रोत पर ही specification drift खत्म।", s6_e: "'वैश्विक सहयोग' के डेटा मानकीकरण के अनुरूप: एक प्रवेश बिंदु, एक सत्य स्रोत, भाषा और क्षेत्र पार करने वाले सहयोग का साझा आधार।",
+s7_n: "एकसमान डिलिवरी अनुबंध", s7_d: "सिर्फ़ अंतिम निष्कर्ष दें, बीच की दलीलें या अधूरे टुकड़े नहीं; डिलिवरी का रूप हमेशा एक जैसा।", s7_e: "वैश्विक उपयोगकर्ताओं को स्थिर, पढ़ने योग्य परिणाम देकर अनुभव की स्थिरता बढ़ाता है, जिससे विश्वास को घटाने वाला सूचना-शोर बचता है।",
+s8_n: "सीमाएँ घोषित करें, कभी न गढ़ें", s8_d: "जो चल सके चलाएँ, बाकी को सीमा के रूप में चिह्नित करें, कभी तथ्य न गढ़ें। कोड की सबसे ईमानदार जगह वही है जहाँ वह अपनी कमज़ोरी मानता है।", s8_e: "AI प्रोडक्ट का भरोसा प्रवाही भाषा से नहीं, ईमानदार लेबलिंग से आता है — 'निरंतर अनुकूलन' और समुदाय के प्रति दीर्घकालिक ज़िम्मेदारी के अनुरूप।",
+s9_n: "झूठी निश्चितता का विरोध", s9_d: "कई प्रणालियों को एक-दूसरे को सही ठहराने के लिए स्टैक न करें, क्योंकि इससे सिर्फ़ झूठी निश्चितता बनती है। यह किसी भी AI प्रोडक्ट पर लागू होती है।", s9_e: "'सामाजिक सभ्यता को आगे बढ़ाने' की सेवा करता है: झूठे सर्वसम्मति और प्रतिध्वनि को खारिज करता है, चर्चा को सत्यापन योग्य तथ्यों पर रखता है।",
+s10_n: "स्तरीय प्रोडक्टाइज़ेशन पथ", s10_d: "एल्गोरिद्म लाइब्रेरी → वेब ऐप → API → डोमेन डायलॉग मॉडल; हर परत पर काम हो चुका है, तो अपने संसाधन के अनुसार प्रवेश बिंदु चुनें।", s10_e: "'ग्लोबल विलेज' डेवलपर्स को दोहराने योग्य रास्ता देता है — टूल से इंटरफ़ेस तक और फिर इंटीग्रेशन तक — जो सतत पृथ्वी के खुले सहयोग को सहारा देता है।",
+sec4_title: "मेरा मत: कीमत 'ज्योतिष' शब्द में नहीं है",
+sec4_desc: "सिर्फ़ तीन चीज़ें सचमुच दोबारा इस्तेमाल होती हैं। इनका विषय से कोई लेना-देना नहीं और ये किसी भी AI उत्पाद-पंक्ति पर लागू होती हैं।",
+j1_t: "राशि-निर्माण एल्गोरिद्म", j1_d: "सदियों के नियम कोड में जमे हुए, दूसरे सांस्कृतिक-गणना परिदृश्यों में सीधे ले जाए जा सकते हैं।",
+j2_t: "Skill पैकेजिंग पैटर्न", j2_d: "इनपुट कैसे परिभाषित करें, आउटपुट कैसे सीमित करें, सीमाएँ कैसे घोषित करें — यह टेम्पलेट विषय से स्वतंत्र है।",
+j3_t: "प्रोडक्टाइज़ेशन पथ", j3_d: "एल्गोरिद्म लाइब्रेरी से वेब ऐप तक और API तक — हर परत पर किसी ने काम कर ही लिया है।",
+j_concl: "जहाँ तक जीवन की सलाह का सवाल है: यह नियम-तालिका ज़ोड़ भाषा-मॉडल से बनी बातें हैं। यह सच-सा लगता है क्योंकि भाषा-मॉडल विश्वास दिलाने वाला लिखने में अच्छे हैं — न कि इसलिए कि उन्हें आपके भविष्य की जानकारी है।",
+sec5_title: "तीन सच",
+sec5_desc: "इनमें से किसी कोड को प्रोडक्ट बनाने से पहले ये तीन बातें सोच लें।",
+t1: "<b>इसका कोई वैज्ञानिक आधार नहीं है।</b> बाज़ी, क़िमेन और टैरो सांस्कृतिक घटना और पाठ-प्रणाली के रूप में अध्ययन के लायक हैं; भविष्यवाणी के उपकरण के रूप में कोई सत्यापन योग्य सबूत नहीं है। किसी भी प्रोजेक्ट के README में सटीकता दिखती नहीं — क्योंकि मापी नहीं जा सकती।",
+t2: "<b>कंटेंट प्लेटफ़ॉर्म के प्रतिबंध हैं।</b> वीचैट ऑफ़िशियल अकाउंट और Toutiao पर यह सामग्री संवेदनशील श्रेणी में है; अकाउंट चलाना या प्रचार करना आसानी से ऑडिट में फँस सकता है। इस कोड से प्रोडक्ट बनाना हो तो पहले वितरण चैनल तय करें।",
+t3: "<b>इससे फ़ैसले न लें।</b> नौकरी, निवेश, इलाज, शादी — संभावना-रूपी टेक्स्ट देने वाले मॉडल को सौंपना जोखिम से कहीं ज़्यादा है। सांस्कृतिक मनोरंजन के रूप में UI डिज़ाइन और इंजीनियरिंग संरचना सीखने के लिए यह सही जगह है।",
+sec6_title: "पढ़ने का सुझाव",
+sec6_desc: "आठों रेपो GitHub पर नाम खोजकर मिल जाते हैं, सभी ओपन-सोर्स हैं। इस क्रम में पढ़ें तो सबसे ज़्यादा फायदा होगा।",
+r1: "पहले <span class=\"mono\">yuan</span> का README पढ़ें, सीमा-डिज़ाइन सीखें — यह इनपुट, डिलिवरी और 'कभी न गढ़ें' की सीमा कैसे तय करता है।",
+r2: "फिर <span class=\"mono\">kinqimen</span> का कोड पढ़ें, नियम-मॉडलिंग सीखें — विवादित नियमों को आपके लिए फ़ैसला किए बिना विकल्पों में कैसे बदला जाता है।",
+r3: "आख़िर में <span class=\"mono\">life-kline</span> देखें, सीखें कि अजीब चीज़ को सबकी समझने वाली शकल में कैसे पैक किया जाए।",
+r_end: "ये तीन बातें ज्योतिष देखने से ज़्यादा काम की हैं।",
+eaco_title: "EACO · अर्थ का सबसे अच्छा सिक्का",
+eaco_lead: "पृथ्वी के लिए Solana पर सबसे अच्छा AI + RWA + Web3 टोकन। सभी सभ्यताएँ मानव सभ्यता की सेवा करती हैं, EACO सहित।",
+original_note: "नीचे दी गई जानकारी आधिकारिक मूल पाठ के अनुसार है, जिसमें चीनी संस्करण प्रामाणिक है; अनुवाद केवल संदर्भ के लिए हैं। नाम, कॉन्ट्रैक्ट पता और आँकड़ों का अनुवाद नहीं किया गया है।",
+f_name: "नाम", f_position: "स्थिति", f_ca: "कॉन्ट्रैक्ट पता · Solana Mint", f_supply: "कुल आपूर्ति", f_lp: "तरलता", f_elements: "चार तत्व", f_goals: "पाँच मुख्य लक्ष्य", f_principle: "सर्वोच्च सिद्धांत",
+principle_label: "सभी सभ्यताएँ मानव सभ्यता की सेवा करती हैं, EACO सहित।",
+copy_ca: "कॉन्ट्रैक्ट पता कॉपी करें", copied: "कॉन्ट्रैक्ट पता कॉपी हो गया", ca_hint: "कॉन्ट्रैक्ट पता सत्यापित करें — नकली टोकन से सावधान रहें।",
+disclaimer_title: "अस्वीकरण",
+disclaimer_text: "यह सामग्री निवेश सलाह नहीं है; क्रिप्टो एसेट्स अत्यधिक अस्थिर हैं; कॉन्ट्रैक्ट पता स्वयं सत्यापित करें और स्थानीय नियमों का पालन करें। कॉन्ट्रैक्ट पता सत्यापित करें — नकली टोकन से सावधान रहें। यह परियोजना केवल इंजीनियरिंग पद्धति और सांस्कृतिक घटना के रूप में चर्चा करती है, किसी ज्योतिषीय भविष्यवाणी की प्रभावशीलता का समर्थन नहीं करती, और इसमें मूल्य-पूर्वानुमान या लाभ-वचन नहीं हैं।",
+footer_note: "एल्गोरिद्म सच्चे हैं, परिणाम नहीं।"
+},
+ar: {
+brand: "EACO · مختبر الذكاء الاصطناعي والغيب",
+nav_overview: "أربع فئات", nav_projects: "ثمانية مستودعات", nav_skills: "عشر مهارات", nav_judgement: "رأيي", nav_truth: "ثلاث حقائق", nav_eaco: "معلومات EACO",
+select_lang: "اللغة", select_theme: "الأسلوب", theme_cosmic: "الكون", theme_earth: "قرية الأرض", theme_neon: "نيون",
+hero_kicker: "دراسة مفتوحة المصدر على GitHub · 2026", hero_title: "الذكاء الاصطناعي + الغيب: الخوارزميات حقيقية، والنتائج ليست كذلك",
+hero_subtitle: "ثمانية مشاريع مفتوحة المصدر، وعشر مهارات قابلة لإعادة الاستخدام، وكيف تُقوّي قرية EACO العالمية",
+hero_desc: "تخفي هذه المشاريع شيئين مختلفين تمامًا: خوارزميات حقيقية تحوّل قواعد رصد الفلك المعمّرة آلاف السنين إلى كود قابل للتنفيذ، وتغليفًا لغويًا يُركَّب عليه نموذج لغوي كبير ليُصدر نصائح حياتية. التمييز بينهما أنفع من الجدال حول «هل هو دقيق».",
+stance_label: "لأوضح موقفي أولًا",
+stance_text: "أنا لا أؤمن بالتنبؤ بالغيب، ولا أنصح أحدًا باتخاذ القرارات بناءً عليه. ما يلي يناقش بنية الكود والأساليب الهندسية ومسارات المنتج فقط، دون أي دعم لصحة الادعاءات الغيبية.",
+stat_projects: "مشاريع مفتوحة المصدر", stat_skills: "مهارات قابلة لإعادة الاستخدام", stat_langs: "لغة", stat_themes: "أنماط تصميم",
+sec1_title: "أربع فئات، أربعة أنواع من القيمة الهندسية",
+sec1_desc: "من الخوارزميات الصرفة إلى المنتجات التجارية — أربعة أشياء مختلفة تمامًا تحت موضوع واحد. افهم التصنيف لتعرف أي طبقة تستحق التعلّم.",
+cat1_t: "الفئة الأولى · خوارزميات صرفة، لا علاقة لها بالغيب",
+cat1_d: "رصد الفلك في جوهره تحويل للتقويم وجداول قواعد. عند إعطاء وقت الميلاد، نحسب الأعمدة السماوية والأعمدة الأرضية ومواقع الفصول الأربعة وعناصر الطبيعة الخمسة — كل ذلك حساب حتمي؛ نفس المدخل يعطي دائمًا نفس المخرج.",
+cat2_t: "الفئة الثانية · إظهار النتائج بصريًا",
+cat2_d: "رسم التقلبات المستنتجة على شكل شموع أسهم. بنظرة واحدة إلى الأعمدة الحمراء والخضراء تعرف متى تبدو الأمور مواتية ومتى لا. لغة رسم مألوفة تحمل معلومات غير مألوفة.",
+cat3_t: "الفئة الثالثة · مغلفة كوكيل — هنا توجد المادة الحقيقية",
+cat3_d: "مُعرَّفة كمهارة داخل بيئة تشغيل Agent Skill، بمنفذ إدخال واحد وست طرق. ما يستحق القراءة فعلًا هو تصميم عقد الإدخال والتسليم والحدود.",
+cat4_t: "الفئة الرابعة · منتجًا يُباع",
+cat4_d: "المعيار هنا اكتمال هندسي لا الخوارزمية. تطبيقات ويب كاملة، واجهات برمجة قابلة للدمج، ونماذج حوارية مُدرَّبة على نصوص عامة — كل المسارات تمّ سلوكها.",
+sec2_title: "ثمانية مستودعات، واحدًا تلو الآخر",
+sec2_desc: "عدد النجوم وأوقات التحديث وفق لقطة البحث الأصلية. الأرقام تتغير؛ المهم هو البنية والأسلوب.",
+tag_algo: "خوارزمية صرفة", tag_model: "نموذج مجال", tag_visual: "تصور بصري", tag_agent: "مهارة وكيل", tag_product: "منتج",
+p1_desc: "أكثرها صلابة في هذه المجموعة. ينفّذ «الفنون الثلاثة»: قيمن دunjيا، وداليورين، وتايي شينشو؛ وينقسم قيمن إلى ثلاث طرق رصد: جينهان يوجينغ اليومي، وتشايبوتشىرون الساعي، ورصد الساعات.",
+p1_note: "الخلاف حول قاعدتي تشايبوتشىرون قديم؛ ينفّذ الاثنتين ويترك الاختيار للمتصل — حيث لا يقين، لا يتخذ القرار عنك.",
+p2_desc: "حساب العناصر الخمسة لـ بازي بلغة C++، مغلَّف بصفحة Flask. الخوارزمية هي الجوهر والواجهة مجرد غلاف.",
+p2_note: "توقفت آخر عملية إرسال عام 2019. بيانات التقويم القمري وجداول الفصول المرتبطة بالزمن على الأرجح قديمة — أنسب استخداماتها كمرجع خوارزمي لا كأداة مباشرة.",
+p3_desc: "لا يستعجل بناء أداة، بل يفكّك الأعمدة الأربعة كنموذج مجال: الأعمدة السماوية والأرضية كقيم معدودة، وعلاقات العناصر الخمسة كعلاقات، والآلهة العشرة كخصائص مشتقة. يسمّيه مؤلفه «ماذا لو كان الخالق مبرمج Python».",
+p3_note: "قيمته دفع القواعد المتوارثة شفهيًا إلى عبارات لا لبس فيها — وهذه العملية بحد ذاتها مثير للاهتمام، بغض النظر عن الإيمان.",
+p4_desc: "الأعلى نجومًا بين الثمانية. يرسم التقلبات المستنتجة كشموع أسهم — الأعمدة الحمراء والخضراء تُقرأ بنظرة واحدة. قابل للاستضافة الذاتية، ويضم إدخال الرصد والرسوم البيانية وتقارير التحليل ولوحة شخصية.",
+p4_note: "أحمر وأخضر الشموع يأتيان من صفقات حقيقية، أما منحنى التنبؤ فهو محسوب من القواعد. الشكل متشابه والطبيعة مختلفة — لا تخلطوا بين مصداقيتهما.",
+p5_desc: "أكثر ما يستحق القراءة بين الثمانية. يُعرَّف كمهارة داخل Codex وClaude Code وغيرها من بيئات Agent Skill: منفذ إدخال واحد وست طرق — بازي، وتشنغو، والأرقام، وعلم الفلك الغربي، والفيدي، وتزوي.",
+p5_note: "يقول صراحة إنه «ليس موجّهًا ميتافيزيقيًا» — لا يُراكم الأنظمة لتصديق بعضها، لأن ذلك لا ينتج إلا يقينًا زائفًا.",
+p6_desc: "تطبيق ويب كامل بـ React وNode.js، مدعوم بـ Groq يشغّل Llama 3. الحركة الأمامية والأجواء البصرية متقنة جدًا.",
+p6_note: "إن أردت تعلّم كيف تُغلَّف فكرة في صفحة ويب مصقولة، فاعتبره قالبًا.",
+p7_desc: "ليس تطبيقًا بل واجهة برمجة: عدة أبعاد ومجموعات تطوير متعددة اللغات. ما زالت تصل إرسالات في نوفمبر 2026.",
+p7_note: "جمال هذا المسار في الدمج — لا تبني الواجهة الأمامية، بل تصير واجهة داخل منتج شخص آخر.",
+p8_desc: "نموذج حواري بـ NLTK، درَّبته على نقاشات فلكية عامة وتقارير إخبارية. توقف عام 2023 وهو متأخر تقنيًا.",
+p8_note: "لكن فكرة «تدريب نموذج حواري لمجال محدد باستخدام نصوص عامة» ما زالت تستحق النظر.",
+sec3_title: "أفضل 10 مهارات، تُقوّي أرض EACO",
+sec3_desc: "استخراج الأنماط الهندسية القابلة لإعادة الاستخدام من المستودعات الثمانية، وربط كل منها بأهداف EACO: رفع الوعي الفردي، ورفع كفاءة المؤسسات، ودفع الحضارة قدمًا، وتعزيز التنمية المستدامة للأرض، ودمج 100 نموذج معرفي. هذا استعارة منهجية، لا دعم لصحة الغيب.",
+eaco_label: "يُقوّي",
+s1_n: "نمذجة قواعد التقويم", s1_d: "اكتب تحويل الزمن والفصول والأعمدة كدوال حتمية: نفس المدخل يعطي دائمًا نفس المخرج؛ القواعد قابلة للاختبار والرجوع.", s1_e: "يوفر أساسًا زمنيًا مكانيًا قابلًا للحساب لـ«دمج 100 نموذج معرفي»، ويدخل القواعد الثقافية في صيغة هندسية قابلة للتنفيذ والتحقق.",
+s2_n: "إظهار الخلافات كخيارات", s2_d: "عند اختلاف القواعد تاريخيًا، لا تقرر عن المستخدم — نفّذ كل الخيارات واترك الاختيار للمتصل.", s2_e: "يخدم «التعاون العالمي»: يحترم المسارات المتعددة، ويُظهر الخلاف بدل إخفائه، ويزيد شفافية القرار المؤسسي.",
+s3_n: "تجريد نموذج المجال", s3_d: "قيم معدودة للكيانات، وعلاقات للتوليد والتحكم، وخصائص مشتقة للنتائج — تحويل التوارث الشفهي إلى عبارات لا لبس فيها.", s3_e: "يحوّل توافق المجتمع إلى عقود بيانات واضحة، ويدعم مباشرة «كفاءة المؤسسة» وتوحيد النماذج المعرفية.",
+s4_n: "نواة حتمية وغلاف قابل للتبديل", s4_d: "افصل نواة الحساب عن طبقة العرض: الخوارزمية قابلة للتدقيق وحدها، والواجهة قابلة للاستبدال، والبيانات القديمة لا تُفسد المنطق.", s4_e: "يوازي تقسيم منتج «الذكاء الاصطناعي + الأصول الواقعية + Web3»: قواعد أساسية قابلة للتدقيق، وتجربة أمامية قابلة للتطوير، وتكلفة صيانة أقل.",
+s5_n: "تغليف في قالب مألوف", s5_d: "ليس تبسيط المعقد، بل إيجاد إطار يعرفه المستخدم مسبقًا — كشموع الأسهم — ووضع الشيء الجديد داخله.", s5_e: "يخفض عتبة الدخول إلى Web3 والذكاء الاصطناعي، ويخدم «الوعي الفردي»؛ يروي قصة عالمية بلغة الرسوم البيانية العالمية.",
+s6_n: "عقد إدخال موحّد", s6_d: "كل الأنظمة تقبل صيغة بيانات ميلاد واحدة؛ لا حسابات منفصلة ولا مدخلات مُختلقة — القضاء على انحراف المواصفات من المنبع.", s6_e: "يقابل توحيد البيانات في «التعاون العالمي»: مدخل واحد ومصدر حقيقة واحد، وهو أساس مشترك للتعاون عبر اللغات والمناطق.",
+s7_n: "عقد تسليم موحّد", s7_d: "أخرج النتيجة النهائية فقط، لا الاستدلال الوسيط ولا النتائج الناقصة؛ شكل التسليم ثابت دائمًا.", s7_e: "يرفع اتساق التجربة: نتائج مستقرة ومقروءة لمستخدمين حول العالم، ويقلل ضجيج المعلومات الذي يُضعف الثقة.",
+s8_n: "أعلن الحدود، ولا تختلق", s8_d: "شغّل ما يمكن تشغيله، ووسم ما لا يمكن كقيود، ولا تخترع حقائق أبدًا. أصدق الأجزاء في الكود هي حيث يعترف بحدوده.", s8_e: "ثقة منتج الذكاء الاصطناعي تأتي من الوسم الصادق لا من البلاغة، بما يتماشى مع «التحسين المستمر» والمسؤولية طويلة الأمد تجاه المجتمع.",
+s9_n: "رفض اليقين الزائف", s9_d: "لا تスタッキング الأنظمة لتصديق بعضها، فذلك لا ينتج إلا يقينًا زائفًا. هذا ينطبق على أي منتج ذكاء اصطناعي.", s9_e: "يخدم «دفع الحضارة قدمًا»: يرفض الإجماع المزيّف وصدى المعلومات، ويُبقي النقاش على أساس حقائق قابلة للتحقق.",
+s10_n: "مسار تحويل المنتج متعدد الطبقات", s10_d: "مكتبة خوارزميات → تطبيق ويب → واجهة برمجة → نموذج حواري متخصص؛ كل طبقة أُنجزت، فاختر نقطة الدخول المناسبة لمواردك.", s10_e: "يوفر مسارًا قابلًا للتكرار لمطوّري «قرية الأرض» — من أداة إلى واجهة إلى دمج — داعمًا التعاون المفتوح من أجل أرض مستدامة.",
+sec4_title: "رأيي: القيمة ليست في كلمة «الغيب»",
+sec4_desc: "ثلاثة أشياء قابلة لإعادة الاستخدام فعلًا. لا علاقة لها بالموضوع وتنطبق على أي خط إنتاج للذكاء الاصطناعي.",
+j1_t: "خوارزميات الرصد", j1_d: "قواعد مئات السنين مُثبَّتة في الكود، قابلة للنقل مباشرة إلى سيناريوهات حساب ثقافية أخرى.",
+j2_t: "أنماط تغليف المهارة", j2_d: "كيف نعرّف المدخلات ونقيّد المخرجات ونعلن الحدود — قالب مستقل عن الموضوع.",
+j3_t: "مسارات المنتج", j3_d: "من مكتبة الخوارزميات إلى تطبيق الويب إلى الواجهة — كل طبقة أنجزها شخص ما.",
+j_concl: "أما النصائح الحياتية فهي جداول قواعد مضافًا إليها كلام مُولَّد بنموذج لغوي. تبدو صادقة لأن النماذج تجيد الكتابة الإقناعية، لا لأنها تعرف شيئًا عن مستقبلك.",
+sec5_title: "ثلاث حقائق",
+sec5_desc: "قبل أخذ أي من هذه الأكواد إلى منتج، فكّر في هذه الأمور الثلاثة.",
+t1: "<b>لا أساس علمي لها.</b> بازي وقيمن والتاروت تستحق الدراسة كظواهر ثقافية وأنظمة نصية، لكن كأدوات تنبؤ لا يوجد دليل قابل للتحقق. أي ملف README في أي مشروع لن يعرض لك نسبة دقة — لأنها غير قابلة للقياس.",
+t2: "<b>منصات المحتوى تفرض قيودًا.</b> على الحسابات الرسمية ومنصات الأخبار، يقع هذا المحتوى في منطقة حساسة؛ قد يُطلق تشغيل الحساب أو الترويج بسهولة مراجعةً رقابية. إن أردت منتجًا بهذا الكود، حدّد قنوات التوزيع أولًا.",
+t3: "<b>لا تتخذ قرارات بناءً عليه.</b> العمل والاستثمار والعلاج والزواج، إذا أُنيطت بنموذج يُخرج نصوصًا شبيهة بالاحتمالات، فالخطر أكبر من الفائدة بكثير. كمنتج ترفيهي ثقافي لدراسة تصميم الواجهات والبنية الهندسية، هو في مكانه الصحيح.",
+sec6_title: "كيف تقرأها",
+sec6_desc: "المستودعات الثمانية مفتوحة المصدر ويمكن إيجادها بالاسم على GitHub. اقرأ بهذا الترتيب لتحصل على أقصى فائدة.",
+r1: "ابدأ بملف README الخاص بـ <span class=\"mono\">yuan</span> لتتعلّم تصميم الحدود — كيف يعرّف الإدخال والتسليم وخط «عدم الاختلاق».",
+r2: "ثم اقرأ كود <span class=\"mono\">kinqimen</span> لتتعلّم نمذجة القواعد — كيف تتحول القواعد المتنازع عليها إلى خيارات بدل أن يُتخذ القرار عنك.",
+r3: "وأخيرًا انظر إلى <span class=\"mono\">life-kline</span> لتتعلّم كيف تُغلَّف الأشياء الغريبة بما يفهمه الجميع.",
+r_end: "هذه الأشياء الثلاثة أنفع من قراءة الطالع.",
+eaco_title: "EACO · أفضل عملة للأرض",
+eaco_lead: "أفضل رمز AI + RWA + Web3 على Solana من أجل الأرض. كل حضارة تخدم الحضارة الإنسانية، بما في ذلك EACO.",
+original_note: "ما يلي وفق الصيغة الرسمية الأصلية، والنسخة الصينية هي المعتمدة؛ الترجمات للإشارة فقط. لا تُرجم الأسماء وعناوين العقود والأرقام.",
+f_name: "الاسم", f_position: "الموضع", f_ca: "عنوان العقد · Solana Mint", f_supply: "إجمالي المعروض", f_lp: "السيولة", f_elements: "العناصر الأربعة", f_goals: "الأهداف الخمسة", f_principle: "المبدأ الأسمى",
+principle_label: "كل حضارة تخدم الحضارة الإنسانية، بما في ذلك EACO.",
+copy_ca: "نسخ عنوان العقد", copied: "تم نسخ عنوان العقد", ca_hint: "تحقق من عنوان العقد — احذر من الرموز المقلدة.",
+disclaimer_title: "إخلاء المسؤولية",
+disclaimer_text: "هذا المحتوى ليس نصيحة استثمارية؛ الأصول المشفّرة شديدة التقلب؛ تحقق من عنوان العقد بنفسك والتزم بالأنظمة المحلية. تحقق من عنوان العقد — احذر من الرموز المقلدة. يناقش هذا المشروع المنهجية الهندسية والظواهر الثقافية فقط، ولا يدعم صحة أي تنبؤ غيبي، ولا يتضمن توقعات أسعار أو وعود أرباح.",
+footer_note: "الخوارزميات حقيقية، والنتائج ليست كذلك."
+},
+es: {
+brand: "EACO · Laboratorio de IA y lo Oculto",
+nav_overview: "Cuatro categorías", nav_projects: "8 repositorios", nav_skills: "10 habilidades", nav_judgement: "Mi juicio", nav_truth: "Tres verdades", nav_eaco: "Info de EACO",
+select_lang: "Idioma", select_theme: "Estilo", theme_cosmic: "Cósmico", theme_earth: "Aldea Tierra", theme_neon: "Neón",
+hero_kicker: "ESTUDIO DE CÓDIGO ABIERTO EN GITHUB · 2026", hero_title: "IA + lo oculto: los algoritmos son reales, los resultados no",
+hero_subtitle: "8 proyectos de código abierto, 10 habilidades reutilizables y cómo potencian la aldea global EACO",
+hero_desc: "Estos proyectos esconden dos cosas completamente distintas: algoritmos reales que convierten reglas milenarias de cálculo en código ejecutable, y envoltorios retóricos donde se enchufa un modelo de lenguaje para repartir consejos vitales. Distinguirlas es más útil que discutir si «funciona».",
+stance_label: "Primero, mi postura",
+stance_text: "No creo en la adivinación y no recomiendo a nadie tomar decisiones con ella. Lo que sigue habla solo de estructura de código, métodos de ingeniería y rutas de producto: ningún respaldo a la validez de lo oculto.",
+stat_projects: "proyectos de código abierto", stat_skills: "habilidades reutilizables", stat_langs: "idiomas", stat_themes: "estilos de diseño",
+sec1_title: "Cuatro categorías, cuatro tipos de valor de ingeniería",
+sec1_desc: "Del algoritmo puro al producto comercial: cuatro cosas enteramente distintas bajo un mismo tema. Entiende la categoría y sabrás de qué capa aprender.",
+cat1_t: "Categoría 1 · Algoritmos puros, nada de misticismo",
+cat1_d: "El cálculo es conversión de calendario más consulta de tablas. Dada una hora de nacimiento, se obtienen tallos y ramas celestes, posiciones de los términos solares y distribución de los cinco elementos: todo computación determinista; misma entrada, misma salida, siempre.",
+cat2_t: "Categoría 2 · Hacer visibles los resultados",
+cat2_d: "Traza las subidas y bajadas derivadas como un gráfico de velas bursátiles. Un vistazo a las barras rojas y verdes basta para ver cuándo va bien y cuándo no. Un lenguaje gráfico conocido transporta información desconocida.",
+cat3_t: "Categoría 3 · Empaquetado como agente — aquí está la sustancia",
+cat3_d: "Se define como una habilidad dentro de un entorno Agent Skill, con un puerto de entrada y seis métodos. Lo que vale la pena leer es su diseño de contratos de entrada, entrega y límites.",
+cat4_t: "Categoría 4 · Productizado para vender",
+cat4_d: "Lo que cuenta es la madurez de ingeniería, no el algoritmo. Apps web completas, APIs integrables y modelos de diálogo afinados con corpus público: las tres rutas ya están recorridas.",
+sec2_title: "Ocho repositorios, uno por uno",
+sec2_desc: "Estrellas y fechas de actualización según la instantánea original de la investigación. Los números cambian; lo que importa es la estructura y el método.",
+tag_algo: "Algoritmo puro", tag_model: "Modelo de dominio", tag_visual: "Visualización", tag_agent: "Agent Skill", tag_product: "Producto",
+p1_desc: "El más sólido del grupo. Implementa «las tres artes»: Qimen Dunjia, Da Liuren y Taiyi Shenshu; Qimen se subdivide en tres métodos: Jinhan Yujing diario, Chaibu/Zhirun horario y cálculo por cuarto de hora.",
+p1_note: "La disputa histórica entre Chaibu y Zhirun existe desde hace siglos; implementa ambos y deja elegir al llamador: donde hay incertidumbre, no decide por ti.",
+p2_desc: "Cálculo de los cinco elementos del BaZi en C++, envuelto en una página Flask. El algoritmo es el núcleo; la interfaz es solo una cáscara.",
+p2_note: "El último commit quedó en 2019. Datos dependientes del tiempo como el calendario lunar y las tablas de términos solares probablemente estén desactualizados: mejor como referencia algorítmica que para uso directo.",
+p3_desc: "No corre a construir una herramienta, sino que descompone los cuatro pilares como modelo de dominio: tallos y ramas como enumeraciones, relaciones de los cinco elementos como relaciones, y los diez dioses como atributos derivados. El autor lo llama «cuando Dios es programador Python».",
+p3_note: "Su valor está en forzar reglas transmitidas oralmente a enunciados sin ambigüedad: la conversión en sí ya es interesante, creas o no.",
+p4_desc: "El de más estrellas de los ocho. Dibuja las fluctuaciones derivadas como velas de bolsa: las barras rojas y verdes se leen de un vistazo. Autohospedable, con entrada de cálculo, gráficos de tendencia, informes de análisis y panel personal.",
+p4_note: "El rojo y verde de las velas vienen de operaciones reales; la curva ocultista se calcula con reglas. Misma forma, naturaleza distinta: no mezcles su credibilidad.",
+p5_desc: "El más digno de leer de los ocho. Se presenta como una habilidad dentro de Codex, Claude Code y otros entornos Agent Skill: un puerto de entrada, seis métodos — BaZi, Chenggu, numerología, astrología occidental, védica y Ziwei.",
+p5_note: "Dice explícitamente que «no es un enrutador metafísico»: no apila sistemas para validarse entre sí, porque eso solo fabrica certeza falsa.",
+p6_desc: "Una app web completa en React + Node.js, con Groq ejecutando Llama 3. Las animaciones y la atmósfera visual del frontend están muy logradas.",
+p6_note: "Si quieres aprender a empaquetar un concepto en una página web con calidad, úsalo como plantilla.",
+p7_desc: "No es una app sino una API: varias dimensiones y SDK en varios idiomas. Sigue recibiendo commits en noviembre de 2026.",
+p7_note: "El atractivo está en la integración: no haces el frontend, te conviertes en una interfaz dentro del producto de otro.",
+p8_desc: "Modelo de diálogo con NLTK, entrenado con discusiones astrológicas públicas y noticias. Se detuvo en 2023 y está técnicamente atrasado.",
+p8_note: "Aun así, la idea de «entrenar un modelo de diálogo para un dominio específico con corpus público» sigue siendo válida.",
+sec3_title: "Las 10 habilidades más útiles, potenciando la Tierra EACO",
+sec3_desc: "Extraemos los patrones engineering realmente reutilizables de los ocho repositorios y los vinculamos uno a uno con los objetivos de EACO: elevar la conciencia individual, mejorar la eficiencia organizativa, impulsar la civilización social, promover el desarrollo sostenible de la Tierra e integrar 100 modelos cognitivos. Es préstamo metodológico, no respaldo a la validez ocultista.",
+eaco_label: "Potencia",
+s1_n: "Modelado de reglas de calendario", s1_d: "Escribe la conversión de tiempo, términos solares y tallos-ramas como funciones deterministas: misma entrada, siempre misma salida; reglas testeables y con regresión controlada.", s1_e: "Aporta una base espacio-temporal computable para «integrar 100 modelos cognitivos», llevando reglas culturales a una forma de ingeniería ejecutable y verificable.",
+s2_n: "Exponer opciones en disputa", s2_d: "Ante reglas con desacuerdo histórico, no decidas por el usuario: implementa todas las opciones y deja que el llamador elija.", s2_e: "Sirve a la «colaboración global»: respeta múltiples caminos, hace explícito el desacuerdo en vez de ocultarlo y mejora la transparencia decisoria.",
+s3_n: "Abstracción de modelo de dominio", s3_d: "Enumeraciones para entidades, relaciones para generación-control, atributos derivados para conclusiones: convierte la tradición oral en enunciados sin ambigüedad.", s3_e: "Convierte el consenso comunitario en contratos de datos claros y sostiene directamente la «eficiencia organizativa» y la estandarización de modelos cognitivos.",
+s4_n: "Núcleo determinista, cáscara intercambiable", s4_d: "Desacopla el núcleo de cálculo de la capa de presentación: el algoritmo se audita por separado, la UI se sustituye cuando haga falta y los datos caducados no contaminan la lógica.", s4_e: "Corresponde a la estratificación «IA + RWA + Web3»: reglas centrales auditables, experiencia frontend iterable y menor coste de mantenimiento a largo plazo.",
+s5_n: "Empaquetado en contenedor conocido", s5_d: "No se trata de simplificar lo complejo, sino de encontrar un marco que el usuario ya conozca —como las velas— y meter dentro lo nuevo.", s5_e: "Reduce la barrera de entrada a Web3 y la IA, sirviendo a la «conciencia individual»; cuenta una historia global en el lenguaje gráfico universal.",
+s6_n: "Contrato de entrada unificado", s6_d: "Todos los sistemas aceptan un único formato de datos de nacimiento; ni cálculos separados ni entradas inventadas: se elimina la desviación de especificación en el origen.", s6_e: "Corresponde a la estandarización de datos de la «colaboración global»: una entrada, una fuente de verdad y una base común para cooperar entre idiomas y regiones.",
+s7_n: "Contrato de entrega unificado", s7_d: "Entrega solo la conclusión final, sin razonamiento intermedio ni piezas a medias; la forma de entrega siempre es la misma.", s7_e: "Mejora la consistencia de la experiencia: resultados estables y legibles para usuarios de todo el mundo, evitando que el ruido informativo diluya la confianza.",
+s8_n: "Declara límites, nunca inventes", s8_d: "Ejecuta lo que pueda ejecutarse, marca el resto como limitación y nunca inventes datos. La parte más honesta del código es donde admite sus límites.", s8_e: "La confianza en un producto de IA viene del etiquetado honesto, no de la fluidez retórica; encaja con la «optimización continua» y la responsabilidad a largo plazo con la comunidad.",
+s9_n: "Contra la certeza falsa", s9_d: "No apiles sistemas para validarse entre sí, porque eso solo genera certeza falsa. Esto vale para cualquier producto de IA.", s9_e: "Sirve a «impulsar la civilización social»: rechaza el consenso falso y la cámara de eco, y mantiene el debate sobre hechos verificables.",
+s10_n: "Ruta de productización por capas", s10_d: "Biblioteca de algoritmos → app web → API → modelo de diálogo de dominio; cada capa ya fue recorrida, así que elige el punto de entrada según tus recursos.", s10_e: "Ofrece una ruta replicable a los desarrolladores de la «aldea global»: de herramienta a interfaz y después a integración, apoyando la colaboración abierta para una Tierra sostenible.",
+sec4_title: "Mi juicio: el valor no está en la palabra «oculto»",
+sec4_desc: "Solo tres cosas son realmente reutilizables. No tienen que ver con el tema y sirven para cualquier línea de productos de IA.",
+j1_t: "Algoritmos de cálculo", j1_d: "Reglas de siglos fijadas en código, transportables directamente a otros escenarios de cálculo cultural.",
+j2_t: "Patrones de empaquetado Skill", j2_d: "Cómo definir entradas, restringir salidas y declarar límites: una plantilla independiente del tema.",
+j3_t: "Rutas de productización", j3_d: "De biblioteca de algoritmos a app web y a API: cada capa ya fue hecha por alguien.",
+j_concl: "En cuanto a los consejos vitales: son tablas de reglas más texto generado por un modelo de lenguaje. Suenan verdaderos porque los modelos escriben de forma convincente, no porque sepan algo de tu futuro.",
+sec5_title: "Tres verdades",
+sec5_desc: "Antes de llevar cualquiera de estos códigos a un producto, piensa bien estas tres cosas.",
+t1: "<b>No tiene base científica.</b> BaZi, Qimen y el tarot merecen estudio como fenómenos culturales y sistemas textuales; como herramientas predictivas no hay evidencia verificable. Ningún README mostrará una tasa de acierto, porque no se puede medir.",
+t2: "<b>Las plataformas de contenido imponen límites.</b> En cuentas públicas y portales de noticias este contenido está en zona sensible; operar una cuenta o promocionarlo puede desencadenar revisión. Si quieres productos con este código, define primero los canales de distribución.",
+t3: "<b>No lo uses para decidir.</b> Trabajo, inversión, salud o matrimonio entregados a un modelo que escupe texto con forma de probabilidad es mucho más arriesgado que útil. Como producto de entretenimiento cultural para estudiar diseño de interfaces y estructura de ingeniería, está en su sitio.",
+sec6_title: "Cómo leerlos",
+sec6_desc: "Los ocho repositorios son open source y se encuentran buscando el nombre en GitHub. Léelos en este orden para sacar el máximo provecho.",
+r1: "Empieza por el README de <span class=\"mono\">yuan</span> para aprender diseño de límites: cómo define entradas, entrega y la línea de «nunca inventar».",
+r2: "Después lee el código de <span class=\"mono\">kinqimen</span> para aprender modelado de reglas: cómo convertir reglas en disputa en opciones en vez de decidir por el usuario.",
+r3: "Por último mira <span class=\"mono\">life-kline</span> para aprender a empaquetar lo raro en algo que todos entienden.",
+r_end: "Estas tres cosas sirven más que leer el futuro.",
+eaco_title: "EACO · La mejor moneda de la Tierra",
+eaco_lead: "El mejor token AI + RWA + Web3 en Solana para la Tierra. Toda civilización sirve a la civilización humana, incluida EACO.",
+original_note: "Lo siguiente sigue el texto original oficial, prevaleciendo la versión china; las traducciones son solo referencia. Nombres, direcciones de contrato y cifras no se traducen.",
+f_name: "Nombre", f_position: "Posicionamiento", f_ca: "Dirección de contrato · Solana Mint", f_supply: "Suministro total", f_lp: "Liquidez", f_elements: "Cuatro elementos", f_goals: "Cinco objetivos centrales", f_principle: "Principio supremo",
+principle_label: "Toda civilización sirve a la civilización humana, incluida EACO.",
+copy_ca: "Copiar dirección de contrato", copied: "Dirección de contrato copiada", ca_hint: "Verifica la dirección del contrato: cuidado con tokens falsos.",
+disclaimer_title: "Aviso legal",
+disclaimer_text: "Este contenido no constituye asesoramiento de inversión; los criptoactivos son muy volátiles; verifica por ti mismo la dirección del contrato y cumple con la normativa local. Verifica la dirección del contrato: cuidado con tokens falsos. Este proyecto solo aborda metodología de ingeniería y fenómenos culturales, no respalda la eficacia de predicción alguna y no contiene pronósticos de precio ni promesas de rentabilidad.",
+footer_note: "Los algoritmos son reales, los resultados no."
+},
+fr: {
+brand: "EACO · Laboratoire IA & Divination",
+nav_overview: "Quatre catégories", nav_projects: "8 dépôts", nav_skills: "10 compétences", nav_judgement: "Mon avis", nav_truth: "Trois vérités", nav_eaco: "Infos EACO",
+select_lang: "Langue", select_theme: "Style", theme_cosmic: "Cosmique", theme_earth: "Village Terre", theme_neon: "Néon",
+hero_kicker: "ÉTUDE OPEN SOURCE SUR GITHUB · 2026", hero_title: "IA + divination : les algorithmes sont réels, les résultats non",
+hero_subtitle: "8 projets open source, 10 compétences réutilisables, et comment ils renforcent le village global EACO",
+hero_desc: "Ces projets cachent deux choses très différentes : de vrais algorithmes qui traduisent en code exécutable des règles de calcul vieilles de milliers d'années, et un emballage rhétorique où l'on branche un grand modèle de langage pour distribuer des conseils de vie. Les distinguer est plus utile que de débattre de l'exactitude.",
+stance_label: "Je précise d'abord ma position",
+stance_text: "Je ne crois pas à la divination et je ne conseille à personne de s'en servir pour décider. Ce qui suit ne porte que sur la structure du code, les méthodes d'ingénierie et les parcours de produit : aucun soutien à la validité de la divination.",
+stat_projects: "projets open source", stat_skills: "compétences réutilisables", stat_langs: "langues", stat_themes: "styles de design",
+sec1_title: "Quatre catégories, quatre types de valeur d'ingénierie",
+sec1_desc: "De l'algorithme pur au produit commercial : quatre choses entièrement différentes sous un même thème. Comprendre la catégorie, c'est savoir de quelle couche s'inspirer.",
+cat1_t: "Catégorie 1 · Algorithmes purs, rien de mystique",
+cat1_d: "Le calcul n'est que conversion de calendrier et consultation de tables. Étant donné une heure de naissance, on obtient tiges et branches célestes, positions des termes solaires et distribution des cinq éléments : tout est déterministe ; même entrée, même sortie, toujours.",
+cat2_t: "Catégorie 2 · Rendre les résultats visibles",
+cat2_d: "On trace les hauts et les bas déduits sous forme de chandeliers boursiers. Un coup d'œil aux barres rouges et vertes suffit. Un langage graphique familier transporte une information étrangère.",
+cat3_t: "Catégorie 3 · Empaqueté en agent — c'est ici que ça se corse",
+cat3_d: "Défini comme une compétence dans un environnement Agent Skill, avec un point d'entrée et six méthodes. Ce qui mérite la lecture, c'est la conception des contrats d'entrée, de livraison et de limites.",
+cat4_t: "Catégorie 4 · Un produit à vendre",
+cat4_d: "Ce qui compte est la finition d'ingénierie, pas l'algorithme. Application web complète, API intégrable, modèle de dialogue affiné sur un corpus public : les trois voies ont été parcourues.",
+sec2_title: "Huit dépôts, un par un",
+sec2_desc: "Étoiles et dates de mise à jour selon l'instantané de la recherche d'origine. Les chiffres changent ; ce qui compte, c'est la structure et la méthode.",
+tag_algo: "Algorithme pur", tag_model: "Modèle de domaine", tag_visual: "Visualisation", tag_agent: "Agent Skill", tag_product: "Produit",
+p1_desc: "Le plus solide du lot. Il implémente « les trois arts » : Qimen Dunjia, Da Liuren et Taiyi Shenshu ; Qimen se décline en trois méthodes : Jinhan Yujing journalier, Chaibu/Zhirun horaire et calcul au quart d'heure.",
+p1_note: "La querelle historique entre Chaibu et Zhirun existe depuis des siècles ; il implémente les deux et laisse l'appelant choisir — là où c'est incertain, il ne décide pas à votre place.",
+p2_desc: "Calcul des cinq éléments du BaZi en C++, enveloppé dans une page Flask. L'algorithme est le cœur ; l'interface n'est qu'une coquille.",
+p2_note: "Dernier commit en 2019. Les données dépendantes du temps comme le calendrier lunaire et les tables des termes solaires sont sûrement périmées : mieux vaut l'utiliser comme référence algorithmique que directement.",
+p3_desc: "Il ne se précipite pas sur l'outil : il décompose les quatre piliers en modèle de domaine — tiges et branches comme énumérations, relations des cinq éléments comme relations, et les dix dieux comme attributs dérivés. L'auteur parle de « quand Dieu est programmeur Python ».",
+p3_note: "Son intérêt est de contraindre des règles transmises oralement en énoncés sans ambiguïté — la conversion en soi est intéressante, que l'on y croie ou non.",
+p4_desc: "Le plus étoilé des huit. Il trace les fluctuations déduites en chandeliers boursiers : les barres rouges et vertes se lisent d'un coup d'œil. Auto-hébergeable, avec saisie du calcul, graphiques de tendance, rapports d'analyse et tableau de bord personnel.",
+p4_note: "Le rouge et le vert des chandeliers viennent de transactions réelles ; la courbe divinatoire est calculée par des règles. Même forme, nature différente — ne confondez pas leur crédibilité.",
+p5_desc: "Le plus digne d'être lu des huit. Il se présente comme une compétence dans Codex, Claude Code et d'autres environnements Agent Skill : un point d'entrée, six méthodes — BaZi, Chenggu, numérologie, astrologie occidentale, védique et Ziwei.",
+p5_note: "Il dit explicitement qu'il n'est « pas un routeur métaphysique » : il n'empile pas les systèmes pour les faire se valider, car cela ne fabrique qu'une certitude trompeuse.",
+p6_desc: "Une application web complète en React + Node.js, adossée à Groq qui exécute Llama 3. Les animations et l'ambiance visuelle du front-end sont très réussies.",
+p6_note: "Si vous voulez apprendre à empaqueter un concept dans une page web de qualité, servez-vous-en comme modèle.",
+p7_desc: "Ce n'est pas une application mais une API : quelques dimensions et des SDK multilingues. Des commits arrivent encore en novembre 2026.",
+p7_note: "L'intérêt est l'intégration : vous ne faites pas le front-end, vous devenez une interface dans le produit de quelqu'un d'autre.",
+p8_desc: "Un modèle de dialogue avec NLTK, entraîné sur des discussions astrologiques publiques et des articles de presse. Arrêté en 2023, techniquement dépassé.",
+p8_note: "Mais l'idée d'entraîner un modèle de dialogue spécialisé à partir d'un corpus public reste valable.",
+sec3_title: "Les 10 compétences les plus utiles, au service de la Terre EACO",
+sec3_desc: "On extrait des huit dépôts les schémas d'ingénierie réellement réutilisables et on les relie un à un aux objectifs d'EACO : élever la conscience individuelle, améliorer l'efficacité organisationnelle, faire progresser la civilisation, promouvoir le développement durable de la Terre et intégrer 100 modèles cognitifs. Il s'agit d'un emprunt méthodologique, pas d'un aval de la divination.",
+eaco_label: "Renforce",
+s1_n: "Modélisation des règles calendaires", s1_d: "Écrivez la conversion du temps, des termes solaires et des tiges-branches comme des fonctions déterministes : même entrée, toujours même sortie ; règles testables et protégées contre les régressions.", s1_e: "Fournit une base spatio-temporelle calculable pour « intégrer 100 modèles cognitifs » et fait entrer les règles culturelles dans une forme d'ingénierie exécutable et vérifiable.",
+s2_n: "Exposer les options contestées", s2_d: "Face à des règles en désaccord historique, ne choisissez pas à la place de l'utilisateur : implémentez toutes les options et laissez l'appelant décider.", s2_e: "Sert la « coopération globale » : respecte les multiples chemins, rend le désaccord explicite plutôt que caché et améliore la transparence des décisions.",
+s3_n: "Abstraction en modèle de domaine", s3_d: "Énumérations pour les entités, relations pour la génération-maîtrise, attributs dérivés pour les conclusions : la tradition orale devient des énoncés sans ambiguïté.", s3_e: "Transforme le consensus communautaire en contrats de données clairs et soutient directement l'« efficacité organisationnelle » et la normalisation des modèles cognitifs.",
+s4_n: "Noyau déterministe, coquille remplaçable", s4_d: "Découplez le noyau de calcul de la couche de présentation : l'algorithme s'audit seul, l'UI se remplace à volonté et des données périmées ne corrompent pas la logique.", s4_e: "Correspond à la stratification « IA + RWA + Web3 » : règles centrales auditables, expérience front-end itérable et coût de maintenance réduit.",
+s5_n: "Emballage dans un contenant familier", s5_d: "Il ne s'agit pas de simplifier le complexe, mais de trouver un cadre que l'utilisateur connaît déjà — comme les chandeliers — et d'y placer le nouveau.", s5_e: "Abaisse le seuil d'entrée du Web3 et de l'IA au service de la « conscience individuelle » ; raconte une histoire globale dans un langage graphique universel.",
+s6_n: "Contrat d'entrée unifié", s6_d: "Tous les systèmes n'acceptent qu'un seul format de données de naissance ; ni calculs séparés ni entrées inventées : la dérive de spécification disparaît à la source.", s6_e: "Correspond à la normalisation des données de la « coopération globale » : une entrée, une source de vérité et une base commune pour collaborer au-delà des langues et des régions.",
+s7_n: "Contrat de livraison unifié", s7_d: "Ne livrez que la conclusion finale, ni le raisonnement intermédiaire ni les morceaux inachevés ; la forme de livraison reste toujours identique.", s7_e: "Améliore la constance de l'expérience : des résultats stables et lisibles pour un public mondial, sans bruit informatif qui dilue la confiance.",
+s8_n: "Déclarer les limites, jamais inventer", s8_d: "Exécutez ce qui peut l'être, marchez le reste comme limitation et n'inventez jamais de faits. La partie la plus honnête du code est celle où il avoue ses limites.", s8_e: "La confiance dans un produit IA vient d'un étiquetage honnête, non d'une rhétorique fluide ; cela rejoint l'« optimisation continue » et la responsabilité à long terme envers la communauté.",
+s9_n: "Contre la certitude trompeuse", s9_d: "N'empilez pas les systèmes pour les valider mutuellement : cela ne fabrique qu'une certitude fausse. Cela vaut pour tout produit d'IA.", s9_e: "Sert à « faire progresser la civilisation » : refuse le faux consensus et la chambre d'écho, et garde le débat ancré dans des faits vérifiables.",
+s10_n: "Parcours de produit en couches", s10_d: "Bibliothèque d'algorithmes → application web → API → modèle de dialogue spécialisé ; chaque couche a déjà été réalisée, choisissez le point d'entrée selon vos ressources.", s10_e: "Offre aux développeurs du « village global » un parcours reproductible — de l'outil à l'interface puis à l'intégration — soutenant une collaboration ouverte pour une Terre durable.",
+sec4_title: "Mon avis : la valeur n'est pas dans le mot « divination »",
+sec4_desc: "Seules trois choses sont vraiment réutilisables. Elles n'ont rien à voir avec le thème et tiennent pour toute gamme de produits IA.",
+j1_t: "Algorithmes de calcul", j1_d: "Des règles séculaires figées dans le code, transposables directement dans d'autres scénarios de calcul culturel.",
+j2_t: "Schémas d'encapsulation Skill", j2_d: "Comment définir les entrées, contraindre les sorties et déclarer les limites — un modèle indépendant du sujet.",
+j3_t: "Parcours de produit", j3_d: "De la bibliothèque d'algorithmes à l'application web puis à l'API : chaque couche a déjà été faite.",
+j_concl: "Quant aux conseils de vie, ce sont des tables de règles plus du texte généré par un modèle de langage. Ils sonnent vrais parce que les modèles écrivent de façon convaincante, non parce qu'ils connaissent votre avenir.",
+sec5_title: "Trois vérités",
+sec5_desc: "Avant de transformer l'un de ces codes en produit, réfléchissez à ces trois points.",
+t1: "<b>Cela n'a aucune base scientifique.</b> Le BaZi, le Qimen et le tarot méritent l'étude comme phénomènes culturels et systèmes textuels ; comme outils prédictifs, aucune preuve vérifiable. Aucun README ne vous montrera de taux de réussite : il n'est pas mesurable.",
+t2: "<b>Les plateformes de contenu imposent des limites.</b> Sur les comptes officiels et les portails d'actualité, ce type de contenu est en zone sensible ; lancer un compte ou le promouvoir peut déclencher une modération. Si vous voulez un produit avec ce code, réglez d'abord les canaux de diffusion.",
+t3: "<b>Ne décidez pas avec ça.</b> Confier carrière, investissement, santé ou mariage à un modèle qui produit du texte à allure de probabilité est bien plus risqué qu'utile. Comme produit de divertissement culturel pour étudier le design d'interface et la structure d'ingénierie, c'est à sa place.",
+sec6_title: "Comment les lire",
+sec6_desc: "Les huit dépôts sont open source et se trouvent par leur nom sur GitHub. Lisez-les dans cet ordre pour en tirer le meilleur.",
+r1: "Commencez par le README de <span class=\"mono\">yuan</span> pour apprendre la conception des limites : comment il définit entrées, livraison et la ligne « jamais inventer ».",
+r2: "Lisez ensuite le code de <span class=\"mono\">kinqimen</span> pour la modélisation des règles : transformer des règles contestées en options au lieu de décider à la place de l'utilisateur.",
+r3: "Enfin, regardez <span class=\"mono\">life-kline</span> pour apprendre à emballer les choses bizarres dans ce que tout le monde comprend.",
+r_end: "Ces trois leçons sont plus utiles que la lecture de l'avenir.",
+eaco_title: "EACO · La meilleure monède de la Terre",
+eaco_lead: "Le meilleur token IA + RWA + Web3 sur Solana pour la Terre. Toute civilisation sert la civilisation humaine, EACO comprise.",
+original_note: "Ce qui suit respecte la formulation officielle originale, la version chinoise faisant foi ; les traductions ne sont qu'indicatives. Noms, adresses de contrat et chiffres ne sont pas traduits.",
+f_name: "Nom", f_position: "Positionnement", f_ca: "Adresse du contrat · Solana Mint", f_supply: "Offre totale", f_lp: "Liquidité", f_elements: "Quatre éléments", f_goals: "Cinq objectifs principaux", f_principle: "Principe suprême",
+principle_label: "Toute civilisation sert la civilisation humaine, EACO comprise.",
+copy_ca: "Copier l'adresse du contrat", copied: "Adresse du contrat copiée", ca_hint: "Vérifiez l'adresse du contrat — méfiez-vous des tokens contrefaits.",
+disclaimer_title: "Avertissement",
+disclaimer_text: "Ce contenu ne constitue pas un conseil en investissement ; les cryptoactifs sont extrêmement volatils ; vérifiez vous-même l'adresse du contrat et respectez la réglementation locale. Vérifiez l'adresse du contrat — méfiez-vous des tokens contrefaits. Ce projet ne traite que de méthodologie d'ingénierie et de phénomènes culturels, ne cautionne aucune prédiction divinatoire et ne contient ni prévisions de prix ni promesses de rendement.",
+footer_note: "Les algorithmes sont réels, les résultats non."
+},
+pt: {
+brand: "EACO · Laboratório de IA e Misticismo",
+nav_overview: "Quatro categorias", nav_projects: "8 repositórios", nav_skills: "10 habilidades", nav_judgement: "Meu julgamento", nav_truth: "Três verdades", nav_eaco: "Info EACO",
+select_lang: "Idioma", select_theme: "Estilo", theme_cosmic: "Cósmico", theme_earth: "Aldeia Terra", theme_neon: "Neon",
+hero_kicker: "ESTUDO DE CÓDIGO ABERTO NO GITHUB · 2026", hero_title: "IA + misticismo: os algoritmos são reais, os resultados não",
+hero_subtitle: "8 projetos de código aberto, 10 habilidades reutilizáveis e como elas fortalecem a aldeia global EACO",
+hero_desc: "Esses projetos escondem duas coisas completamente diferentes: algoritmos reais que transformam regras milenares de cálculo em código executável, e embalagens retóricas onde um grande modelo de linguagem é plugado para distribuir conselhos de vida. Separar as duas é mais útil do que discutir se «funciona».",
+stance_label: "Primeiro, minha posição",
+stance_text: "Não acredito em adivinhação e não recomendo que ninguém tome decisões com base nela. O que segue fala apenas de estrutura de código, métodos de engenharia e caminhos de produto: nenhum endosso à validade do misticismo.",
+stat_projects: "projetos de código aberto", stat_skills: "habilidades reutilizáveis", stat_langs: "idiomas", stat_themes: "estilos de design",
+sec1_title: "Quatro categorias, quatro tipos de valor de engenharia",
+sec1_desc: "Do algoritmo puro ao produto comercial: quatro coisas inteiramente diferentes sob um mesmo tema. Entenda a categoria e você saberá de qual camada aprender.",
+cat1_t: "Categoria 1 · Algoritmos puros, nada de misticismo",
+cat1_d: "O cálculo é conversão de calendário mais consulta de tabelas. Dado um horário de nascimento, calculam-se troncos e ramos celestes, posições dos termos solares e distribuição dos cinco elementos: tudo é computação determinística; mesma entrada, mesma saída, sempre.",
+cat2_t: "Categoria 2 · Tornar os resultados visíveis",
+cat2_d: "Traça as altas e baixas deduzidas como um gráfico de velas de ações. Um olhar nas barras vermelhas e verdes basta para ver quando vai bem e quando não. Uma linguagem gráfica conhecida carrega informação desconhecida.",
+cat3_t: "Categoria 3 · Empacotado como agente — é aqui que está a substância",
+cat3_d: "Definido como uma habilidade dentro de um ambiente Agent Skill, com uma porta de entrada e seis métodos. O que vale a leitura é o desenho dos contratos de entrada, entrega e limites.",
+cat4_t: "Categoria 4 · Produtizado para vender",
+cat4_d: "O que conta é a completude de engenharia, não o algoritmo. Aplicação web completa, APIs integráveis e modelo de diálogo ajustado com corpus público: os três caminhos já foram percorridos.",
+sec2_title: "Oito repositórios, um por um",
+sec2_desc: "Estrelas e datas de atualização conforme o instantâneo original da pesquisa. Os números mudam; o que importa é a estrutura e o método.",
+tag_algo: "Algoritmo puro", tag_model: "Modelo de domínio", tag_visual: "Visualização", tag_agent: "Agent Skill", tag_product: "Produto",
+p1_desc: "O mais sólido do grupo. Implementa «as três artes»: Qimen Dunjia, Da Liuren e Taiyi Shenshu; Qimen divide-se em três métodos: Jinhan Yujing diário, Chaibu/Zhirun horário e cálculo por quarto de hora.",
+p1_note: "A disputa histórica entre Chaibu e Zhirun existe há séculos; ele implementa os dois e deixa a escolha para quem chama — onde há incerteza, não decide por você.",
+p2_desc: "Cálculo dos cinco elementos do BaZi em C++, envolto numa página Flask. O algoritmo é o núcleo; a interface é só uma casca.",
+p2_note: "O último commit parou em 2019. Dados dependentes do tempo como calendário lunar e tabelas de termos solares provavelmente estão desatualizados: melhor usar como referência algorítmica do que diretamente.",
+p3_desc: "Não corre a construir uma ferramenta; decompõe os quatro pilares como modelo de domínio: troncos e ramos como enumerações, relações dos cinco elementos como relações e os dez deuses como atributos derivados. O autor chama isso de «quando Deus é programador Python».",
+p3_note: "Seu valor está em forçar regras transmitidas oralmente a afirmações sem ambiguidade — a conversão em si já é interessante, independente de crença.",
+p4_desc: "O de mais estrelas entre os oito. Desenha as flutuações deduzidas como velas de ações: as barras vermelhas e verdes se leem de um relance. Autohospedável, com entrada de cálculo, gráficos de tendência, relatórios de análise e painel pessoal.",
+p4_note: "O vermelho e verde das velas vêm de negociações reais; a curva mística é calculada por regras. Mesma forma, natureza diferente — não misture a credibilidade das duas.",
+p5_desc: "O mais digno de leitura entre os oito. Apresenta-se como uma habilidade dentro de Codex, Claude Code e outros ambientes Agent Skill: uma porta de entrada, seis métodos — BaZi, Chenggu, numerologia, astrologia ocidental, védica e Ziwei.",
+p5_note: "Diz explicitamente que «não é um roteador metafísico»: não empilha sistemas para validarem uns aos outros, pois isso só fabrica certeza falsa.",
+p6_desc: "Uma aplicação web completa em React + Node.js, com Groq executando Llama 3. As animações e a atmosfera visual do frontend estão muito bem feitas.",
+p6_note: "Se você quer aprender a empacotar um conceito numa página web de qualidade, use-o como modelo.",
+p7_desc: "Não é uma aplicação, mas uma API: algumas dimensões e SDKs em vários idiomas. Ainda recebe commits em novembro de 2026.",
+p7_note: "O atrativo aqui é a integração: você não faz o frontend, você se torna uma interface dentro do produto de outra pessoa.",
+p8_desc: "Um modelo de diálogo feito com NLTK, treinado com discussões astrológicas públicas e notícias. Parou em 2023, tecnicamente atrasado.",
+p8_note: "Ainda assim, a ideia de «treinar um modelo de diálogo para um domínio específico com corpus público» continua válida.",
+sec3_title: "As 10 habilidades mais úteis, fortalecendo a Terra EACO",
+sec3_desc: "Extraímos dos oito repositórios os padrões de engenharia realmente reutilizáveis e os ligamos um a um aos objetivos da EACO: elevar a consciência individual, aumentar a eficiência organizacional, impulsionar a civilização social, promover o desenvolvimento sustentável da Terra e integrar 100 modelos cognitivos. É empréstimo metodológico, não endosso à validade do misticismo.",
+eaco_label: "Fortalece",
+s1_n: "Modelagem de regras de calendário", s1_d: "Escreva a conversão de tempo, termos solares e troncos-ramos como funções determinísticas: mesma entrada, sempre mesma saída; regras testáveis e protegidas contra regressão.", s1_e: "Oferece uma base espaço-temporal computável para «integrar 100 modelos cognitivos», trazendo regras culturais para uma forma de engenharia executável e verificável.",
+s2_n: "Expor opções em disputa", s2_d: "Diante de regras com desacordo histórico, não decida pelo usuário: implemente todas as opções e deixe quem chama escolher.", s2_e: "Serve à «colaboração global»: respeita múltiplos caminhos, torna a divergência explícita em vez de escondê-la e aumenta a transparência decisória.",
+s3_n: "Abstração de modelo de domínio", s3_d: "Enumerações para entidades, relações para geração-controle, atributos derivados para conclusões: transforma tradição oral em afirmações sem ambiguidade.", s3_e: "Converte consenso comunitário em contratos de dados claros e sustenta diretamente a «eficiência organizacional» e a padronização de modelos cognitivos.",
+s4_n: "Núcleo determinístico, casca trocável", s4_d: "Desacople o núcleo de cálculo da camada de apresentação: o algoritmo é auditável isoladamente, a UI pode ser substituída e dados antigos não contaminam a lógica.", s4_e: "Corresponde à estratificação «IA + RWA + Web3»: regras centrais auditáveis, experiência frontend iterável e menor custo de manutenção a longo prazo.",
+s5_n: "Embalagem em recipiente conhecido", s5_d: "Não é simplificar o complexo, mas encontrar um arcabouço que o usuário já conheça — como as velas — e colocar o novo dentro dele.", s5_e: "Reduz a barreira de entrada da Web3 e da IA, servindo à «consciência individual»; conta uma história global na linguagem gráfica universal.",
+s6_n: "Contrato de entrada unificado", s6_d: "Todos os sistemas aceitam um único formato de dados de nascimento; sem cálculos separados nem entradas inventadas: o desvio de especificação some na origem.", s6_e: "Corresponde à padronização de dados da «colaboração global»: uma entrada, uma fonte de verdade e uma base comum para cooperar entre idiomas e regiões.",
+s7_n: "Contrato de entrega unificado", s7_d: "Entregue só a conclusão final, sem raciocínio intermediário nem peças pela metade; a forma de entrega é sempre a mesma.", s7_e: "Aumenta a consistência da experiência: resultados estáveis e legíveis para usuários do mundo todo, sem ruído informativo que dilua a confiança.",
+s8_n: "Declare limites, nunca invente", s8_d: "Execute o que puder ser executado, marque o resto como limitação e nunca invente fatos. A parte mais honesta do código é onde ele admite seus limites.", s8_e: "A confiança num produto de IA vem de rotulagem honesta, não de retórica fluente; alinha-se à «otimização contínua» e à responsabilidade de longo prazo com a comunidade.",
+s9_n: "Contra a certeza falsa", s9_d: "Não empilhe sistemas para validarem uns aos outros, pois isso só gera certeza falsa. Isso vale para qualquer produto de IA.", s9_e: "Serve para «impulsionar a civilização social»: rejeita consenso falso e câmara de eco, mantendo o debate ancorado em fatos verificáveis.",
+s10_n: "Caminho de produtização em camadas", s10_d: "Biblioteca de algoritmos → aplicação web → API → modelo de diálogo de domínio; todas as camadas já foram feitas, escolha o ponto de entrada conforme seus recursos.", s10_e: "Oferece um caminho reproduzível aos desenvolvedores da «aldeia global» — da ferramenta à interface e depois à integração — apoiando a colaboração aberta para uma Terra sustentável.",
+sec4_title: "Meu julgamento: o valor não está na palavra «misticismo»",
+sec4_desc: "Só três coisas são realmente reutilizáveis. Não têm nada a ver com o tema e valem para qualquer linha de produtos de IA.",
+j1_t: "Algoritmos de cálculo", j1_d: "Regras de séculos fixadas em código, transportáveis diretamente para outros cenários de cálculo cultural.",
+j2_t: "Padrões de encapsulamento Skill", j2_d: "Como definir entradas, restringir saídas e declarar limites — um modelo independente do assunto.",
+j3_t: "Caminhos de produtização", j3_d: "Da biblioteca de algoritmos à aplicação web e à API: cada camada já foi feita por alguém.",
+j_concl: "Quanto aos conselhos de vida, são tabelas de regras mais texto gerado por modelo de linguagem. Soam verdadeiros porque os modelos escrevem de forma convincente, não porque saibam algo sobre seu futuro.",
+sec5_title: "Três verdades",
+sec5_desc: "Antes de transformar qualquer um desses códigos em produto, pense nestas três coisas.",
+t1: "<b>Não tem base científica.</b> BaZi, Qimen e tarô merecem estudo como fenômenos culturais e sistemas textuais; como ferramentas preditivas, não há evidência verificável. Nenhum README mostrará taxa de acerto, porque ela não pode ser medida.",
+t2: "<b>Plataformas de conteúdo têm restrições.</b> Em contas oficiais e portais de notícias, esse conteúdo fica em zona sensível; operar uma conta ou promovê-lo pode disparar revisão. Se quiser um produto com esse código, defina primeiro os canais de distribuição.",
+t3: "<b>Não use para decidir.</b> Carreira, investimento, saúde ou casamento entregues a um modelo que emite texto com aparência de probabilidade é muito mais arriscado do que útil. Como produto de entretenimento cultural para estudar design de interface e estrutura de engenharia, está no lugar certo.",
+sec6_title: "Como ler",
+sec6_desc: "Os oito repositórios são de código aberto e encontram-se pelo nome no GitHub. Leia nesta ordem para tirar o máximo proveito.",
+r1: "Comece pelo README de <span class=\"mono\">yuan</span> para aprender desenho de limites: como ele define entradas, entrega e a linha «nunca inventar».",
+r2: "Depois leia o código de <span class=\"mono\">kinqimen</span> para aprender modelagem de regras: como transformar regras contestadas em opções em vez de decidir pelo usuário.",
+r3: "Por fim, veja <span class=\"mono\">life-kline</span> para aprender a embalar coisas estranhas em algo que todos entendem.",
+r_end: "Essas três coisas são mais úteis do que ler o futuro.",
+eaco_title: "EACO · A melhor moeda da Terra",
+eaco_lead: "O melhor token IA + RWA + Web3 na Solana para a Terra. Toda civilização serve à civilização humana, incluindo a EACO.",
+original_note: "O que segue observa a redação oficial original, prevalecendo a versão em chinês; as traduções são apenas referência. Nomes, endereços de contrato e números não são traduzidos.",
+f_name: "Nome", f_position: "Posicionamento", f_ca: "Endereço do contrato · Solana Mint", f_supply: "Oferta total", f_lp: "Liquidez", f_elements: "Quatro elementos", f_goals: "Cinco objetivos centrais", f_principle: "Princípio supremo",
+principle_label: "Toda civilização serve à civilização humana, incluindo a EACO.",
+copy_ca: "Copiar endereço do contrato", copied: "Endereço do contrato copiado", ca_hint: "Verifique o endereço do contrato — cuidado com tokens falsos.",
+disclaimer_title: "Aviso legal",
+disclaimer_text: "Este conteúdo não constitui recomendação de investimento; criptoativos são extremamente voláteis; verifique você mesmo o endereço do contrato e cumpra a regulação local. Verifique o endereço do contrato — cuidado com tokens falsos. Este projeto discute apenas metodologia de engenharia e fenômenos culturais, não endossa nenhuma previsão mística e não contém previsões de preço nem promessas de retorno.",
+footer_note: "Os algoritmos são reais, os resultados não."
+},
+bn: {
+brand: "EACO · AI ও জ্যোতিষ ল্যাব",
+nav_overview: "চার শ্রেণী", nav_projects: "আট রিপো", nav_skills: "দশ স্কিল", nav_judgement: "আমার মত", nav_truth: "তিন সত্য", nav_eaco: "EACO তথ্য",
+select_lang: "ভাষা", select_theme: "স্টাইল", theme_cosmic: "মহাকাশ", theme_earth: "পৃথিবী গ্রাম", theme_neon: "নিয়ন",
+hero_kicker: "GITHUB ওপেন সোর্স গবেষণা · 2026", hero_title: "AI + জ্যোতিষ: অ্যালগরিদ্ম সত্যি, ফলাফল নয়",
+hero_subtitle: "৮টি ওপেন-সোর্স প্রকল্প, ১০টি পুনরায় ব্যবহারযোগ্য স্কিল, এবং কীভাবে এগুলো EACO বিশ্বগ্রামকে শক্তিশালী করে",
+hero_desc: "এই প্রকল্পগুলোতে দুই ধরনের জিনিস লুকোনো আছে: একদিকে বাস্তব অ্যালগরিদ্ম যা হাজার বছরের পুরনো রাশি-নির্মাণ নিয়মকে চালানো যায় এমন কোডে রূপ দেয়, অন্যদিকে ভাষাগত মোড়ক যার সাথে একটি ভাষা মডেল যুক্ত করে জীবনের পরামর্শ দেওয়া হয়। এই দুটিকে আলাদা করা, 'ঠিক না বেঠিক' নিয়ে বিতর্কের চেয়ে বেশি কাজের।",
+stance_label: "আগে আমার অবস্থান স্পষ্ট করি",
+stance_text: "আমি জ্যোতিষে বিশ্বাস করি না এবং কাউকে এ দিয়ে সিদ্ধান্ত নেওয়ার পরামর্শ দেব না। নিচে শুধু কোডের গঠন, ইঞ্জিনিয়ারিং পদ্ধতি এবং পণ্যায়নের পথ নিয়ে আলোচনা করা হয়েছে — জ্যোতিষের কার্যকারিতার কোনো সমর্থন নয়।",
+stat_projects: "টি ওপেন-সোর্স প্রকল্প", stat_skills: "টি পুনরায় ব্যবহারযোগ্য স্কিল", stat_langs: "টি ভাষা", stat_themes: "টি ডিজাইন স্টাইল",
+sec1_title: "চার শ্রেণী, চার ধরনের ইঞ্জিনিয়ারিং মূল্য",
+sec1_desc: "বিশুদ্ধ অ্যালগরিদ্ম থেকে বাণিজ্যিক পণ্য পর্যন্ত — একই বিষয়ের নিচে চারটি সম্পূর্ণ আলাদা জিনিস। শ্রেণী বুঝলে বোঝা যায় কোন স্তর থেকে শিখতে হবে।",
+cat1_t: "শ্রেণী ১ · বিশুদ্ধ অ্যালগরিদ্ম, জ্যোতিষের সাথে কোনো সম্পর্ক নেই",
+cat1_d: "রাশি-নির্মাণ মূলত ক্যালেন্ডার রূপান্তর এবং নিয়ম-লুকআপ। জন্মসময় দিলে স্বর্গীয় দণ্ড, পার্থিব শাখা, সৌর-পর্ব অবস্থান ও পাঁচ উপাদানের বণ্টন বের করা হয় — সবই নির্ধারিত হিসাব; একই ইনপুট, সবসময় একই আউটপুট।",
+cat2_t: "শ্রেণী ২ · ফলাফলকে দৃশ্যমান করা",
+cat2_d: "বার করা উঠানামাকে স্টক ক্যান্ডেলস্টিক চার্ট আকারে আঁকা হয়। লাল-সবুজ বার এক নজর দেখলেই বোঝা যায় কখন পরিস্থিতি অনুকূল আর কখন নয়। একটি চেনা চার্ট ভাষা অচেনা তথ্যকে বহন করে।",
+cat3_t: "শ্রেণী ৩ · এজেন্ট হিসেবে মোড়কজাত — আসল জিনিস এখানেই",
+cat3_d: "একটি Agent Skill রানটাইমের ভেতরে একটি স্কিল হিসেবে সংজ্ঞায়িত, একটি ইনপুট পোর্ট ও ছয়টি পদ্ধতি। পড়ার মতো জিনিস হলো এর ইনপুট, ডেলিভারি ও সীমা-চুক্তির নকশা।",
+cat4_t: "শ্রেণী ৪ · পণ্য বানিয়ে বেচা",
+cat4_d: "এখানে অ্যালগরিদ্ম নয়, ইঞ্জিনিয়ারিংয়ের সম্পূর্ণতা দেখা হয়। পুরো ওয়েব অ্যাপ, সংযোগযোগ্য API, এবং পাবলিক কর্পাসে প্রশিক্ষিত ডায়ালগ মডেল — তিনটি পথই চলে দেখা হয়েছে।",
+sec2_title: "আটটি রিপোজিটরি, এক এক করে",
+sec2_desc: "স্টার সংখ্যা ও আপডেট সময় মূল গবেষণার স্ন্যাপশট অনুযায়ী। সংখ্যা বদলায়; দেখার জিনিস হলো গঠন ও পদ্ধতি।",
+tag_algo: "বিশুদ্ধ অ্যালগরিদ্ম", tag_model: "ডোমেইন মডেল", tag_visual: "ভিজুয়ালাইজেশন", tag_agent: "Agent Skill", tag_product: "পণ্য",
+p1_desc: "এই দলের সবচেয়ে শক্তিশালী। এটি 'তিন কলা' বাস্তবায়ন করে: কিমেন দুনজিয়া, দা লিউরেন ও তাইই শেনশু; কিমেন আবার তিনটি রাশি-পদ্ধতিতে ভাগ হয় — জিনহান ইউজিং দৈনিক, চাইবু/ঝিরুন ঘণ্টাভিত্তিক, এবং ক্ষণ-ভিত্তিক।",
+p1_note: "চাইবু ও ঝিরুন শুরুর নিয়ম নিয়ে ঐতিহাসিক বিতর্ক আছে; এটি দুটোই বাস্তবায়ন করে এবং কলারকে বেছে নিতে দেয় — যেখানে অনিশ্চয়তা আছে, সেখানে আপনার পক্ষে সিদ্ধান্ত নেয় না।",
+p2_desc: "C++ এ বাজি পাঁচ-উপাদান হিসাব, উপরে Flask ওয়েব পেইজ। অ্যালগরিদ্মই মূল, ইন্টারফেস শুধু একটি খোসা।",
+p2_note: "শেষ কমিট ২০১৯ সালে থামে। চান্দ্র ক্যালেন্ডার ও সৌর-পর্ব সারণি সময়-নির্ভর তথ্য সম্ভবত পুরোনো — সরাসরি ব্যবহারের চেয়ে অ্যালগরিদ্ম রেফারেন্স হিসেবে বেশি উপযোগী।",
+p3_desc: "দ্রুত টুল বানানোর বদলে চার স্তম্ভকে একটি ডোমেইন মডেল হিসেবে ভেঙে দেখে: স্বর্গীয় দণ্ড ও পার্থিব শাখা enum, পাঁচ উপাদানের সম্পর্ক relation, এবং দশ দেবতা derived attribute। লেখক এটিকে বলেন 'যখন ঈশ্বর Python প্রোগ্রামার'।",
+p3_note: "এর মূল্য হলো মৌখিকভাবে চলে আসা নিয়মগুলোকে নিঃসন্দিগ্ধ বিবৃতিতে ঢেলে দেওয়া — এই রূপান্তরটি নিজেই আকর্ষণীয়, বিশ্বাসের সাথে এর কোনো সম্পর্ক নেই।",
+p4_desc: "আটটির মধ্যে সবচেয়ে বেশি স্টার। বার করা উঠানামাকে স্টক ক্যান্ডেলস্টিকে আঁকে — লাল-সবুজ বার এক নজরে। সেল্ফ-হোস্টেবল, রাশি ইনপুট, ট্রেন্ড গ্রাফ, বিশ্লেষণ রিপোর্ট ও ব্যক্তিগত ড্যাশবোর্ড সহ।",
+p4_note: "ক্যান্ডেলস্টিকের লাল-সবুজ আসল লেনদেন থেকে আসে; জ্যোতিষ বক্ররেখা নিয়ম থেকে হিসাব করা হয়। রূপ একই, প্রকৃতি আলাদা — এ দুটির বিশ্বাসযোগ্যতা মেশাবেন না।",
+p5_desc: "আটটির মধ্যে পড়ার সবচেয়ে যোগ্য। Codex, Claude Code ও অন্যান্য Agent Skill রানটাইমের ভেতরে একটি স্কিল হিসেবে নিজেকে তুলে ধরে: একটি ইনপুট পোর্ট, ছয়টি পদ্ধতি — বাজি, চেংগু, অঙ্ক, পাশ্চাত্য জ্যোতিষ, বৈদিক জ্যোতিষ ও জিওয়েই।",
+p5_note: "এটি স্পষ্টভাবে বলে এটি 'অধিবিদ্যার রাউটার নয়' — সিস্টেমগুলোকে একে অপরকে সত্যায়ন করতে দেয় না, কারণ তাতে শুধু মিথ্যা নিশ্চয়তা তৈরি হয়।",
+p6_desc: "React + Node.js এর পুরো ওয়েব অ্যাপ, নিচে Groq যা Llama 3 চালায়। ফ্রন্ট-এণ্ডের অ্যানিমেশন ও ভিজ্যুয়াল পরিবেশ বেশ ভালোভাবে করা।",
+p6_note: "কীভাবে একটি ধারণাকে মানসম্মত ওয়েব পেইজে মোড়কজাত করতে হয় তা শিখতে চাইলে এটিকে টেমপ্লেট হিসেবে দেখুন।",
+p7_desc: "এটি অ্যাপ নয়, API: কয়েকটি মাত্রা ও বহুভাষিক SDK। ২০২৬ সালের নভেম্বরেও কমিট আসছে।",
+p7_note: "এই পথের আকর্ষণ হলো সংযোগ — আপনি ফ্রন্ট-এণ্ড বানাচ্ছেন না, আপনি অন্য কারো পণ্যের ভেতরে একটি ইন্টারফেস হয়ে যাচ্ছেন।",
+p8_desc: "NLTK দিয়ে বানানো ডায়ালগ মডেল, পাবলিক জ্যোতিষ আলোচনা ও সংবাদ প্রতিবেদন দিয়ে প্রশিক্ষিত। ২০২৩ সালে থেমে গেছে, প্রযুক্তিগতভাবে পুরোনো।",
+p8_note: "তবুও 'পাবলিক কর্পাস দিয়ে কোনো নির্দিষ্ট ক্ষেত্রের ডায়ালগ মডেল কীভাবে প্রশিক্ষণ করবেন' এই ভাবনাটি দেখার মতো।",
+sec3_title: "সবচেয়ে উপযোগী ১০টি স্কিল, EACO পৃথিবীকে শক্তিশালী করা",
+sec3_desc: "আটটি রিপো থেকে সত্যিই পুনরায় ব্যবহারযোগ্য ইঞ্জিনিয়ারিং পদ্ধতিগুলো বের করে EACOর লক্ষ্যগুলোর সাথে এক এক করে যুক্ত করা হয়েছে: ব্যক্তিগত সচেতনতা বৃদ্ধি, সংগঠনিক দক্ষতা বৃদ্ধি, সামাজিক সভ্যতার অগ্রগতি, পৃথিবীর টেকসই উন্নয়ন এবং ১০০টি জ্ঞান মডেলের সংযোজন। এটি পদ্ধতিগত ধার, জ্যোতিষের কার্যকারিতার সমর্থন নয়।",
+eaco_label: "শক্তিশালী করে",
+s1_n: "ক্যালেন্ডার নিয়ম মডেলিং", s1_d: "সময়, সৌর-পর্ব ও দণ্ড-শাখা রূপান্তরকে নির্ধারিত ফাংশন হিসেবে লিখুন: একই ইনপুট সবসময় একই আউটপুট; নিয়ম পরীক্ষাযোগ্য ও regression-নিরাপদ।", s1_e: "'১০০টি জ্ঞান মডেল সংযোজনের' জন্য একটি হিসাবযোগ্য স্থান-কাল ভিত্তি দেয়, যার মাধ্যমে সাংস্কৃতিক নিয়ম কার্যকর ও যাচাইযোগ্য ইঞ্জিনিয়ারিং রূপে আসে।",
+s2_n: "বিতর্কিত বিকল্প প্রকাশ", s2_d: "ঐতিহাসিক নিয়মে মতবিরোধ হলে ব্যবহারকারীর পক্ষে সিদ্ধান্ত নেবেন না — সব বিকল্প বাস্তবায়ন করুন এবং কলারকে বেছে নিতে দিন।", s2_e: "'বিশ্বব্যাপী সহযোগিতার' সেবা করে: বহু পথের প্রতি শ্রদ্ধাশীল, মতবিরোধ লুকানোর বদলে প্রকাশ করে এবং সিদ্ধান্তের স্বচ্ছতা বৃদ্ধি করে।",
+s3_n: "ডোমেইন মডেল বিমূর্তকরণ", s3_d: "সত্তার জন্য enum, উৎপত্তি-নিয়ন্ত্রণের জন্য relation, সিদ্ধান্তের জন্য derived attribute — মৌখিক ঐতিহ্যকে নিঃসন্দিগ্ধ বিবৃতিতে রূপ দিন।", s3_e: "সম্প্রদায়ের ঐকমত্যকে পরিচ্ছন্ন ডেটা চুক্তিতে রূপ দেয় এবং সরাসরি 'সংগঠনিক দক্ষতা' ও জ্ঞান মডেলের মানককরণকে সহায়তা করে।",
+s4_n: "নির্ধারিত কোর, বদলানোযোগ্য শেল", s4_d: "হিসাবের কোরকে উপস্থাপনা স্তর থেকে আলাদা করুন: অ্যালগরিদ্ম আলাদাভাবে অডিটযোগ্য, UI যেকোনো সময় বদলানো যায়, পুরোনো ডেটা কোর যুক্তিকে দূষিত করে না।", s4_e: "'AI + RWA + Web3' পণ্য-স্তরের অনুরূপ: অডিটযোগ্য মূল নিয়ম, বদলানোযোগ্য ফ্রন্ট-এণ্ড অভিজ্ঞতা এবং কম দীর্ঘমেয়াদী রক্ষণাবেক্ষণ খরচ।",
+s5_n: "চেনা পাত্রে মোড়কজাতকরণ", s5_d: "জটিলকে সহজ করা নয়, বরং ব্যবহারকারীর আগে থেকে চেনা একটি কাঠামো খোঁজা — যেমন ক্যান্ডেলস্টিক চার্ট — এবং নতুন জিনিসটিকে তার ভেতরে রাখা।", s5_e: "Web3 ও AI-র বোঝাপড়ার দহরণ কমায়, 'ব্যক্তিগত সচেতনতার' সেবা করে; বিশ্বব্যাপী চার্ট ভাষায় বিশ্বের গল্প বলে।",
+s6_n: "একক ইনপুট চুক্তি", s6_d: "সব সিস্টেম একই জন্ম-ডেটা ফরম্যাট মানে; আলাদা হিসাব বা বানানো ইনপুট নেই — উৎসতেই সpecification বিচ্যুতি দূর হয়।", s6_e: "'বিশ্বব্যাপী সহযোগিতার' ডেটা মানককরণের অনুরূপ: একটি প্রবেশদ্বার, একটি সত্যের উৎস, এবং ভাষা ও অঞ্চল জুড়ে কাজের ভিত্তি।",
+s7_n: "একক ডেলিভারি চুক্তি", s7_d: "শুধু চূড়ান্ত সিদ্ধান্ত দিন, মধ্যবর্তী যুক্তি বা অর্ধ-সমাপ্ত অংশ নয়; ডেলিভারির রূপ সবসময় একই থাকে।", s7_e: "বিশ্বব্যাপী ব্যবহারকারীদের জন্য স্থিতিশীল ও পড়া-যোগ্য ফলাফল দিয়ে অভিজ্ঞতার ধারাবাহিকতা বৃদ্ধি করে, যা আস্থা কমানো তথ্য-শব্দ নিবারণ করে।",
+s8_n: "সীমা ঘোষণা করুন, কখনো বানাবেন না", s8_d: "যা চালানো যায় তা চালান, বাকিটিকে সীমা হিসেবে চিহ্নিত করুন, কখনো তথ্য বানাবেন না। কোডের সবচেয়ে সৎ অংশ হলো সেটি নিজের সীমা স্বীকার করে।", s8_e: "AI পণ্যের আস্থা প্রবাহী ভাষা থেকে নয়, সৎ লেবেলিং থেকে আসে — 'ক্রমাগত উন্নতি' ও সম্প্রদায়ের প্রতি দীর্ঘমেয়াদী দায়িত্বের সাথে মেলে।",
+s9_n: "মিথ্যা নিশ্চয়তার বিরোধ", s9_d: "সিস্টেমগুলোকে একে অপরকে সত্যায়ন করতে দেবেন না, কারণ তাতে শুধু মিথ্যা নিশ্চয়তা তৈরি হয়। এটি যেকোনো AI পণ্যের ক্ষেত্রেই প্রযোজ্য।", s9_e: "'সামাজিক সভ্যতার অগ্রগতির' সেবা করে: মিথ্যা ঐকমত্য ও প্রতিধ্বনি প্রত্যাখ্যান করে, আলোচনাকে যাচাইযোগ্য তথ্যের ওপর রাখে।",
+s10_n: "স্তরভিত্তিক পণ্যায়ন পথ", s10_d: "অ্যালগরিদ্ম লাইব্রেরি → ওয়েব অ্যাপ → API → ক্ষেত্র-নির্দিষ্ট ডায়ালগ মডেল; প্রতিটি স্তর আগেই করা হয়েছে, নিজের সম্পদের উপযোগী প্রবেশদ্বার বেছে নিন।", s10_e: "'বিশ্বগ্রাম' ডেভেলপারদের জন্য পুনরাবর্তনযোগ্য পথ দেয় — টুল থেকে ইন্টারফেস এবং তারপর সংযোগ — যা টেকসই পৃথিবীর জন্য উন্মুক্ত সহযোগিতাকে সহায়তা করে।",
+sec4_title: "আমার মত: মূল্য 'জ্যোতিষ' শব্দে নেই",
+sec4_desc: "মাত্র তিনটি জিনিস সত্যিই পুনরায় ব্যবহারযোগ্য। এগুলোর বিষয়ের সাথে কোনো সম্পর্ক নেই এবং যেকোনো AI পণ্য-লাইনে প্রযোজ্য।",
+j1_t: "রাশি-নির্মাণ অ্যালগরিদ্ম", j1_d: "শত শত বছরের নিয়ম কোডে স্থির, অন্যান্য সাংস্কৃতিক হিসাবের ক্ষেত্রে সরাসরি স্থানান্তরযোগ্য।",
+j2_t: "Skill মোড়কজাতকরণ পদ্ধতি", j2_d: "ইনপুট কীভাবে সংজ্ঞায়িত করবেন, আউটপুট কীভাবে সীমিত করবেন, সীমা কীভাবে ঘোষণা করবেন — এটি বিষয়-নিরপেক্ষ একটি টেমপ্লেট।",
+j3_t: "পণ্যায়নের পথ", j3_d: "অ্যালগরিদ্ম লাইব্রেরি থেকে ওয়েব অ্যাপ এবং API পর্যন্ত — প্রতিটি স্তর কেউ না কেউ করে দেখেছে।",
+j_concl: "জীবনের পরামর্শ নিয়ে কথা বললে: এটি নিয়ম-তালিকা ও ভাষা মডেল-উৎপন্ন কথার সমন্বয়। এটা সত্যি মনে হয় কারণ ভাষা মডেলগুলো বিশ্বাসযোগ্য করে লিখতে পারে — কারণে নয় যে তারা আপনার ভবিষ্যৎ জানে।",
+sec5_title: "তিন সত্য",
+sec5_desc: "এই কোডগুলোর যেকোনো একটি পণ্য বানানোর আগে এই তিনটি বিষয় ভেবে নিন।",
+t1: "<b>এর কোনো বৈজ্ঞানিক ভিত্তি নেই।</b> বাজি, কিমেন ও ট্যারো সাংস্কৃতিক ঘটনা ও পাঠ্য ব্যবস্থা হিসেবে অধ্যয়নের যোগ্য; ভবিষ্যৎবাণীর হাতিয়ার হিসেবে কোনো যাচাইযোগ্য প্রমাণ নেই। কোনো প্রকল্পের README-তে সঠিকতার হার দেখা যাবে না — কারণ এটি পরিমাপ করা যায় না।",
+t2: "<b>কনটেন্ট প্ল্যাটফর্মের নিষেধাজ্ঞা আছে।</b> অফিশিয়াল অ্যাকাউন্ট ও সংবাদ পোর্টালে এই ধরনের কনটেন্ট সংবেদনশীল এলাকায় পড়ে; অ্যাকাউন্ট চালানো বা প্রচার সহজেই মডারেশনে পড়তে পারে। এই কোড দিয়ে পণ্য বানাতে হলে আগে বিতরণ চ্যানেল ঠিক করুন।",
+t3: "<b>এ দিয়ে সিদ্ধান্ত নেবেন না।</b> চাকরি, বিনিয়োগ, চিকিৎসা কিংবা বিয়ের মতো বিষয় সম্ভাবনা-আকারের পাঠ্য দেওয়া মডেলের হাতে দেওয়া ঝুঁকিপূর্ণ। সাংস্কৃতিক বিনোদন হিসেবে ইন্টারফেস ডিজাইন ও ইঞ্জিনিয়ারিং গঠন শেখার জন্য এটি ঠিক জায়গায় আছে।",
+sec6_title: "পড়ার পরামর্শ",
+sec6_desc: "আটটি রিপোই ওপেন-সোর্স এবং GitHub-এ নাম খোঁজে পাওয়া যায়। এই ক্রমে পড়লে সবচেয়ে বেশি লাভ হবে।",
+r1: "প্রথমে <span class=\"mono\">yuan</span>র README পড়ুন, সীমা-নকশা শিখুন — এটি ইনপুট, ডেলিভারি ও 'কখনো বানাবেন না'র সীমারেখা কীভাবে ঠিক করে।",
+r2: "তারপর <span class=\"mono\">kinqimen</span>র কোড পড়ুন, নিয়ম-মডেলিং শিখুন — বিতর্কিত নিয়মগুলোকে আপনার পক্ষে সিদ্ধান্ত না নিয়ে কীভাবে বিকল্পে রূপ দেওয়া হয়।",
+r3: "সবশেষে <span class=\"mono\">life-kline</span> দেখুন, কীভাবে অদ্ভুত জিনিসকে সবার বোঝা যায় এমন রূপে মোড়কজাত করা যায় তা শিখুন।",
+r_end: "এই তিনটি জিনিস জ্যোতিষ পড়ার চেয়ে বেশি কাজের।",
+eaco_title: "EACO · পৃথিবীর সেরা কয়েন",
+eaco_lead: "পৃথিবীর জন্য Solana-তে সেরা AI + RWA + Web3 টোকেন। সমস্ত সভ্যতা মানব সভ্যতার সেবা করে, EACO-সহ।",
+original_note: "নিচের তথ্য আধিকারিক মূল পাঠ্য অনুযায়ী, যার মধ্যে চীনা সংস্করণ প্রামাণিক; অনুবাদ শুধু রেফারেন্সের জন্য। নাম, চুক্তির ঠিকানা ও সংখ্যা অনুবাদ করা হয়নি।",
+f_name: "নাম", f_position: "অবস্থান", f_ca: "চুক্তির ঠিকানা · Solana Mint", f_supply: "মোট সরবরাহ", f_lp: "তরলতা", f_elements: "চার উপাদান", f_goals: "পাঁচটি মূল লক্ষ্য", f_principle: "সর্বোচ্চ নীতি",
+principle_label: "সমস্ত সভ্যতা মানব সভ্যতার সেবা করে, EACO-সহ।",
+copy_ca: "চুক্তির ঠিকানা কপি করুন", copied: "চুক্তির ঠিকানা কপি হয়েছে", ca_hint: "চুক্তির ঠিকানা যাচাই করুন — জাল টোকেন সম্পর্কে সতর্ক থাকুন।",
+disclaimer_title: "অস্বীকৃতি",
+disclaimer_text: "এই কনটেন্ট বিনিয়োগের পরামর্শ নয়; ক্রিপ্টো সম্পদ অত্যন্ত অস্থির; চুক্তির ঠিকানা নিজে যাচাই করুন ও স্থানীয় নিয়ম মেনে চলুন। চুক্তির ঠিকানা যাচাই করুন — জাল টোকেন সম্পর্কে সতর্ক থাকুন। এই প্রকল্প শুধু ইঞ্জিনিয়ারিং পদ্ধতি ও সাংস্কৃতিক ঘটনা নিয়ে আলোচনা করে, কোনো জ্যোতিষীয় ভবিষ্যৎবাণীর কার্যকারিতা সমর্থন করে না এবং এর কোনো দাম-পূর্বাভাস বা লাভের প্রতিশ্রুতি নেই।",
+footer_note: "অ্যালগরিদ্ম সত্যি, ফলাফল নয়।"
+},
+ru: {
+brand: "EACO · Лаборатория ИИ и эзотерики",
+nav_overview: "Четыре категории", nav_projects: "8 репозиториев", nav_skills: "10 навыков", nav_judgement: "Моё мнение", nav_truth: "Три правды", nav_eaco: "Об EACO",
+select_lang: "Язык", select_theme: "Стиль", theme_cosmic: "Космос", theme_earth: "Деревня Земля", theme_neon: "Неон",
+hero_kicker: "ОБЗОР OPEN SOURCE НА GITHUB · 2026", hero_title: "ИИ + эзотерика: алгоритмы настоящие, результаты — нет",
+hero_subtitle: "8 open-source проектов, 10 переиспользуемых навыков и то, как они усиливают глобальную деревню EACO",
+hero_desc: "В этих проектах спрятаны две совершенно разные вещи: настоящие алгоритмы, перекладывающие тысячелетние правила расчёта в исполняемый код, и риторическая упаковка, где к большой языковой модели прикручивают выдачу жизненных советов. Различать их полезнее, чем спорить о «точности».",
+stance_label: "Сначала моя позиция",
+stance_text: "Я не верю в предсказания и никому не советую принимать решения по ним. Ниже речь идёт только о структуре кода, инженерных методах и путях продуктовой реализации — без какой-либо поддержки состоятельности эзотерики.",
+stat_projects: "open-source проектов", stat_skills: "переиспользуемых навыков", stat_langs: "языков", stat_themes: "стилей дизайна",
+sec1_title: "Четыре категории, четыре вида инженерной ценности",
+sec1_desc: "От чистого алгоритма до коммерческого продукта — четыре совсем разные вещи под одной темой. Поняв категорию, вы знаете, с какого слоя брать пример.",
+cat1_t: "Категория 1 · Чистые алгоритмы, без мистики",
+cat1_d: "Расчёт — это перевод календаря и поиск по таблицам. По времени рождения вычисляются небесные стволы и ветви, положения солнечных терминов и распределение пяти элементов: всё детерминировано; одинаковый ввод — всегда одинаковый вывод.",
+cat2_t: "Категория 2 · Делаем результаты видимыми",
+cat2_d: "Выведенные подъёмы и спады рисуются свечным графиком, как у акций. Одного взгляда на красные и зелёные бары достаточно. Привычный язык графика несёт незнакомую информацию.",
+cat3_t: "Категория 3 · Упаковано в агента — здесь и есть настоящая суть",
+cat3_d: "Определено как навык внутри среды Agent Skill: один вход и шесть методов. Читать стоит контракты ввода, выдачи и ограничений.",
+cat4_t: "Категория 4 · Продукт на продажу",
+cat4_d: "Здесь важна инженерная завершённость, а не алгоритм. Полноценное веб-приложение, интегрируемый API и диалоговая модель, дообученная на публичном корпусе — все три пути пройдены.",
+sec2_title: "Восемь репозиториев, по одному",
+sec2_desc: "Звёзды и даты обновлений приведены по исходному снимку исследования. Цифры меняются; важно то, что стоит за структурой и методом.",
+tag_algo: "Чистый алгоритм", tag_model: "Модель предметной области", tag_visual: "Визуализация", tag_agent: "Agent Skill", tag_product: "Продукт",
+p1_desc: "Самый основательный в подборке. Реализует «три искусства»: цимэнь дунЬцзя, да люжэнь и тайи шэньшу; цимэнь делится на три метода расчёта: цзиньхань юйцзин по дням, чайбу/чжижунь по часам и расчёт по четвертям часа.",
+p1_note: "Спор правил чайбу и чжижунь имеет давнюю историю; он реализует оба и оставляет выбор вызывающему — где нет определённости, он не решает за вас.",
+p2_desc: "Расчёт пяти элементов бацзы на C++, завёрнутый в страницу на Flask. Алгоритм — ядро, интерфейс лишь оболочка.",
+p2_note: "Последний коммит остановился в 2019 году. Данные, зависящие от времени — лунный календарь и таблицы солнечных терминов — наверняка устарели: пригоднее как алгоритмический ориентир, чем для прямого использования.",
+p3_desc: "Он не спешит делать инструмент, а разбирает четыре столпа как модель предметной области: небесные стволы и ветви — перечисления, отношения пяти элементов — связи, десять божеств — производные атрибуты. Автор называет это «когда Бог — программист Python».",
+p3_note: "Ценность в том, что устные правила превращаются в однозначные формулировки — сам переход интересен независимо от веры.",
+p4_desc: "Самый звёздный из восьми. Рисует выведенные колебания свечным графиком — красные и зелёные бары читаются с одного взгляда. Самостоятельный хостинг; ввод данных, графики тренда, отчёты анализа и личный кабинет.",
+p4_note: "Красный и зелёный свечей берутся из реальных сделок, а кривая предсказания рассчитана по правилам. Форма одинакова, природа разная — не смешивайте их достоверность.",
+p5_desc: "Самый достойный прочтения из восьми. Позиционируется как навык внутри Codex, Claude Code и других сред Agent Skill: один вход, шесть методов — бацзы, чэнггу, нумерология, западная астрология, ведическая и цзывэй.",
+p5_note: "Он прямо говорит, что «не является метафизическим маршрутизатором»: не складывает системы для взаимного подтверждения, ибо это порождает лишь ложную уверенность.",
+p6_desc: "Полноценное веб-приложение на React + Node.js, с Groq, запускающим Llama 3. Анимации и визуальная атмосфера фронтенда очень качественные.",
+p6_note: "Если хотите научиться упаковывать концепцию в качественную веб-страницу — используйте как шаблон.",
+p7_desc: "Это не приложение, а API: несколько измерений и мультиязычные SDK. Коммиты продолжаются в ноябре 2026 года.",
+p7_note: "Прелесть этого пути в интеграции: вы не делаете фронтенд, вы становитесь интерфейсом внутри чужого продукта.",
+p8_desc: "Диалоговая модель на NLTK, обученная на публичных астрологических обсуждениях и новостных сообщениях. Остановилась в 2023 году, технически устарела.",
+p8_note: "Но сама идея «обучить диалоговую модель для узкой области на публичном корпусе» по-прежнему стоит внимания.",
+sec3_title: "10 самых полезных навыков, усиливающих Землю EACO",
+sec3_desc: "Из восьми репозиториев извлечены по-настоящему переиспользуемые инженерные паттерны и сопоставлены с целями EACO: повысить осознанность индивида, повысить эффективность организаций, двинуть цивилизацию вперёд, способствовать устойчивому развитию Земли и объединить 100 когнитивных моделей. Это заимствование методологии, а не одобрение эзотерики.",
+eaco_label: "Усиливает",
+s1_n: "Моделирование правил календаря", s1_d: "Запишите перевод времени, солнечных терминов и стволов-ветвей как детерминированные функции: одинаковый ввод всегда даёт одинаковый вывод; правила тестируемы и защищены от регрессий.", s1_e: "Даёт вычисляемую пространственно-временную основу для «объединения 100 когнитивных моделей», переводя культурные правила в исполняемую и проверяемую инженерную форму.",
+s2_n: "Показ спорных вариантов", s2_d: "Если правила исторически расходятся, не решайте за пользователя — реализуйте все варианты и предоставьте выбор вызывающему.", s2_e: "Служит «глобальному сотрудничеству»: уважает множественность путей, делает разногласия явными, а не спрятанными, и повышает прозрачность решений.",
+s3_n: "Абстракция предметной модели", s3_d: "Перечисления для сущностей, связи для порождения-контроля, производные атрибуты для выводов — устная традиция превращается в однозначные формулировки.", s3_e: "Превращает консенсус сообщества в ясные контракты данных и напрямую поддерживает «эффективность организаций» и стандартизацию когнитивных моделей.",
+s4_n: "Детерминированное ядро, сменяемая оболочка", s4_d: "Разделите вычислительное ядро и слой отображения: алгоритм аудируется отдельно, интерфейс заменяется когда угодно, а устаревшие данные не портят логику.", s4_e: "Соответствует слоям «ИИ + RWA + Web3»: аудируемые центральные правила, итерируемый фронтенд и меньшие издержки поддержки.",
+s5_n: "Упаковка в привычный контейнер", s5_d: "Не упрощение сложного, а поиск рамки, которую пользователь уже знает — например свечного графика — и помещение нового внутрь.", s5_e: "Снижает порог входа в Web3 и ИИ, служа «осознанности индивида»; рассказывает глобальную историю на всепонятном языке графиков.",
+s6_n: "Единый контракт ввода", s6_d: "Все системы принимают один формат данных о рождении; никаких отдельных расчётов или выдуманных входов — расхождение спецификаций устраняется в источнике.", s6_e: "Соответствует стандартизации данных в «глобальном сотрудничестве»: один вход, один источник истины и общая база для работы через языки и регионы.",
+s7_n: "Единый контракт выдачи", s7_d: "Выдаётся только итоговый вывод, без промежуточных рассуждений и незавершённых кусков; форма выдачи всегда одинакова.", s7_e: "Повышает стабильность опыта: понятные результаты для пользователей всего мира, без информационного шума, размывающего доверие.",
+s8_n: "Объявляй границы, не выдумывай", s8_d: "Запускайте то, что можно, остальное помечайте как ограничение и никогда не выдумывайте факты. Самая честная часть кода — там, где он признаёт свои пределы.", s8_e: "Доверие к ИИ-продукту приходит от честной маркировки, а не от гладкой риторики; это созвучно «непрерывной оптимизации» и долгой ответственности перед сообществом.",
+s9_n: "Против ложной уверенности", s9_d: "Не складывайте системы для взаимного подтверждения — это порождает лишь ложную уверенность. Справедливо для любого ИИ-продукта.", s9_e: "Служит «развитию цивилизации»: отвергает ложный консенсус и эхо-камеры, удерживая дискуссию на проверяемых фактах.",
+s10_n: "Многослойный путь продукту", s10_d: "Библиотека алгоритмов → веб-приложение → API → диалоговая модель для области; каждый слой уже пройден, выбирайте точку входа под свои ресурсы.", s10_e: "Даёт воспроизводимый путь разработчикам «глобальной деревни» — от инструмента к интерфейсу и затем к интеграции — поддерживая открытое сотрудничество ради устойчивой Земли.",
+sec4_title: "Моё мнение: ценность не в слове «эзотерика»",
+sec4_desc: "По-настоящему переиспользуются лишь три вещи. Они не связаны с темой и справедливы для любой линейки ИИ-продуктов.",
+j1_t: "Алгоритмы расчёта", j1_d: "Правила столетий, зафиксированные в коде, переносимые прямо в другие сценарии культурных вычислений.",
+j2_t: "Паттерны упаковки Skill", j2_d: "Как определять ввод, ограничивать вывод и объявлять границы — шаблон, независимый от предмета.",
+j3_t: "Пути продуктовой реализации", j3_d: "От библиотеки алгоритмов к веб-приложению и API — каждый слой уже кем-то пройден.",
+j_concl: "Что до жизненных советов — это таблицы правил плюс текст, сгенерированный языковой моделью. Он звучит правдиво, потому что модели умеют убедительно писать, а не потому что знают ваше будущее.",
+sec5_title: "Три правды",
+sec5_desc: "Прежде чем превращать любой из этих кодов в продукт, обдумайте три вещи.",
+t1: "<b>У этого нет научной основы.</b> Бацзы, цимэнь и таро заслуживают изучения как культурные феномены и текстовые системы; как инструменты предсказания доказательств нет. Ни в одном README не увидите процент точности — потому что он неизмерим.",
+t2: "<b>Контент-платформы накладывают ограничения.</b> На официальных аккаунтах и новостных порталах такой контент находится в чувствительной зоне; ведение аккаунта или продвижение легко наталкивается на модерацию. Хотите продукт на этом коде — сначала решите вопрос каналов распространения.",
+t3: "<b>Не принимайте по этому решения.</b> Карьеру, инвестиции, лечение или брак отдавать модели, выдающей текст, похожий на вероятность, — риск намного больше пользы. Как культурно-развлекательный продукт для изучения дизайна интерфейса и инженерной структуры он на своём месте.",
+sec6_title: "Как читать",
+sec6_desc: "Все восемь репозиториев открыты и находятся по именам на GitHub. Читайте в этом порядке — так пользы больше.",
+r1: "Начните с README проекта <span class=\"mono\">yuan</span>: учитесь проектированию границ — как он задаёт ввод, выдачу и черту «никогда не выдумывай».",
+r2: "Затем читайте код <span class=\"mono\">kinqimen</span>: учитесь моделированию правил — как спорные правила становятся вариантами, а не решением за пользователя.",
+r3: "Наконец посмотрите <span class=\"mono\">life-kline</span>: учитесь упаковывать странное в то, что понятно каждому.",
+r_end: "Эти три вещи полезнее, чем гадание.",
+eaco_title: "EACO · Лучшая монета Земли",
+eaco_lead: "Лучший токен ИИ + RWA + Web3 в Solana для Земли. Вся цивилизация служит человеческой цивилизации, включая EACO.",
+original_note: "Ниже приведена официальная формулировка оригинала, при этом китайская версия является авторитетной; переводы лишь для справки. Названия, адреса контрактов и цифры не переводятся.",
+f_name: "Название", f_position: "Позиционирование", f_ca: "Адрес контракта · Solana Mint", f_supply: "Общее предложение", f_lp: "Ликвидность", f_elements: "Четыре элемента", f_goals: "Пять главных целей", f_principle: "Высший принцип",
+principle_label: "Вся цивилизация служит человеческой цивилизации, включая EACO.",
+copy_ca: "Скопировать адрес контракта", copied: "Адрес контракта скопирован", ca_hint: "Проверяйте адрес контракта — остерегайтесь поддельных токенов.",
+disclaimer_title: "Дисклеймер",
+disclaimer_text: "Этот материал не является инвестиционной рекомендацией; криптоактивы крайне волатильны; проверьте адрес контракта самостоятельно и соблюдайте местное законодательство. Проверяйте адрес контракта — остерегайтесь поддельных токенов. Проект обсуждает лишь инженерную методологию и культурные феномены, не одобряет никаких предсказаний и не содержит прогнозов цены или обещаний доходности.",
+footer_note: "Алгоритмы настоящие, результаты — нет."
+},
+ja: {
+brand: "EACO · AIと占いラボ",
+nav_overview: "4つの分類", nav_projects: "8つのリポジトリ", nav_skills: "10のスキル", nav_judgement: "私の判断", nav_truth: "3つの本音", nav_eaco: "EACO情報",
+select_lang: "言語", select_theme: "スタイル", theme_cosmic: "コスモス", theme_earth: "地球村", theme_neon: "ネオン",
+hero_kicker: "GITHUB オープンソース調査 · 2026", hero_title: "AI + 占い：アルゴリズムは本物、効果は別物",
+hero_subtitle: "8つのオープンソースプロジェクト、10の再利用可能なスキル、そしてそれらがEACO地球村をどう強化するか",
+hero_desc: "これらのプロジェクトには二つのまったく異なるものが隠れている。一つは何千年もの前の排盤ルールを実行可能なコードに落とし込んだ本物のアルゴリズム。もう一つは大規模言語モデル を付けて人生相談を出力する言葉の包装だ。この二つを見分けることは、「当たるか」を論じるより有意義だ。",
+stance_label: "まず立場を明確に",
+stance_text: "私は占いを信じていないし、誰かに意思決定に使うことも勧めない。以下はコード構造、エンジニアリング手法、製品化の経路だけを扱い、占いの有効性を一切お墨付きするものではない。",
+stat_projects: "オープンソース案件", stat_skills: "再利用可能なスキル", stat_langs: "言語", stat_themes: "デザインテーマ",
+sec1_title: "4つの分類、4種類のエンジニアリング価値",
+sec1_desc: "純粋なアルゴリズムから商業製品まで——一つのテーマの下にまったく異なる四つのものがある。分類を理解すれば、どの層から学ぶべきか分かる。",
+cat1_t: "第1類 · 純粋なアルゴリズム、オカルトとは無関係",
+cat1_d: "盤式の本質は暦の換算とルール表の参照だ。出生時刻が決まれば、天干地支、節気の位置、五行の分布を算出する。すべて決定論的計算で、同じ入力なら常に同じ出力になる。",
+cat2_t: "第2類 · 結果を見える化する",
+cat2_d: "導き出した浮き沈みを株のローソク足チャートとして描く。赤と緑の棒を眺めれば、調子の良い時と悪い時がひと目で分かる。馴染みのあるチャート言語で未知の情報を載せる。",
+cat3_t: "第3類 · Agentに包む——ここに本物がある",
+cat3_d: "Agent Skillランタイムの中の一つのスキルとして定義され、一つの入力口と六つの手法を持つ。読むべきは入力・出力・境界の契約設計だ。",
+cat4_t: "第4類 · 製品にして売る",
+cat4_d: "見るべきはアルゴリズムではなくエンジニアリングの完成度だ。完全なWebアプリ、組み込み可能なAPI、公開コーパスで調整した対話モデル——三つの経路すべてに先行者がいる。",
+sec2_title: "8つのリポジトリを一つずつ",
+sec2_desc: "スター数と更新時期は元の調査時点のもの。数字は変わるが、見るべきは構造と手法だ。",
+tag_algo: "純粋アルゴリズム", tag_model: "ドメインモデル", tag_visual: "可視化", tag_agent: "Agent Skill", tag_product: "製品化",
+p1_desc: "この中で最も本格的なもの。三式——奇門遁甲、大六壬、太乙神数——を実装。奇門はさらに金函玉鏡日家奇門、拆补置闰时家奇門、刻家奇門の三つの排法に分かれる。",
+p1_note: "拆补と置闰の起局規則は歴史上に争いがあるが、両方を実装して呼び出し側に選ばせる——不確実なところで利用者の代わりに決めない。",
+p2_desc: "C++で八字の五行計算を書き、外側をFlaskのWebページで包む。中核はアルゴリズムで、画面は単なる殻。",
+p2_note: "最後のコミットは2019年で停止。旧暦ライブラリや節気表など時間に依存するデータは既に古い可能性が高く、アルゴリズムの参考として適する。",
+p3_desc: "急いで道具を作らず、四柱をドメインモデルとして分解する。天干地支は列挙型、五行生克は関係、十神は派生属性。作者はこれを「神様がPythonプログラマだったら」と呼ぶ。",
+p3_note: "価値は口伝のルールを曖昧さのない記述に追い込むことにある。この変換過程自体が面白く、信じるかどうかとは無関係だ。",
+p4_desc: "8つの中で最もスターが多い。導き出した起伏を株価のローソク足として描き、赤緑の棒でひと目に。セルフホスト対応で、排盤入力、推移グラフ、分析レポート、個人ダッシュボードを備える。",
+p4_note: "ローソク足の赤緑は実際の取引から生まれ、占いの曲線はルールから計算される。形は同じでも性質は別——信頼度を混同しないこと。",
+p5_desc: "8つの中で最も読む価値がある。Codex、Claude CodeなどのAgent Skillランタイムにおける一つのスキルとして位置づけられ、一つの入力口に六つの手法——八字、称骨、数字、西洋占星、ヴェーダ、紫微。",
+p5_note: "自ら「形而上学ルーターではない」と明言。複数の体系を重ねて互いに裏付け合うことは、偽の確実性を生むだけだとする。",
+p6_desc: "React + Node.jsの完全なWebアプリで、バックエンドはGroq上のLlama 3。フロントエンドの動きとビジュアル雰囲気が非常に良好。",
+p6_note: "概念を質感のあるWebページに包む方法を学びたいなら、そのまま雛形として使える。",
+p7_desc: "アプリではなくAPI。いくつかの次元と言語別SDKを提供。2026年11月にもコミットが続いている。",
+p7_note: "この道の魅力は組み込まれること——フロントを作らず、他人の製品の中のインターフェースになる。",
+p8_desc: "NLTKで作られた対話モデル。公開された占星議論とニュース記事を訓練データとする。2023年で停止し、技術的には古い。",
+p8_note: "ただし「公開コーパスで特定領域の対話モデルを訓練する」という発想は今も参考になる。",
+sec3_title: "最も有用な10のスキルでEACOの地球を強化する",
+sec3_desc: "8つのリポジトリから本当に再利用できるエンジニアリング・パターンを抽出し、EACOの目標——個の認知向上、組織効率の向上、社会文明の推進、地球の持続可能な発展、100の認知モデルの融合——に一つずつ対応させる。これは手法の借用であり、占いの有効性を認めるものではない。",
+eaco_label: "強化",
+s1_n: "暦ルールのモデル化", s1_d: "時刻・節気・干支の変換を決定論的関数として書く。同じ入力は常に同じ出力、ルールはテスト可能で回帰から守られる。", s1_e: "「100の認知モデルの融合」に計算可能な時空間の基盤を与え、文化ルールを実行・検証可能なエンジニアリング形に取り込む。",
+s2_n: "争点のある選択肢を晒す", s2_d: "歴史的に意見が分かれるルールでは利用者の代わりに決めず、すべての選択肢を実装して呼び出し側に委ねる。", s2_e: "「グローバル協働」に資する。複数の道を尊重し、対立を隠さず可視化し、組織の意思決定の透明性を高める。",
+s3_n: "ドメインモデルの抽象化", s3_d: "実体は列挙型、生成・制御は関係、結論は派生属性で表し、口伝を曖昧さのない記述に変える。", s3_e: "コミュニティの合意を明確なデータ契約に変換し、「組織効率」と認知モデルの標準化を直接支える。",
+s4_n: "決定論コア + 差し替え可能な殻", s4_d: "計算コアと表示層を分離する。アルゴリズムは単独で監査でき、UIはいつでも差し替えられ、古いデータが中核ロジックを汚さない。", s4_e: "「AI + RWA + Web3」の製品階層に対応。監査可能な中核ルール、反復可能なフロント体験、低い長期保守コスト。",
+s5_n: "馴染みの容器に包む", s5_d: "複雑なものを単純にするのではなく、利用者が既に知っている枠組み——例えばローソク足——を見つけて新しいものを入れる。", s5_e: "Web3とAIの認知ハードルを下げ「個の認知向上」に奉仕する。世界共通のチャート言語で地球規模の物語を語る。",
+s6_n: "統一された入力契約", s6_d: "すべての体系が一つの出生データ形式だけを受け付ける。別々の計算も捏造した入力も許さず、仕様のズレを発生源で消す。", s6_e: "「グローバル協働」のデータ標準化に対応。一つの入口、一つの真実の情報源を持ち、言語や地域を越えた協働の共通基盤となる。",
+s7_n: "統一された出力契約", s7_d: "最終結論だけを出力し、途中の推論や未完成の断片は見せない。渡す形は常に一定。", s7_e: "世界中の利用者に安定した読みやすい結果を届け、信頼を薄める情報ノイズを避けて体験の一貫性を高める。",
+s8_n: "境界を宣言し、捏造しない", s8_d: "動かせるものは動かし、動かせないものは制限として明示し、決して事実を作らない。コードで最も誠実なのは、自分の限界を認める箇所だ。", s8_e: "AI製品の信頼は流暢な話術ではなく正直な表示から生まれる。「継続的最適化」とコミュニティへの長期責任に合致する。",
+s9_n: "偽の確実性に抗う", s9_d: "複数の体系を重ねて互いに裏付け合わない。それは偽の確実性を生むだけだ。どんなAI製品にも当てはまる。", s9_e: "「社会文明の推進」に奉仕する。疑似合意やエコーチェンバーを拒み、議論を検証可能な事実の上に置く。",
+s10_n: "多層の製品化経路", s10_d: "アルゴリズムライブラリ → Webアプリ → API → 領域特化の対話モデル。どの層にも先行例があり、自らの資源に応じて入口を選べる。", s10_e: "「地球村」の開発者に再現可能な道を提供する。道具からインターフェース、そして組込みへ——持続可能な地球に向けたオープン協働を支える。",
+sec4_title: "私の判断：価値は「占い」という言葉にはない",
+sec4_desc: "本当に再利用できるのは三つだけだ。テーマとは無関係で、どんなAI製品ラインにも成り立つ。",
+j1_t: "盤式アルゴリズム", j1_d: "何百年ものルールがコードに固定され、他の文化計算の場面へそのまま移植できる。",
+j2_t: "スキル包装のパターン", j2_d: "入力をどう定義し、出力をどう制約し、境界をどう宣言するか。テーマに依存しない雛形だ。",
+j3_t: "製品化の経路", j3_d: "アルゴリズムライブラリからWebアプリ、APIまで——どの層にも既に手を付けた人がいる。",
+j_concl: "人生相談については、ルール表と言語モデルが生成した文言にすぎない。それが本当らしく読めるのは、言語モデルが説得力のある文章を書くのが上手いからであって、未来を知っているからではない。",
+sec5_title: "3つの本音",
+sec5_desc: "これらのコードを製品にする前に、次の三つをよく考えたほうがいい。",
+t1: "<b>科学的根拠はない。</b>八字、奇門、タロットは文化現象やテキストシステムとして研究する価値があるが、予測ツールとしては検証可能な証拠がない。どのREADMEにも正答率は載っていない——測れないからだ。",
+t2: "<b>コンテンツ・プラットフォームには制限がある。</b>公式アカウントやニュースポータルではこうした内容はセンシティブ領域に入り、運営や宣伝が審査に引っかかりやすい。このコードで製品を作るなら、まず配信チャネルを決めること。",
+t3: "<b>意思決定に使わないこと。</b>仕事、投資、治療、結婚を、確率風のテキストを吐くモデルに委ねるのは、利点よりリスクのほうがはるかに大きい。文化的エンタメとして画面設計や構造を学ぶなら、それが適切な位置だ。",
+sec6_title: "読み方の提案",
+sec6_desc: "8つのリポジトリはすべてオープンソースで、GitHubで名前を検索すれば見つかる。この順番で読むと効率がいい。",
+r1: "まず <span class=\"mono\">yuan</span> のREADMEで境界設計を学ぶ。入力・出力・「捏造しない」という下限をどう定めているか。",
+r2: "次に <span class=\"mono\">kinqimen</span> のコードでルール建模を学ぶ。争いのあるルールを、利用者の代わりに決めずに選択肢へ変える方法。",
+r3: "最後に <span class=\"mono\">life-kline</span> を見て、妙なものを誰もが理解できる形に包む手法を学ぶ。",
+r_end: "この三つは、占いを読むより役に立つ。",
+eaco_title: "EACO · 地球最高のコイン",
+eaco_lead: "地球のためのSolana上最高のAI + RWA + Web3トークン。すべての文明は人類文明に奉仕する。EACOも例外ではない。",
+original_note: "以下は公式の原文に従い、中国語版を正とする。訳は参考用のみ。名称、コントラクトアドレス、数値は翻訳しない。",
+f_name: "名称", f_position: "位置づけ", f_ca: "コントラクトアドレス · Solana Mint", f_supply: "総供給量", f_lp: "流動性", f_elements: "四要素", f_goals: "5つの中核目標", f_principle: "最高原則",
+principle_label: "すべての文明は人類文明に奉仕する。EACOも例外ではない。",
+copy_ca: "コントラクトアドレスをコピー", copied: "コントラクトアドレスをコピーしました", ca_hint: "コントラクトアドレスを確認すること。偽トークンに注意。",
+disclaimer_title: "免責事項",
+disclaimer_text: "本内容は投資助言ではありません。暗号資産は価格変動が極めて激しいです。コントラクトアドレスはご自身で確認し、現地の法令を遵守してください。コントラクトアドレスを確認すること。偽トークンに注意。本プロジェクトはエンジニアリング手法と文化現象の観点からのみ議論し、いかなる占いの有効性もお墨付きせず、価格予測や収益約束も含みません。",
+footer_note: "アルゴリズムは本物、効果は別物。"
+}
+};
+const I18N = {};
+Object.keys(DICT).forEach(function(lang){
+  Object.keys(DICT[lang]).forEach(function(k){
+    if(!I18N[k]) I18N[k] = [];
+    I18N[k][LANG_IDX[lang]] = DICT[lang][k];
+  });
+});
+
+let curLang = localStorage.getItem('eaco_lang') || 'zh';
+if(!LANG_IDX.hasOwnProperty(curLang)) curLang = 'zh';
+let curTheme = localStorage.getItem('eaco_theme') || 'cosmic';
+if(!['cosmic','earth','neon'].includes(curTheme)) curTheme = 'cosmic';
+
+const CA = 'DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH';
+
+function t(key){
+  const row = I18N[key];
+  if(!row) return undefined;
+  const i = LANG_IDX[curLang];
+  return row[i] || row[1] || row[0];
+}
+function applyLang(){
+  document.documentElement.lang = curLang;
+  document.documentElement.dir = curLang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    const v = t(el.getAttribute('data-i18n'));
+    if(v !== undefined) el.innerHTML = v;
+  });
+  document.getElementById('langSelect').value = curLang;
+}
+function applyTheme(){
+  document.body.dataset.theme = curTheme;
+  document.querySelectorAll('.theme-btn').forEach(function(btn){
+    btn.setAttribute('aria-pressed', String(btn.dataset.theme === curTheme));
+  });
+}
+let toastTimer;
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+}
+
+document.getElementById('langSelect').addEventListener('change', function(e){
+  curLang = e.target.value;
+  localStorage.setItem('eaco_lang', curLang);
+  applyLang();
+});
+document.querySelectorAll('.theme-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    curTheme = btn.dataset.theme;
+    localStorage.setItem('eaco_theme', curTheme);
+    applyTheme();
+  });
+});
+const menuBtn = document.getElementById('menuBtn');
+menuBtn.addEventListener('click', function(){
+  const nav = document.getElementById('nav');
+  const open = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+});
+document.querySelectorAll('.nav a').forEach(function(a){
+  a.addEventListener('click', function(){
+    document.getElementById('nav').classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+  });
+});
+document.getElementById('copyBtn').addEventListener('click', async function(){
+  let ok = false;
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(CA); ok = true;
+    }
+  }catch(err){ ok = false; }
+  if(!ok){
+    const ta = document.createElement('textarea');
+    ta.value = CA; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ ok = document.execCommand('copy'); }catch(err){ ok = false; }
+    document.body.removeChild(ta);
+  }
+  showToast(ok ? (t('copied') || '已复制合约地址') : CA);
+});
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', function(){
+  toTop.classList.toggle('show', window.scrollY > 500);
+}, {passive:true});
+toTop.addEventListener('click', function(){
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+applyLang();
+applyTheme();
+</script>
+</body>
+</html>
