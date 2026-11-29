@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EACO e 宇宙常数白皮书 · 丰盛回路版</title>
+<style>
+/* ============ 主题变量：三套设计风格 ============ */
+:root{ --font-sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; --font-serif:"Noto Serif SC","Songti SC",Georgia,serif; --maxw:1120px; }
+body[data-theme="cosmic"]{
+  --bg:#05070f; --bg2:#0b1020; --surface:rgba(255,255,255,.055); --surface2:rgba(255,255,255,.09);
+  --text:#eef2ff; --muted:#9aa6c4; --accent:#e9c47c; --accent2:#79e0d0; --border:rgba(255,255,255,.12);
+  --shadow:0 18px 60px rgba(0,0,0,.55); --radius:20px; --card-bg:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  --hero-bg:radial-gradient(ellipse at 20% 0%,rgba(121,224,208,.16),transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(233,196,124,.14),transparent 55%),linear-gradient(180deg,#070b18,#05070f);
+}
+body[data-theme="editorial"]{
+  --bg:#f5f2ea; --bg2:#efebe0; --surface:rgba(255,255,255,.72); --surface2:#fffdf8;
+  --text:#1b1a17; --muted:#6b675e; --accent:#a8322a; --accent2:#1f5d57; --border:rgba(27,26,23,.16);
+  --shadow:0 12px 40px rgba(40,34,25,.10); --radius:4px; --card-bg:#fffdf8;
+  --hero-bg:linear-gradient(180deg,#f7f4ec,#f0ece1);
+}
+body[data-theme="verdant"]{
+  --bg:#f1f8f3; --bg2:#e5f2e9; --surface:rgba(255,255,255,.78); --surface2:#ffffff;
+  --text:#123a2b; --muted:#5b7a6b; --accent:#137a52; --accent2:#c8932f; --border:rgba(19,122,82,.16);
+  --shadow:0 16px 44px rgba(19,90,60,.12); --radius:26px; --card-bg:linear-gradient(150deg,#ffffff,#f0f8f2);
+  --hero-bg:radial-gradient(ellipse at 15% 0%,rgba(19,122,82,.14),transparent 55%),radial-gradient(ellipse at 90% 15%,rgba(200,147,47,.14),transparent 55%),linear-gradient(180deg,#f4faf5,#eef7f0);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.75;transition:background .5s,color .5s;overflow-x:hidden}
+.starfield{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;z-index:0}
+body[data-theme="cosmic"] .starfield{opacity:.55}
+body[data-theme="editorial"] .starfield,body[data-theme="verdant"] .starfield{opacity:0}
+.starfield i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:tw 4s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+
+/* ============ 顶栏 ============ */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:var(--surface);border-bottom:1px solid var(--border);padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-family:var(--font-serif);font-weight:700;font-size:19px;letter-spacing:.5px;white-space:nowrap}
+.brand b{color:var(--accent)}
+.nav{display:flex;gap:14px;flex:1;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;font-size:13px;transition:color .3s;white-space:nowrap}
+.nav a:hover{color:var(--accent)}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cgroup{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}
+.sw{display:flex;gap:4px;flex-wrap:wrap}
+.sw button{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:4px 9px;font-size:11px;cursor:pointer;transition:all .25s;font-family:var(--font-sans)}
+.sw button:hover{border-color:var(--accent);color:var(--accent)}
+.sw button.on{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
+body[data-theme="editorial"] .sw button.on{color:#fff}
+.sw button.theme-dot{padding:4px 10px}
+
+/* ============ 通用 ============ */
+main,footer{position:relative;z-index:1}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{padding:76px 0 20px}
+.kicker{display:inline-block;font-size:12px;letter-spacing:3px;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:14px}
+h2.sec-title{font-family:var(--font-serif);font-size:clamp(28px,4.4vw,46px);line-height:1.25;margin-bottom:12px;letter-spacing:.5px}
+.sec-lead{color:var(--muted);max-width:820px;margin-bottom:34px;font-size:15px}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow);backdrop-filter:blur(10px);margin-bottom:18px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card h3{font-family:var(--font-serif);font-size:19px;margin-bottom:10px;color:var(--text)}
+.card h3 .idx{color:var(--accent);margin-right:8px}
+.card p{color:var(--muted);font-size:14.5px}
+.formula{display:inline-block;margin:14px 0;padding:12px 20px;border:1px dashed var(--accent);border-radius:12px;font-family:var(--font-serif);font-size:clamp(16px,2.6vw,24px);color:var(--accent);letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.grid .card{margin-bottom:0}
+.num{color:var(--accent2);font-weight:700}
+
+/* ============ Hero ============ */
+.hero{background:var(--hero-bg);padding:96px 0 70px;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+body[data-theme="editorial"] .hero,body[data-theme="verdant"] .hero{border-radius:0 0 40px 40px}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-family:var(--font-serif);font-size:clamp(38px,6.6vw,76px);line-height:1.12;letter-spacing:1px;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{font-size:clamp(15px,2vw,19px);color:var(--muted);max-width:820px;margin-bottom:30px}
+.manifesto{border-left:3px solid var(--accent);padding:16px 22px;background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;max-width:860px;margin-bottom:22px}
+.manifesto .lbl{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700;margin-bottom:6px}
+.manifesto .txt{font-family:var(--font-serif);font-size:clamp(16px,2.4vw,22px);font-weight:600}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.pill{border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:12px;color:var(--muted);background:var(--surface)}
+
+/* ============ 特殊块 ============ */
+.axiom{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radius);padding:24px 28px;margin-bottom:18px}
+.axiom .big{font-family:var(--font-serif);font-size:clamp(17px,2.5vw,23px);font-weight:700;line-height:1.5}
+.quote{font-family:var(--font-serif);font-size:clamp(16px,2.3vw,21px);color:var(--accent);padding:18px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:22px 0}
+.loop{border:1px solid var(--accent);border-radius:var(--radius);padding:28px;background:var(--surface);margin:24px 0}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.flow span{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:12.5px}
+.flow i{color:var(--accent);font-style:normal;font-weight:700}
+.ind .card h3{color:var(--accent2)}
+
+/* ============ 底部资料区 ============ */
+.info{background:var(--bg2);border-top:1px solid var(--border);padding:70px 0 30px;margin-top:50px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:22px}
+.info-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+.info-item .k{font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-bottom:7px}
+.info-item .v{font-family:var(--font-serif);font-size:15px;word-break:break-all}
+.ca{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--accent2);word-break:break-all}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.links a{color:var(--accent);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:8px 16px;font-size:13px;background:var(--surface)}
+.links a:hover{background:var(--accent);color:var(--bg)}
+body[data-theme="editorial"] .links a:hover{color:#fff}
+.disc{font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:16px;margin-top:18px}
+.antifake{color:var(--accent);font-weight:700;font-size:13px;margin-top:8px}
+.footer-bottom{text-align:center;color:var(--muted);font-size:11px;margin-top:26px;letter-spacing:1px}
+
+@media(max-width:820px){
+  .topbar{gap:10px;padding:10px 14px}.nav{order:3;width:100%;gap:10px}
+  section{padding:54px 0 12px}.hero{padding:66px 0 46px}
+  .card{padding:20px 18px}
+}
+</style>
+</head>
+<body data-theme="cosmic">
+<div class="starfield" id="starfield"></div>
+
+<header class="topbar">
+  <div class="brand"><b>EACO</b> · e</div>
+  <nav class="nav">
+    <a href="#hero" data-i18n="navHero"></a>
+    <a href="#e" data-i18n="navE"></a>
+    <a href="#axiom" data-i18n="navAxiom"></a>
+    <a href="#loop" data-i18n="navLoop"></a>
+    <a href="#spirit" data-i18n="navSpirit"></a>
+    <a href="#info" data-i18n="navInfo"></a>
+  </nav>
+  <div class="controls">
+    <div class="cgroup"><span data-i18n="langLabel"></span><div class="sw" id="langSwitch"></div></div>
+    <div class="cgroup"><span data-i18n="themeLabel"></span><div class="sw" id="themeSwitch"></div></div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero"><div class="wrap">
+  <div class="kicker" data-i18n="heroKicker"></div>
+  <h1 data-i18n-html="heroTitle"></h1>
+  <p class="sub" data-i18n="heroSub"></p>
+  <div class="manifesto"><div class="lbl" data-i18n="heroManifestoLabel"></div><div class="txt" data-i18n="heroManifesto"></div></div>
+  <div class="hero-meta"><span class="pill" data-i18n="heroMeta"></span><span class="pill" data-i18n="heroMeta2"></span></div>
+</div></section>
+
+<section id="e"><div class="wrap">
+  <div class="kicker" data-i18n="p1Kicker"></div>
+  <h2 class="sec-title" data-i18n="p1Title"></h2>
+  <p class="sec-lead" data-i18n="p1Intro"></p>
+  <div class="grid">
+    <div class="card"><h3 data-i18n="p1BankT"></h3><p data-i18n-html="p1BankB"></p></div>
+    <div class="card"><h3 data-i18n="p1LimitT"></h3><p data-i18n-html="p1LimitB"></p></div>
+    <div class="card"><h3 data-i18n="p1StickT"></h3><p data-i18n-html="p1StickB"></p></div>
+    <div class="card"><h3 data-i18n="p1ShuffleT"></h3><p data-i18n-html="p1ShuffleB"></p></div>
+    <div class="card"><h3 data-i18n="p1EulerT"></h3><p data-i18n-html="p1EulerB"></p></div>
+    <div class="card"><h3 data-i18n="p1SpiralT"></h3><p data-i18n-html="p1SpiralB"></p></div>
+    <div class="card"><h3 data-i18n="p1LegacyT"></h3><p data-i18n="p1LegacyB"></p></div>
+  </div>
+</div></section>
+
+<section id="axiom"><div class="wrap">
+  <div class="kicker" data-i18n="p2Kicker"></div>
+  <h2 class="sec-title" data-i18n="p2Title"></h2>
+  <div class="axiom"><div class="big" data-i18n="p2Axiom"></div></div>
+  <div class="axiom"><div class="big" data-i18n="p2Axiom2"></div></div>
+  <div class="grid">
+    <div class="card"><h3 data-i18n="p2PastT"></h3><p data-i18n="p2PastB"></p></div>
+    <div class="card"><h3 data-i18n="p2CollapseT"></h3><p data-i18n="p2CollapseB"></p></div>
+    <div class="card"><h3 data-i18n="p2GapT"></h3><p data-i18n="p2GapB"></p></div>
+    <div class="card"><h3 data-i18n="p2CopyT"></h3><p data-i18n="p2CopyB"></p></div>
+    <div class="card"><h3 data-i18n="p2DeadlockT"></h3><p data-i18n-html="p2DeadlockB"></p></div>
+    <div class="card"><h3 data-i18n="p2TruthT"></h3><p data-i18n="p2TruthB"></p></div>
+  </div>
+  <div class="quote" data-i18n="p2TruthQuote"></div>
+  <div class="axiom"><div class="lbl" style="font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700;margin-bottom:6px" data-i18n="p2QuestionT"></div><div class="big" data-i18n="p2QuestionB"></div></div>
+</div></section>
+
+<section id="loop"><div class="wrap">
+  <div class="kicker" data-i18n="p3Kicker"></div>
+  <h2 class="sec-title" data-i18n="p3Title"></h2>
+  <p class="sec-lead" data-i18n="p3Intro"></p>
+  <div class="grid">
+    <div class="card"><h3 data-i18n="k1T"></h3><p data-i18n="k1B"></p></div>
+    <div class="card"><h3 data-i18n="k2T"></h3><p data-i18n="k2B"></p></div>
+    <div class="card"><h3 data-i18n="k3T"></h3><p data-i18n="k3B"></p></div>
+    <div class="card"><h3 data-i18n="k4T"></h3><p data-i18n="k4B"></p></div>
+    <div class="card"><h3 data-i18n="k5T"></h3><p data-i18n="k5B"></p></div>
+    <div class="card"><h3 data-i18n="k6T"></h3><p data-i18n="k6B"></p></div>
+  </div>
+  <div class="loop">
+    <h3 style="font-family:var(--font-serif);font-size:20px;color:var(--accent);margin-bottom:10px" data-i18n="loopT"></h3>
+    <p style="color:var(--muted);font-size:14.5px" data-i18n="loopB"></p>
+    <div class="flow">
+      <span data-i18n="flow1"></span><i>→</i><span data-i18n="flow2"></span><i>→</i><span data-i18n="flow3"></span><i>→</i><span data-i18n="flow4"></span><i>→</i><span data-i18n="flow5"></span>
+    </div>
+    <div class="formula" data-i18n-html="loopFormula"></div>
+  </div>
+</div></section>
+
+<section id="spirit"><div class="wrap">
+  <div class="kicker" data-i18n="p4Kicker"></div>
+  <h2 class="sec-title" data-i18n="p4Title"></h2>
+  <p class="sec-lead" data-i18n="p4Intro"></p>
+  <div class="grid ind">
+    <div class="card"><h3 data-i18n="ind1T"></h3><p data-i18n="ind1B"></p></div>
+    <div class="card"><h3 data-i18n="ind2T"></h3><p data-i18n="ind2B"></p></div>
+    <div class="card"><h3 data-i18n="ind3T"></h3><p data-i18n="ind3B"></p></div>
+    <div class="card"><h3 data-i18n="ind4T"></h3><p data-i18n="ind4B"></p></div>
+    <div class="card"><h3 data-i18n="ind5T"></h3><p data-i18n="ind5B"></p></div>
+    <div class="card"><h3 data-i18n="ind6T"></h3><p data-i18n="ind6B"></p></div>
+    <div class="card"><h3 data-i18n="ind7T"></h3><p data-i18n="ind7B"></p></div>
+    <div class="card"><h3 data-i18n="ind8T"></h3><p data-i18n="ind8B"></p></div>
+  </div>
+  <div class="quote" data-i18n="p4Cta"></div>
+</div></section>
+</main>
+
+<footer class="info" id="info"><div class="wrap">
+  <div class="kicker" data-i18n="p5Kicker"></div>
+  <h2 class="sec-title" data-i18n="p5Title"></h2>
+  <p class="sec-lead" data-i18n="brandDesc"></p>
+  <div class="info-grid">
+    <div class="info-item"><div class="k" data-i18n="caLabel"></div><div class="v ca">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</div></div>
+    <div class="info-item"><div class="k" data-i18n="supplyLabel"></div><div class="v" data-i18n="supplyValue"></div></div>
+    <div class="info-item"><div class="k" data-i18n="lpLabel"></div><div class="v" data-i18n="lpValue"></div></div>
+    <div class="info-item"><div class="k" data-i18n="fourLabel"></div><div class="v" data-i18n-html="fourAll"></div></div>
+    <div class="info-item"><div class="k" data-i18n="goalsLabel"></div><div class="v" data-i18n-html="goalsAll"></div></div>
+    <div class="info-item"><div class="k" data-i18n="principleLabel"></div><div class="v" data-i18n="principle"></div></div>
+  </div>
+  <div class="kicker" data-i18n="linksLabel"></div>
+  <div class="links">
+    <a href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener">🌐 <span data-i18n="linkOfficial"></span></a>
+    <a href="https://orbmarkets.io/token/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noopener">📊 <span data-i18n="linkOrb"></span></a>
+  </div>
+  <p class="disc" data-i18n="disclaimer"></p>
+  <div class="antifake" data-i18n="antiFake"></div>
+  <div class="footer-bottom" data-i18n="footerBottom"></div>
+</div></footer>
+
+<script>
+/* ================= 多语言内容数据 ================= */
+const I18N = {
+zh:{
+ navHero:"概览",navE:"自然常数 e",navAxiom:"开篇绝杀公理",navLoop:"EACO 发展方式",navSpirit:"精神文明方向",navInfo:"资料与链接",
+ langLabel:"语言 / 货币",themeLabel:"页面风格",
+ themeCosmic:"宇宙深空",themeEditorial:"杂志极简",themeVerdant:"丰盛生态",
+ heroKicker:"EACO e 宇宙常数白皮书 · v0.1",
+ heroTitle:"自然常数 <em>e</em> × 丰盛回路",
+ heroSub:"从复利极限到宇宙螺旋，从物质内卷到精神增量——一份关于 EACO 地球如何建立丰盛回路的完整推演。",
+ heroManifestoLabel:"开篇命令",
+ heroManifesto:"我命令 EACO 地球立刻建立丰盛回路，让物质财富和精神财富同时涌入 EACO 地球。",
+ heroMeta:"EARTH'S BEST COIN · 地球最好币",heroMeta2:"E ≡ e · 13.5 亿枚 · LP 10% 永久锁定",
+ p1Kicker:"第一部分 · 宇宙的出厂设置",p1Title:"自然常数 e：一切增长的天花板",
+ p1Intro:"它藏在银行柜台、木棍、洗牌、螺旋星系和波函数里。它不是被发明的，而是被发现的。",
+ p1BankT:"一家银行的 100% 利率",
+ p1BankB:"三百多年前，欧洲一家银行推出年利率 100% 的理财：存一块钱，明年变两块。雅各布·伯努利起了疑心——按半年 50% 结息，一年后 1.5×1.5=<span class='num'>2.25</span>；按月 1/12 结息，<span class='num'>(1+1/12)¹²≈2.613</span>；按天结 <span class='num'>(1+1/365)³⁶⁵≈2.7146</span>；按小时结 ≈<span class='num'>2.7181</span>。结息越快，钱越多，却永远涨不过一个天花板。",
+ p1LimitT:"2.718281828459…… 不可命名的极限",
+ p1LimitB:"这个天花板是 <span class='num'>lim(n→∞)(1+1/n)ⁿ = e ≈ 2.718281828459045</span>。它没有分数、没有循环节、无限不循环，和 π 一样是从自然里「挖」出来的常数。伯努利 1683 年撞见它，直到去世都没意识到自己挖到了宝藏；它在他死后近三十年才被正式命名。",
+ p1StickT:"一根木棍里的同一个数字",
+ p1StickB:"10 米木棍锯成几段，让所有段长度乘积最大：2 段 <span class='num'>25</span>，3 段 <span class='num'>37.04</span>，4 段 <span class='num'>39.06</span>，5 段掉回 <span class='num'>32</span>。微积分给出的最优段数是 <span class='num'>10/e≈3.68</span>，整数里最接近的是 4。",
+ p1ShuffleT:"洗牌里的 1/e",
+ p1ShuffleB:"把 52 张牌彻底洗匀，「所有牌都不在原来位置」的概率收敛到 <span class='num'>1/e≈36.8%</span>；至少有一张留在原位的概率永远是六成以上。求极值与概率收敛，两个不相干的问题撞上同一个数。",
+ p1EulerT:"欧拉恒等式：上帝公式",
+ p1EulerB:"1748 年欧拉写下 <span class='num'>e^(iπ)+1=0</span>：把自然常数 e、圆周率 π、虚数单位 i、人类发明的 0 和 1 塞进同一行。它的几何含义是旋转——e^(ix) 在复平面上画的不是增长曲线而是圆周运动，x 每走一个 π 转半圈，从 1 出发停在 -1，加 1 归零。",
+ p1SpiralT:"万物皆螺旋",
+ p1SpiralB:"银河旋臂、飓风、行星轨道、水池漩涡在转；DNA 双螺旋、蛋白质、蜗牛壳、向日葵种子在旋；电磁波、电子自旋、光本身都是螺旋。它们共用同一个数学描述 <span class='num'>e^(ix)</span>——指数函数在虚轴上的投影就是正弦与余弦。引力波、量子力学、麦克斯韦方程组、热力学里都有 e。",
+ p1LegacyT:"银行骗局的遗产",
+ p1LegacyB:"银行职员和数学家都以为自己占了便宜，结果谁也没赚到：无论把周期切得多碎，一年翻倍的收益都封顶在 e 倍。这个发现后来成了金融学基石——连续复利、期权定价、风控公式里全是 e。一个为薅羊毛算出来的数字，最终出现在描述宇宙的方程里。",
+ p2Kicker:"第二部分 · 开篇绝杀公理",p2Title:"时代结构的底层逻辑",
+ p2Axiom:"过去赚钱，是吃时代增量的红利；现在赚钱，是人挤死赛道的零和博弈。",
+ p2Axiom2:"贫富逆转的根本，不是你不努力，是全社会的「产销人口结构」彻底倒置，旧赛道彻底挤满，新赛道尚未落地。很多人迷茫、焦虑、折腾、负债、越拼越穷——困住自己的不是能力问题，是时代结构问题。",
+ p2PastT:"一、为什么 20 年前，傻子做生意都能赚钱？",
+ p2PastB:"早年社会结构极其简单：绝大多数人口在农村种地，极少数人在城市生产、销售、经商。消费人群基数庞大、物资极度稀缺；生产人群极少；销售人群更少。需求极大、供给极小，干活的人太少、花钱的人太多。那时候不需要认知、不需要商业模式、不需要短视频、不需要 AI——只要敢离开农村、敢进城、敢动手、敢摆摊，市场就是空的，缺口就是巨大的。那不是你厉害，是赛道空旷，人口结构托着你赚钱。",
+ p2CollapseT:"二、为什么 2019 之后，突然全民赚不到钱？",
+ p2CollapseB:"20 年完成一场史诗级人口大迁徙：数亿农村劳动力涌入城市——进厂打工变成生产者，摆摊开店变成销售者，入局创业变成竞争者。消费总人数基本恒定，生产、销售、做生意的人翻了几十倍。以前 100 个消费者服务 3 个生意人；现在 100 个消费者内卷 100 个生意人。这是实体崩盘、利润归零、内卷致死的病根。2019 是旧经济红利耗尽的临界点，疫情三年把残存的低效红利彻底清零。从那一刻起：努力不再值钱，勤奋不再变现，照搬旧模式必死。",
+ p2GapT:"三、最大的荒诞：物质赛道爆满，精神赛道断层",
+ p2GapB:"老百姓的时间、注意力、需求已全面转向精神文化。日均 6–7 小时泡在手机上——不吃饭可以，不看手机不行；不买实物可以，不刷内容难受。全民物质需求饱和，全民精神需求极度饥渴，新超级增量赛道就在眼前。但最讽刺的死局是：万亿级精神需求摆在眼前，全网 99% 的内容却是工业垃圾——同质化复读、抄袭搬运、伪认知、假格局、AI 拼接废话。用户有顶级需求，市场无顶级供给。",
+ p2CopyT:"四、所有人都在「互相抄作业」，没人破圈",
+ p2CopyB:"普通人的生存方式陷入闭环：你抄我、我抄你；你跟风、我跟风；你做烂项目、我做烂项目。所有人的对标对象都是身边没出圈的普通人——穷人模仿穷人，内卷穷人，永远跳不出底层闭环。所谓 AI 赚钱、短视频带货、私域项目、轻创业，没有任何新增量，全是旧套路的翻新叙事。AI 没有创造新消费、新市场、新需求，只是加速内卷、加速垃圾内容泛滥。所有风口都在讲故事、造概念、割韭菜。",
+ p2DeadlockT:"五、三层死局：当下赚钱难的完整闭环",
+ p2DeadlockB:"① <b>旧赛道彻底死亡</b>：物质生产、实体销售、传统经商人口严重溢出，彻底零和博弈。<br>② <b>新赛道严重断层</b>：全民精神需求爆炸，但优质内容、深度认知、价值诊疗、心智供给极度稀缺。<br>③ <b>全民认知集体锁死</b>：只会抄身边人的烂作业、跟风垃圾风口，看不懂结构性机遇，只能在内卷里互相残杀。",
+ p2TruthT:"六、时代终极真相（扎心定稿）",
+ p2TruthB:"过去赚钱，是填补物质空白；未来赚钱，是填补心智空白。物质稀缺的时代结束了，精神贫瘠的时代刚刚开始。未来五年、十年，淘汰所有只会生产、只会搬运、只会跟风、只会抄作业的人。唯一没有挤满人、唯一巨大增量、唯一能破圈的顶级赛道：解决人心焦虑、填补认知空缺、治愈时代病灶、输出稀缺精神价值。",
+ p2TruthQuote:"看懂的人，早已破局；看不懂的人，终身内卷。",
+ p2QuestionT:"灵魂终问（强制自省）",
+ p2QuestionB:"你现在拼命折腾的项目、学习的方法、跟风的风口，是在挤已经爆满的旧物质赛道，还是在抢占空白的新精神价值赛道？",
+ p3Kicker:"第三部分 · e 给 EACO 的六把钥匙",p3Title:"从复利极限到丰盛回路",
+ p3Intro:"e 不是人类发明的，它一直都在那儿，等着某个数学家在银行柜台前为了一笔存款把它挖出来。EACO 同样不是制造概念，而是「发现」并连接已有的正能量、积极态度、全球协作与持续优化。下面六条，是把 e 的数学本质翻译成 EACO 可执行的发展路径。",
+ k1T:"① 连续复利：把「大步冲刺」换成「高频微增量」",
+ k1B:"e 来自把一年拆到无限细的结息。EACO 不应靠一次性暴涨，而应让每一次内容、每一次贡献、每一次协作都产生微小增量——社区贡献、认知升级、RWA 收益按高频小额连续复利累计。频率比幅度更重要。",
+ k2T:"② 承认天花板：增长封顶时换赛道，而不是加杠杆",
+ k2B:"无论结息多快，一年翻倍都封顶在 e 倍。这解释了物质赛道的内卷死局：在饱和赛道里加密度只会逼近天花板。EACO 的破局点是把增长引擎从物质切换到精神——这正是丰盛回路的理论依据。",
+ k3T:"③ 双螺旋：物质与精神是正交的两个维度",
+ k3B:"欧拉恒等式揭示增长(e)与旋转(i)的统一。EACO 的丰盛回路用 e^(iθ) 建模：物质财富在实轴、精神财富在虚轴，两者正交而不互相稀释。纯旋转不衰减、不发散，形成可持续循环。",
+ k4T:"④ 1/e 锚点：在混沌中保留确定性",
+ k4B:"洗牌实验表明，再随机也有约 36.8% 的不动点。EACO 的 13.5 亿总量与 10% 永久锁定 LP，就是这样的确定性锚——在波动的市场中提供可验证的不变量。",
+ k5T:"⑤ 10/e 极值：资源配置存在数学最优解",
+ k5B:"木棍分割成 10/e≈3.68 段时乘积最大。EACO 的资源配置不是越多越好，而需找到 e 决定的黄金分割点，避免过密或过散。",
+ k6T:"⑥ 发现而非发明：EACO 是连接者",
+ k6B:"e 是被发现的常数。EACO 的四要素——正能量 × 积极态度 × 全球协作 × 持续优化——同样不是新造的概念，而是把人类已有的优质共识连接起来，形成复利网络。",
+ loopT:"丰盛回路 · Abundance Loop",
+ loopB:"输入：物质流（RWA 资产、代币经济、真实收益）+ 精神流（认知、内容、疗愈、共识）→ 处理器：EACO 四要素 → 引擎：e 连续复利 + e^(iθ) 双螺旋旋转 → 输出：物质与精神同步增长，反哺地球与人类文明 → 约束：一切文明为人类文明服务，包括 EACO。这不是永动机，而是把增长从「零和榨取」改写为「正交共生」的循环结构。",
+ flow1:"物质流 + 精神流",flow2:"四要素处理",flow3:"e 连续复利",flow4:"双螺旋上升",flow5:"反哺地球文明",
+ loopFormula:"e^(iθ) = cos θ + i·sin θ ｜ lim(n→∞)(1+1/n)ⁿ = e",
+ p4Kicker:"第四部分 · 亚洲与地球村",p4Title:"精神文明各行业方向 × EACO 结合方式",
+ p4Intro:"精神赛道不是虚的，它正在成为亚洲乃至地球村最大的真实增量。以下八个方向，每一个都能与 EACO 的丰盛回路形成闭环。",
+ ind1T:"① 认知教育与心智升级",ind1B:"把「融合 100 个认知模型」的核心目标产品化——课程、工作坊、认知地图。EACO 作为协作与激励层，让知识传播本身产生复利。",
+ ind2T:"② 深度内容创作",ind2B:"对抗 99% 的工业垃圾内容，做有认知密度、可验证的长内容。EACO 用代币激励优质供给，让读者用注意力投票。",
+ ind3T:"③ 心理疗愈与情绪健康",ind3B:"焦虑是这个时代的病灶。正念、社群陪伴、情绪价值服务缺口巨大。EACO 的「正能量 × 积极态度」可直接映射为疗愈型社区通证。",
+ ind4T:"④ 数字文旅与文化 IP",ind4B:"亚洲文化 IP、非遗、城市故事上链，用 RWA 让文化资产可持有、可流通。EACO 作为跨城市协作的通用连接层。",
+ ind5T:"⑤ RWA 实物资产上链",ind5B:"把真实世界资产（房产、艺术品、应收账款）带入链上，让物质流可验证。这是丰盛回路里「物质财富」一侧的入口。",
+ ind6T:"⑥ 社区协作与 DAO 治理",ind6B:"「全球协作」的落地形态。用链上治理把分散的个体组织成低成本协作网络，决策透明、贡献可追踪。",
+ ind7T:"⑦ 可持续地球与绿色经济",ind7B:"「促进地球可持续发展」目标的执行层：绿色能源、碳资产、生态修复项目与 EACO 价值捕获挂钩。",
+ ind8T:"⑧ 跨文化翻译与连接",ind8B:"语言是精神价值的传输协议。多语言内容、跨文明翻译、本地化社区，让丰盛回路真正覆盖地球村。",
+ p4Cta:"物质稀缺的时代结束了，精神贫瘠的时代刚刚开始。EACO 的位置，就在这条唯一没挤满人的赛道上。",
+ p5Kicker:"第五部分 · 权威资料",p5Title:"EACO(e) 资料与常用链接",
+ brandDesc:"Earth's Best Coin = EACO = E ｜ 中文：地球最好币。Solana 链上「地球最好的 AI + RWA + Web3 代币」。",
+ caLabel:"合约地址（Solana Mint）",supplyLabel:"宇宙地球流通总量",supplyValue:"13.5 亿枚（1.35 billion）",
+ lpLabel:"LP",lpValue:"10% 永久锁定",fourLabel:"四要素",
+ fourAll:"EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization<br>EACO = 正能量 × 积极态度 × 全球协作 × 持续优化<br>等价表述：Energy × Attitude × Cooperation × Optimization（缩写同为 EACO，互为解释，不可当作两个概念）",
+ goalsLabel:"核心目标（五条）",
+ goalsAll:"1. 提升个体认知<br>2. 提升组织效率<br>3. 推动社会文明进步<br>4. 促进地球可持续发展<br>5. 融合 100 个认知模型",
+ principleLabel:"最高原则",principle:"一切文明为人类文明服务，包括 EACO。",
+ linksLabel:"常用链接",linkOfficial:"官方网站",linkOrb:"代币数据",
+ disclaimer:"免责声明：本内容不构成投资建议；加密资产波动剧烈，可能造成重大损失；请自行核实合约地址，并遵守当地法律法规与合规要求。",
+ antiFake:"认准合约地址，谨防假币。",footerBottom:"EACO e 宇宙常数白皮书 · 丰盛回路版"
+}
+,en:{
+ navHero:"Overview",navE:"The constant e",navAxiom:"The Killing Axiom",navLoop:"EACO Growth",navSpirit:"Spiritual Frontier",navInfo:"Resources",
+ langLabel:"Language / Currency",themeLabel:"Page style",
+ themeCosmic:"Cosmic Void",themeEditorial:"Editorial Minimal",themeVerdant:"Verdant Abundance",
+ heroKicker:"EACO e Cosmic Constant Whitepaper · v0.1",
+ heroTitle:"The constant <em>e</em> × The Abundance Loop",
+ heroSub:"From compound-interest limits to cosmic spirals, from material involution to spiritual increment — a complete derivation of how EACO Earth builds its Abundance Loop.",
+ heroManifestoLabel:"THE OPENING DECREE",
+ heroManifesto:"I decree that EACO Earth immediately establish the Abundance Loop, so that material wealth and spiritual wealth flow into EACO Earth simultaneously.",
+ heroMeta:"EARTH'S BEST COIN · Earth's Best Coin",heroMeta2:"E ≡ e · 1.35 billion supply · LP 10% permanently locked",
+ p1Kicker:"PART 01 · The factory settings of the universe",p1Title:"The constant e: the ceiling of all growth",
+ p1Intro:"It hides in bank counters, broken sticks, shuffled cards, spiral galaxies and wave functions. It was not invented — it was discovered.",
+ p1BankT:"A bank offering 100% interest",
+ p1BankB:"Over three centuries ago, a European bank launched a 100% annual product: deposit one unit, get two next year. Jacob Bernoulli was suspicious — at 50% semi-annual, 1.5×1.5=<span class='num'>2.25</span>; monthly at 1/12, <span class='num'>(1+1/12)¹²≈2.613</span>; daily <span class='num'>(1+1/365)³⁶⁵≈2.7146</span>; hourly ≈<span class='num'>2.7181</span>. The faster the compounding, the more you get — yet it never passes a ceiling.",
+ p1LimitT:"2.718281828459… the unnameable limit",
+ p1LimitB:"That ceiling is <span class='num'>lim(n→∞)(1+1/n)ⁿ = e ≈ 2.718281828459045</span>. No fraction, no repeating cycle, infinite and non-repeating — like π, dug out of nature. Bernoulli bumped into it in 1683 and never realized the treasure; it was formally named nearly thirty years after his death.",
+ p1StickT:"The same number inside a stick",
+ p1StickB:"Cut a 10-meter stick to maximize the product: 2 pieces <span class='num'>25</span>, 3 pieces <span class='num'>37.04</span>, 4 pieces <span class='num'>39.06</span>, 5 pieces back to <span class='num'>32</span>. Calculus gives the optimum <span class='num'>10/e≈3.68</span> — nearest integer: 4.",
+ p1ShuffleT:"1/e in a shuffled deck",
+ p1ShuffleB:"Shuffle 52 cards thoroughly: the probability that no card stays in its original position converges to <span class='num'>1/e≈36.8%</span>. Extremum and probability — two unrelated problems hit the same number.",
+ p1EulerT:"Euler's identity: the God equation",
+ p1EulerB:"In 1748 Euler wrote <span class='num'>e^(iπ)+1=0</span>, packing e, π, i, 0 and 1 into one line. Geometrically it is rotation — e^(ix) traces a circle, not growth; each π turns half a circle, from 1 to -1, plus 1 to zero.",
+ p1SpiralT:"Everything is a spiral",
+ p1SpiralB:"Galaxy arms, hurricanes, orbits and whirlpools rotate; DNA, proteins, snail shells and sunflower seeds spiral; electromagnetic waves, electron spin and light itself are helices. All share <span class='num'>e^(ix)</span> — the projection of the exponential on the imaginary axis is sine and cosine. e appears in gravitational waves, quantum mechanics, Maxwell's equations and thermodynamics.",
+ p1LegacyT:"The legacy of the bank trick",
+ p1LegacyB:"Both clerk and mathematician thought they had won — neither did. However finely you slice the period, doubling caps at e times. This became the foundation of finance: continuous compounding, option pricing and risk models are full of e. A number computed to milk a bank ended up describing the universe.",
+ p2Kicker:"PART 02 · The killing axiom",p2Title:"The underlying structure of the era",
+ p2Axiom:"Yesterday, profit came from the era's incremental dividend; today, profit is a zero-sum game of people crushing each other in the same lane.",
+ p2Axiom2:"The root of the wealth reversal is not that you don't work hard enough — it is the total inversion of society's producer–consumer structure. Old lanes are packed; new lanes have not landed. Confusion, anxiety, churn, debt and working harder while getting poorer — the trap is structural, not personal.",
+ p2PastT:"I. Why could anyone make money 20 years ago?",
+ p2PastB:"The structure was simple: most people farmed in the countryside, few produced and sold in cities. Consumers were many and goods scarce; producers few; sellers fewer. Huge demand, tiny supply. No playbook, no business model, no short video, no AI needed — just leave the farm, enter the city, start making or selling. The market was empty. It wasn't your genius; the empty lane and the population structure carried you.",
+ p2CollapseT:"II. Why did everyone stop making money after 2019?",
+ p2CollapseB:"Twenty years of epic migration: hundreds of millions moved to cities — factory workers became producers, stall owners became sellers, entrepreneurs became competitors. Consumer count stayed flat while producers and sellers multiplied dozens of times. Before: 100 consumers served 3 business people; now: 100 consumers crush 100 business people. That is the root of collapsing brick-and-mortar business, zero profit and lethal involution. 2019 marked the exhaustion of the old dividend; three pandemic years cleared the last low-efficiency remnants. From then on: effort no longer pays, diligence no longer converts, copying the old model means death.",
+ p2GapT:"III. The greatest absurdity: material lanes full, spiritual lane broken",
+ p2GapB:"People's time, attention and needs have shifted to culture and the mind. Six to seven hours a day on the phone — skip a meal, fine; skip the feed, unbearable. Material needs are saturated; spiritual needs are starving. The new trillion-scale incremental lane is right in front of us. The cruel deadlock: demand is enormous, yet 99% of content is industrial waste — copy-paste slogans, fake insights, AI stitching. Top-tier demand, no top-tier supply.",
+ p2CopyT:"IV. Everyone copies everyone; nobody breaks out",
+ p2CopyB:"The survival loop: you copy me, I copy you; you chase a fad, I chase a fad. Everyone benchmarks ordinary people who never broke out — the poor imitating the poor, locked in the bottom loop. So-called AI money-making, short-video commerce, private-domain projects and 'light entrepreneurship' create no new consumption, market or demand — just old tricks retold. AI only accelerates involution and content garbage. Every 'windfall' is storytelling, concept-making and harvesting.",
+ p2DeadlockT:"V. The three-layer deadlock",
+ p2DeadlockB:"① <b>Old lanes are dead</b>: material production, retail and traditional commerce are over-populated — pure zero-sum.<br>② <b>New lanes are broken</b>: spiritual demand explodes while quality content, deep cognition and mind supply are critically scarce.<br>③ <b>Cognition is locked</b>: people only copy the junk around them and chase garbage trends, blind to structural opportunities, killing each other in involution.",
+ p2TruthT:"VI. The final truth of the era",
+ p2TruthB:"Yesterday you filled material gaps; tomorrow you fill mental gaps. The age of material scarcity is over; the age of spiritual poverty has just begun. In the next five to ten years, everyone who only produces, copies, follows or imitates will be eliminated. The only uncrowded, genuinely incremental, breakthrough lane: resolve anxiety, fill cognitive gaps, heal the era's wounds, output scarce spiritual value.",
+ p2TruthQuote:"Those who understand have already broken out; those who don't will be trapped in involution for life.",
+ p2QuestionT:"The soul question (mandatory self-audit)",
+ p2QuestionB:"Are the projects you chase, the methods you learn, the trends you follow squeezing a saturated material lane — or claiming an empty spiritual-value lane?",
+ p3Kicker:"PART 03 · Six keys e gives EACO",p3Title:"From compound limits to the Abundance Loop",
+ p3Intro:"e was not invented by humans — it was always there, waiting for a mathematician at a bank counter with a deposit. Likewise, EACO does not manufacture concepts; it discovers and connects existing positive energy, positive mindset, global collaboration and continuous optimization. Six translations of e's mathematics into executable EACO paths:",
+ k1T:"① Continuous compounding: replace big sprints with high-frequency micro-increments",
+ k1B:"e comes from slicing a year infinitely fine. EACO should not rely on one-off spikes — every piece of content, contribution and collaboration should generate a small increment. Community contribution, cognitive upgrading and RWA returns accrue by high-frequency, small-amount continuous compounding. Frequency beats magnitude.",
+ k2T:"② Accept the ceiling: switch lanes instead of adding leverage",
+ k2B:"However fast you compound, doubling caps at e times. This explains the involution deadlock of material lanes: adding density in a saturated lane only approaches the ceiling. EACO's breakthrough is switching the growth engine from material to spiritual — the theoretical basis of the Abundance Loop.",
+ k3T:"③ Double helix: material and spirit are orthogonal dimensions",
+ k3B:"Euler's identity unifies growth (e) and rotation (i). EACO's loop is modeled by e^(iθ): material wealth on the real axis, spiritual wealth on the imaginary axis — orthogonal, not diluting each other. Pure rotation neither decays nor diverges, forming a sustainable cycle.",
+ k4T:"④ The 1/e anchor: keeping certainty in chaos",
+ k4B:"Shuffling shows that even at random, about 36.8% of cards stay fixed. EACO's 1.35 billion total supply and 10% permanently locked LP are such anchors — verifiable invariants in a volatile market.",
+ k5T:"⑤ The 10/e optimum: resource allocation has a mathematical sweet spot",
+ k5B:"The stick product peaks at 10/e≈3.68 pieces. EACO's allocation is not 'the more the better' — find the golden point e determines, avoiding over-density or over-dispersion.",
+ k6T:"⑥ Discovery, not invention: EACO as connector",
+ k6B:"e is discovered. EACO's four elements — Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization — are also not newly invented; they connect humanity's existing consensus into a compounding network.",
+ loopT:"The Abundance Loop",
+ loopB:"Input: material flow (RWA assets, token economy, real yields) + spiritual flow (cognition, content, healing, consensus) → Processor: EACO's four elements → Engine: e continuous compounding + e^(iθ) helical rotation → Output: material and spiritual wealth growing together, feeding back to Earth and human civilization → Constraint: all civilization serves human civilization, including EACO. Not a perpetual motion machine, but a cycle rewriting growth from zero-sum extraction to orthogonal symbiosis.",
+ flow1:"Material + spiritual flow",flow2:"Four-element processing",flow3:"e compounding",flow4:"Helical ascent",flow5:"Feeding Earth",
+ loopFormula:"e^(iθ) = cos θ + i·sin θ ｜ lim(n→∞)(1+1/n)ⁿ = e",
+ p4Kicker:"PART 04 · Asia and the global village",p4Title:"Spiritual industries × how EACO plugs in",
+ p4Intro:"The spiritual lane is not abstract — it is becoming the largest real increment in Asia and the global village. Eight directions, each forming a closed loop with EACO's Abundance Loop.",
+ ind1T:"① Cognitive education & mind upgrading",ind1B:"Productize the core goal of 'integrating 100 cognitive models' — courses, workshops, cognitive maps. EACO acts as the collaboration and incentive layer, making the spread of knowledge itself compound.",
+ ind2T:"② Deep content creation",ind2B:"Against 99% industrial waste: long-form content with cognitive density and verifiability. EACO incentivizes quality supply; readers vote with attention.",
+ ind3T:"③ Psychological healing & emotional health",ind3B:"Anxiety is the wound of this era. Mindfulness, community companionship and emotional-value services are in huge deficit. EACO's 'positive energy × positive mindset' maps directly to healing-community tokens.",
+ ind4T:"④ Digital tourism & cultural IP",ind4B:"Asian cultural IP, intangible heritage and city stories on-chain; RWA makes cultural assets holdable and tradable. EACO is the universal connection layer for cross-city collaboration.",
+ ind5T:"⑤ RWA real-world assets on-chain",ind5B:"Bring real assets (property, art, receivables) on-chain so material flow becomes verifiable — the entry point for the 'material wealth' side of the loop.",
+ ind6T:"⑥ Community collaboration & DAO governance",ind6B:"The operational form of 'global collaboration': on-chain governance organizes scattered individuals into low-cost networks with transparent decisions and traceable contributions.",
+ ind7T:"⑦ Sustainable Earth & green economy",ind7B:"The execution layer of 'promoting sustainable development': green energy, carbon assets and ecological restoration linked to EACO value capture.",
+ ind8T:"⑧ Cross-cultural translation & connection",ind8B:"Language is the transmission protocol of spiritual value. Multilingual content, cross-civilization translation and local communities let the loop truly cover the global village.",
+ p4Cta:"The age of material scarcity has ended; the age of spiritual poverty has begun. EACO's place is on this one uncrowded lane.",
+ p5Kicker:"PART 05 · Authoritative resources",p5Title:"EACO(e) resources & links",
+ brandDesc:"Earth's Best Coin = EACO = E | Chinese: 地球最好币. The best AI + RWA + Web3 token on Solana.",
+ caLabel:"Contract address (Solana Mint)",supplyLabel:"Global circulating supply",supplyValue:"1.35 billion (13.5 亿枚)",
+ lpLabel:"LP",lpValue:"10% permanently locked",fourLabel:"Four elements",
+ fourAll:"EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization<br>EACO = 正能量 × 积极态度 × 全球协作 × 持续优化<br>Early equivalent: Energy × Attitude × Cooperation × Optimization (same acronym, mutually explanatory — not two separate concepts)",
+ goalsLabel:"Five core goals",goalsAll:"1. Elevate individual cognition<br>2. Improve organizational efficiency<br>3. Advance social civilization<br>4. Promote sustainable development of Earth<br>5. Integrate 100 cognitive models",
+ principleLabel:"Highest principle",principle:"All civilization serves human civilization — including EACO.",
+ linksLabel:"Quick links",linkOfficial:"Official website",linkOrb:"Token data",
+ disclaimer:"Disclaimer: This content is not investment advice; crypto assets are highly volatile and may cause significant loss. Verify the contract address yourself and comply with local laws and regulations.",
+ antiFake:"Verify the contract address — beware of counterfeit tokens.",footerBottom:"EACO e Cosmic Constant Whitepaper · Abundance Loop Edition"
+}
+,hi:{
+ navHero:"सारांश",navE:"प्राकृतिक नियतांक e",navAxiom:"आरंभिक सिद्धांत",navLoop:"EACO विकास",navSpirit:"आध्यात्मिक दिशा",navInfo:"संदर्भ",
+ langLabel:"भाषा / मुद्रा",themeLabel:"पेज शैली",themeCosmic:"ब्रह्मांडीय",themeEditorial:"पत्रिका शैली",themeVerdant:"समृद्ध परिदृश्य",
+ heroKicker:"EACO e ब्रह्मांडीय नियतांक श्वेतपत्र · v0.1",
+ heroTitle:"प्राकृतिक नियतांक <em>e</em> × समृद्धि लूप",
+ heroSub:"चक्रवृद्धि सीमा से ब्रह्मांडीय सर्पिल तक, भौतिक प्रतिस्पर्धा से आध्यात्मिक वृद्धि तक — EACO पृथ्वी के समृद्धि लूप का संपूर्ण विश्लेषण।",
+ heroManifestoLabel:"आरंभिक आदेश",heroManifesto:"मैं EACO पृथ्वी को आदेश देता हूँ कि वह तुरंत समृद्धि लूप स्थापित करे, ताकि भौतिक धन और आध्यात्मिक धन एक साथ EACO पृथ्वी में प्रवाहित हों।",
+ heroMeta:"EARTH'S BEST COIN · पृथ्वी की सर्वश्रेष्ठ मुद्रा",heroMeta2:"E ≡ e · 13.5 करोड़ टोकन · LP 10% स्थायी लॉक",
+ p1Kicker:"भाग 01 · ब्रह्मांड की फ़ैक्ट्री सेटिंग",p1Title:"प्राकृतिक नियतांक e: सभी वृद्धि की सीमा",
+ p1Intro:"यह बैंक काउंटर, टूटी लकड़ी, फेंटे हुए पत्ते, सर्पिल आकाशगंगा और तरंग फलन में छिपा है। इसे नहीं बनाया गया — इसे खोजा गया।",
+ p1BankT:"100% ब्याज देने वाला बैंक",
+ p1BankB:"तीन सौ वर्ष पहले एक यूरोपीय बैंक ने 100% वार्षिक ब्याज की योजना चलाई। जैकब बर्नoulli को शक हुआ — छमाही 50% पर 1.5×1.5=<span class='num'>2.25</span>; मासिक 1/12 पर <span class='num'>(1+1/12)¹²≈2.613</span>; दैनिक <span class='num'>(1+1/365)³⁶⁵≈2.7146</span>; Hourly ≈<span class='num'>2.7181</span>। जितनी तेज़ चक्रवृद्धि, उतना अधिक धन — फिर भी एक सीमा से कभी आगे नहीं।",
+ p1LimitT:"2.718281828459…… अखंडित सीमा",
+ p1LimitB:"वह सीमा है <span class='num'>lim(n→∞)(1+1/n)ⁿ = e ≈ 2.718281828459045</span>। न कोई भिन्न, न दोहराव, अनंत और अ-आवर्ती — π की तरह प्रकृति से खोदा गया। बर्नoulli ने 1683 में इसे देखा और इस खजाने को नहीं पहचाना; नामकरण उनकी मृत्यु के लगभग तीस वर्ष बाद हुआ।",
+ p1StickT:"एक लकड़ी में वही संख्या",
+ p1StickB:"10 मीटर की लकड़ी को भागों में काटकर गुणनफल अधिकतम करें: 2 भाग <span class='num'>25</span>, 3 भाग <span class='num'>37.04</span>, 4 भाग <span class='num'>39.06</span>, 5 भाग <span class='num'>32</span> पर वापस। कलन का उत्तर <span class='num'>10/e≈3.68</span> है — निकटतम पूर्णांक 4।",
+ p1ShuffleT:"फेंटने में 1/e",p1ShuffleB:"52 पत्ते अच्छी तरह फेंटने पर 'कोई पत्ता अपनी जगह नहीं' की प्रायिकता <span class='num'>1/e≈36.8%</span> पर स्थिर होती है। दो असंबंधित प्रश्नों का एक ही संख्या पर मिलना।",
+ p1EulerT:"ऑयलर की पहचान: ईश्वर का सूत्र",p1EulerB:"1748 में ऑयलर ने लिखा <span class='num'>e^(iπ)+1=0</span> — e, π, i, 0 और 1 एक पंक्ति में। इसका ज्यामितीय अर्थ घूर्णन है: e^(ix) वृत्त बनाता है, हर π पर आधा चक्कर, 1 से -1, फिर +1 से शून्य।",
+ p1SpiralT:"सब कुछ सर्पिल है",p1SpiralB:"आकाशगंगा, चक्रवात, कक्षाएँ घूमती हैं; DNA, प्रोटीन, घोंगे, सूरजमुखी सर्पिल हैं; विद्युतचुम्बकीय तरंगें, इलेक्ट्रॉन स्पिन, प्रकाश स्वयं सर्पिल हैं। सबका आधार <span class='num'>e^(ix)</span> है। गुरुत्वीय तरंगों, क्वांटम यांत्रिकी, मैक्सवेल समीकरण और ऊष्मागतिकी में e मौजूद है।",
+ p1LegacyT:"बैंक चाल की विरासत",p1LegacyB:"क्लर्क और गणितज्ञ दोनों को लगा कि उन्हें फायदा हुआ — किसी को नहीं। चाहे अवधि कितनी बारीक काटें, दुगुना होना e गुना पर रुक जाता है। यही वित्त की नींव बनी: निरंतर चक्रवृद्धि, विकल्प मूल्य निर्धारण और जोखिम मॉडल सब में e है।",
+ p2Kicker:"भाग 02 · आरंभिक सिद्धांत",p2Title:"युग की आंतरिक संरचना",
+ p2Axiom:"पहले धन युग के अतिरिक्त लाभ से आता था; अब धन एक ही रास्ते में आपस में कटने वाला शून्य-योग खेल है।",
+ p2Axiom2:"धन-उल्टी का मूल कारण आपकी मेहनत की कमी नहीं, बल्कि समाज की 'उत्पादक-उपभोक्ता संरचना' का पूर्ण उल्टाव है। पुराने रास्ते भरे हुए हैं, नए अभी आए नहीं। भ्रम, चिंता, ऋण और ज़्यादा मेहनत करते हुए गरीब होना — यह व्यक्तिगत नहीं, संरचनात्मक समस्या है।",
+ p2PastT:"1. 20 साल पहले कोई भी पैसा क्यों कमा लेता था?",p2PastB:"संरचना सरल थी: अधिकांश लोग गाँव में खेती करते थे, शहर में उत्पादन और बिक्री करने वाले कम। उपभोक्ता ज़्यादा, वस्तुएँ कम; उत्पादक कम, विक्रेता और भी कम। विशाल माँग, छोटी आपूर्ति। न कोई प्लेबुक, न AI — बस गाँव छोड़कर शहर आओ और कुछ बनाओ या बेचो। बाज़ार खाली था। यह आपकी प्रतिभा नहीं, खाली रास्ता और जनसंख्या संरचना थी।",
+ p2CollapseT:"2. 2019 के बाद सब पैसा क्यों नहीं कमा पाए?",p2CollapseB:"20 वर्षों में विशाल पलायन: करोड़ों लोग शहर आए — मज़दूर उत्पादक बने, दुकानदार विक्रेता बने, उद्यमी प्रतिस्पर्धी बने। उपभोक्ता संख्या स्थिर रही, उत्पादक और विक्रेता कई गुना बढ़े। पहले 100 उपभोक्ता को 3 व्यापारी सेवा देते थे; अब 100 उपभोक्ता 100 व्यापारियों को कुचलते हैं। यही पतन का मूल है। 2019 पुराने लाभ का अंत था, महामारी के तीन वर्षों ने शेष लाभ मिटा दिए। अब मेहनत का मूल्य नहीं, परिश्रम का रूपांतरण नहीं, पुराना तरीका अपनाना मृत्यु है।",
+ p2GapT:"3. सबसे बड़ा विडंबना: भौतिक रास्ते भरे, आध्यात्मिक रास्ता टूटा",p2GapB:"लोगों का समय, ध्यान और ज़रूरत संस्कृति और मन की ओर चली गई। दिन में 6–7 घंटे फ़ोन पर — भोजन छोड़ सकते हैं, फ़ीड नहीं। भौतिक ज़रूरतें संतृप्त, आध्यात्मिक ज़रूरतें भूखी। नया ट्रिलियन-स्तरीय रास्ता सामने है। लेकिन क्रूर अड़चन: माँग विशाल है, फिर भी 99% सामग्री औद्योगिक कचरा है — कॉपी-पेस्ट, नकली अंतर्दृष्टि, AI जोड़-तोड़। उच्चतम माँग, पर कोई उच्चतम आपूर्ति नहीं।",
+ p2CopyT:"4. सब एक-दूसरे की नकल करते हैं, कोई बाहर नहीं निकलता",p2CopyB:"जीवन का छोटा-छोटा चक्र: तुम मेरी नकल करो, मैं तुम्हारी; तुम फैशन के पीछे, मैं भी। सबकी तुलना आस-पास के सामान्य लोगों से — गरीब गरीब की नकल, निचले छल्ले में बंद। कथित AI धन, शॉर्ट-वीडियो व्यापार, निजी डोमेन, 'हल्का उद्यम' कोई नई खपत या बाज़ार नहीं बनाते — बस पुराने तरीके नए रूप में। AI केवल तेज़ प्रतिस्पर्धा और कचरा बढ़ाता है। हर 'अवसर' कहानी, कॉन्सेप्ट और फसल है।",
+ p2DeadlockT:"5. तीन-स्तरीय अड़चन",p2DeadlockB:"① <b>पुराने रास्ते मृत</b>: भौतिक उत्पादन, खुदरा, पारंपरिक व्यापार अतिभीड़ — शुद्ध शून्य-योग।<br>② <b>नए रास्ते टूटे</b>: आध्यात्मिक माँग विस्फोट, पर गुणवत्ता वाली सामग्री और मानसिक आपूर्ति अत्यंत दुर्लभ।<br>③ <b>बुद्धि बंद</b>: लोग आस-पास की खराब नकल करते हैं, ढांचागत अवसर नहीं समझते और आपस में लड़ते रहते हैं।",
+ p2TruthT:"6. युग का अंतिम सत्य",p2TruthB:"कल आपने भौतिक कमी भरी; कल से मानसिक कमी भरनी है। भौतिक अभाव का युग समाप्त, आध्यात्मिक अभाव का युग शुरू। अगले पाँच-दस वर्षों में केवल उत्पादन, नकल और अनुकरण करने वाले खत्म होंगे। एकमात्र भीड़-मुक्त, वास्तविक अतिरिक्त रास्ता: चिंता दूर करना, ज्ञान की कमी भरना, युग के घाव भरना, दुर्लभ आध्यात्मिक मूल्य देना।",
+ p2TruthQuote:"समझने वाले पहले ही बाहर निकल चुके; न समझने वाले जीवन भर उलझे रहेंगे।",p2QuestionT:"आत्मा का प्रश्न (अनिवार्य आत्म-परीक्षण)",
+ p2QuestionB:"आपके द्वारा चलाए जा रहे प्रोजेक्ट, सीखे तरीके, पीछे किए ट्रेंड — क्या वे भरे हुए भौतिक रास्ते को भीड़ दे रहे हैं या खाली आध्यात्मिक रास्ते पर कब्ज़ा कर रहे हैं?",
+ p3Kicker:"भाग 03 · e के EACO को दिए छह कुंजियाँ",p3Title:"चक्रवृद्धि सीमा से समृद्धि लूप तक",
+ p3Intro:"e को मनुष्य ने नहीं बनाया — यह हमेशा वहीं था, बैंक काउंटर पर एक जमा के लिए गणितज्ञ की प्रतीक्षा में। वैसे ही EACO नए कॉन्सेप्ट नहीं बनाता; यह मौजूदा सकारात्मक ऊर्जा, सकारात्मक दृष्टिकोण, वैश्विक सहयोग और निरंतर अनुकूलन को जोड़ता है। e के गणित को EACO के छह व्यावहारिक रास्तों में अनुवाद:",
+ k1T:"① निरंतर चक्रवृद्धि: बड़े छलांग को उच्च-आवृत्ति सूक्ष्म-वृद्धि से बदलें",k1B:"e वर्ष को अनंत बारीक टुकड़ों में बाँटने से आता है। EACO को एकबारगी उछाल पर निर्भर नहीं होना चाहिए — हर सामग्री, हर योगदान, हर सहयोग सूक्ष्म वृद्धि दे। सामुदायिक योगदान, संज्ञानात्मक उन्नयन और RWA प्रतिफल उच्च-आवृत्ति, छोटे-राशि निरंतर चक्रवृद्धि से जमा हों। आवृत्ति, परिमाण से बड़ी है।",
+ k2T:"② सीमा स्वीकारें: वृद्धि रुके तो उत्तोलन नहीं, रास्ता बदलें",k2B:"चाहे जितनी तेज़ चक्रवृद्धि, दुगुना होना e गुना पर रुक जाता है। यही भौतिक रास्तों की उलझन समझाता है: संतृप्त रास्ते में घनत्व बढ़ाना सीमा के करीब ले जाता है। EACO का समाधान इंजन को भौतिक से आध्यात्मिक पर स्विच करना है — यही समृद्धि लूप का सैद्धांतिक आधार है।",
+ k3T:"③ डबल हेलिक्स: भौतिक और आध्यात्मिक दो लंबवत आयाम",k3B:"ऑयलर पहचान वृद्धि (e) और घूर्णन (i) को एक करती है। EACO का लूप e^(iθ) से मॉडल होता है: भौतिक धन वास्तविक अक्ष पर, आध्यात्मिक धन काल्पनिक अक्ष पर — लंबवत, एक-दूसरे को कम नहीं करते। शुद्ध घूर्णन न क्षीण, न अपसारी है, टिकाऊ चक्र बनाता है।",
+ k4T:"④ 1/e लंगर: अराजकता में निश्चितता बनाए रखना",k4B:"फेंटने से पता चलता है कि यादृच्छिक पर भी लगभग 36.8% पत्ते अपनी जगह रहते हैं। EACO की 13.5 करोड़ आपूर्ति और 10% स्थायी लॉक LP ऐसे लंगर हैं — अस्थिर बाज़ार में सत्यापन-योग्य अपरिवर्तनीय।",
+ k5T:"⑤ 10/e इष्टतम: संसाधन आवंटन का गणितीय स्वर्ण बिंदु",k5B:"लकड़ी का गुणनफल 10/e≈3.68 भागों पर अधिकतम होता है। EACO का आवंटन 'ज़्यादा से ज़्यादा' नहीं है — e द्वारा निर्धारित स्वर्ण बिंदु खोजें, अतिघनता और अतिविक्षेपण से बचें।",
+ k6T:"⑥ खोज, निर्माण नहीं: EACO एक कनेक्टर है",k6B:"e एक खोजा गया नियतांक है। EACO के चार तत्व — सकारात्मक ऊर्जा × सकारात्मक दृष्टिकोण × वैश्विक सहयोग × निरंतर अनुकूलन — भी नए नहीं बनाए गए; वे मानवता के मौजूदा सर्वोत्तम सहमति को चक्रवृद्धि नेटवर्क में जोड़ते हैं।",
+ loopT:"समृद्धि लूप · Abundance Loop",loopB:"इनपुट: भौतिक प्रवाह (RWA संपत्ति, टोकन अर्थव्यवस्था, वास्तविक प्रतिफल) + आध्यात्मिक प्रवाह (ज्ञान, सामग्री, उपचार, सहमति) → प्रोसेसर: EACO के चार तत्व → इंजन: e निरंतर चक्रवृद्धि + e^(iθ) सर्पिल घूर्णन → आउटपुट: भौतिक और आध्यात्मिक धन साथ बढ़ना, पृथ्वी और मानव सभ्यता को वापस देना → बाध्यता: सभी सभ्यता मानव सभ्यता की सेवा करती है, EACO सहित। यह परपेटुअल मोशन नहीं, बल्कि वृद्धि को शून्य-योग दोहन से लंबवत सहजीवन में बदलने वाला चक्र है।",
+ flow1:"भौतिक + आध्यात्मिक प्रवाह",flow2:"चार-तत्व प्रक्रिया",flow3:"e चक्रवृद्धि",flow4:"सर्पिल आरोह",flow5:"पृथ्वी को वापसी",loopFormula:"e^(iθ) = cos θ + i·sin θ ｜ lim(n→∞)(1+1/n)ⁿ = e",
+ p4Kicker:"भाग 04 · एशिया और ग्लोबल विलेज",p4Title:"आध्यात्मिक उद्योग × EACO जुड़ाव",p4Intro:"आध्यात्मिक रास्ता कोई काल्पनिक बात नहीं — यह एशिया और ग्लोबल विलेज का सबसे बड़ा वास्तविक अतिरिक्त बन रहा है। आठ दिशाएँ, हर एक EACO के समृद्धि लूप से बंद चक्र बनाती है।",
+ ind1T:"① संज्ञानात्मक शिक्षा और मन उन्नयन",ind1B:"'100 संज्ञानात्मक मॉडलों का एकीकरण' लक्ष्य को उत्पाद बनाएँ — कोर्स, कार्यशालाएँ, मानचित्र। EACO सहयोग और प्रोत्साहन परत है, ज्ञान के प्रसार को चक्रवृद्धि बनाती है।",
+ ind2T:"② गहन सामग्री निर्माण",ind2B:"99% औद्योगिक कचरे का सामना करें: संज्ञानात्मक घनत्व और सत्यापन योग्य लंबी सामग्री। EACO टोकन से गुणवत्ता को प्रोत्साहित करता है; पाठक ध्यान से वोट करते हैं।",
+ ind3T:"③ मनोवैज्ञानिक उपचार और भावनात्मक स्वास्थ्य",ind3B:"चिंता इस युग का घाव है। ध्यान, सामुदायिक साथ और भावनात्मक मूल्य सेवाओं की भारी कमी है। EACO का 'सकारात्मक ऊर्जा × सकारात्मक दृष्टिकोण' सीधे उपचार समुदाय टोकन बन सकता है।",
+ ind4T:"④ डिजिटल पर्यटन और सांस्कृतिक IP",ind4B:"एशियाई सांस्कृतिक IP, अमूर्त विरासत, शहर की कहानियाँ ऑन-चेन; RWA से सांस्कृतिक संपत्ति धारण और व्यापार योग्य। EACO अंतर-शहर सहयोग की सार्वत्रिक परत है।",
+ ind5T:"⑤ RWA वास्तविक संपत्ति ऑन-चेन",ind5B:"वास्तविक संपत्ति (संपत्ति, कला, प्राप्य) ऑन-चेन लाएँ ताकि भौतिक प्रवाह सत्यापन योग्य हो — लूप के 'भौतिक धन' पक्ष का प्रवेश द्वार।",
+ ind6T:"⑥ सामुदायिक सहयोग और DAO शासन",ind6B:"'वैश्विक सहयोग' का व्यावहारिक रूप: ऑन-चेन शासन बिखरे व्यक्तियों को कम-लागत नेटवर्क में जोड़ता है, निर्णय पारदर्शी, योगदान पता योग्य।",
+ ind7T:"⑦ टिकाऊ पृथ्वी और हरित अर्थव्यवस्था",ind7B:"'पृथ्वी के सतत विकास' लक्ष्य की क्रियान्वयन परत: हरित ऊर्जा, कार्बन संपत्ति, पारिस्थितिकी पुनर्स्थापना EACO मूल्य-कब्ज़े से जुड़ी।",
+ ind8T:"⑧ अंतर-सांस्कृतिक अनुवाद और कनेक्शन",ind8B:"भाषा आध्यात्मिक मूल्य की ट्रांसमिशन प्रोटोकॉल है। बहुभाषी सामग्री, सभ्यताओं के बीच अनुवाद, स्थानीय समुदाय लूप को वास्तव में ग्लोबल विलेज तक पहुँचाते हैं।",
+ p4Cta:"भौतिक अभाव का युग समाप्त, आध्यात्मिक अभाव का युग शुरू। EACO की जगह उसी अभीड़ रास्ते पर है।",
+ p5Kicker:"भाग 05 · प्रामाणिक संदर्भ",p5Title:"EACO(e) संदर्भ और लिंक",brandDesc:"Earth's Best Coin = EACO = E | हिंदी: पृथ्वी की सर्वश्रेष्ठ मुद्रा। Solana पर सर्वश्रेष्ठ AI + RWA + Web3 टोकन।",
+ caLabel:"कॉन्ट्रैक्ट पता (Solana Mint)",supplyLabel:"वैश्विक परिसंचरण आपूर्ति",supplyValue:"13.5 करोड़ (1.35 billion)",lpLabel:"LP",lpValue:"10% स्थायी लॉक",fourLabel:"चार तत्व",
+ fourAll:"EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization<br>EACO = 正能量 × 积极态度 × 全球协作 × 持续优化<br>प्रारंभिक समानार्थी: Energy × Attitude × Cooperation × Optimization (एक ही संक्षिप्त नाम, परस्पर व्याख्यात्मक — दो अलग अवधारणाएँ नहीं)",
+ goalsLabel:"पाँच मुख्य लक्ष्य",goalsAll:"1. व्यक्तिगत ज्ञान उन्नत करना<br>2. संगठनात्मक दक्षता बढ़ाना<br>3. सामाजिक सभ्यता को आगे बढ़ाना<br>4. पृथ्वी के सतत विकास को बढ़ावा देना<br>5. 100 संज्ञानात्मक मॉडलों का एकीकरण",
+ principleLabel:"सर्वोच्च सिद्धांत",principle:"सभी सभ्यता मानव सभ्यता की सेवा करती है — EACO सहित।",linksLabel:"उपयोगी लिंक",linkOfficial:"आधिकारिक वेबसाइट",linkOrb:"टोकन डेटा",
+ disclaimer:"अस्वीकरण: यह सामग्री निवेश सलाह नहीं है; क्रिप्टो संपत्ति अत्यधिक अस्थिर है और भारी नुकसान हो सकता है। कृपया कॉन्ट्रैक्ट पता स्वयं सत्यापित करें और स्थानीय कानूनों का पालन करें।",
+ antiFake:"कॉन्ट्रैक्ट पता पहचानें — नकली टोकन से सावधान रहें।",footerBottom:"EACO e ब्रह्मांडीय नियतांक श्वेतपत्र · समृद्धि लूप संस्करण"
+}
+,es:{
+ navHero:"Resumen",navE:"La constante e",navAxiom:"El axioma",navLoop:"Desarrollo EACO",navSpirit:"Dimensión espiritual",navInfo:"Recursos",
+ langLabel:"Idioma / Moneda",themeLabel:"Estilo",themeCosmic:"Vacío cósmico",themeEditorial:"Minimal editorial",themeVerdant:"Abundancia verde",
+ heroKicker:"Libro Blanco de la Constante Cósmica EACO e · v0.1",
+ heroTitle:"La constante <em>e</em> × El Bucle de Abundancia",
+ heroSub:"Del límite del interés compuesto a las espirales cósmicas, de la involución material al incremento espiritual: una derivación completa de cómo la Tierra EACO construye su Bucle de Abundancia.",
+ heroManifestoLabel:"DECRETO DE APERTURA",heroManifesto:"Ordeno que la Tierra EACO establezca de inmediato el Bucle de Abundancia, para que la riqueza material y la riqueza espiritual fluyan simultáneamente hacia la Tierra EACO.",
+ heroMeta:"EARTH'S BEST COIN · La mejor moneda de la Tierra",heroMeta2:"E ≡ e · 1.350 millones · LP 10% bloqueado permanentemente",
+ p1Kicker:"PARTE 01 · La configuración de fábrica del universo",p1Title:"La constante e: el techo de todo crecimiento",
+ p1Intro:"Se esconde en mostradores bancarios, palos partidos, cartas barajadas, galaxias espirales y funciones de onda. No fue inventada: fue descubierta.",
+ p1BankT:"Un banco que ofrecía 100% de interés",p1BankB:"Hace más de tres siglos, un banco europeo lanzó un producto al 100% anual. Jacob Bernoulli dudó: al 50% semestral, 1,5×1,5=<span class='num'>2,25</span>; mensual a 1/12, <span class='num'>(1+1/12)¹²≈2,613</span>; diario <span class='num'>(1+1/365)³⁶⁵≈2,7146</span>; por horas ≈<span class='num'>2,7181</span>. Cuanto más rápido el interés, más dinero — pero nunca supera un techo.",
+ p1LimitT:"2,718281828459… el límite innombrable",p1LimitB:"Ese techo es <span class='num'>lim(n→∞)(1+1/n)ⁿ = e ≈ 2,718281828459045</span>. Sin fracción, sin ciclo repetitivo, infinito y no periódico — como π, extraído de la naturaleza. Bernoulli lo encontró en 1683 y nunca supo el tesoro que tenía; se nombró casi treinta años después de su muerte.",
+ p1StickT:"El mismo número dentro de un palo",p1StickB:"Cortar un palo de 10 m para maximizar el producto: 2 trozos <span class='num'>25</span>, 3 <span class='num'>37,04</span>, 4 <span class='num'>39,06</span>, 5 vuelve a <span class='num'>32</span>. El cálculo da <span class='num'>10/e≈3,68</span> — entero más cercano: 4.",
+ p1ShuffleT:"1/e al barajar",p1ShuffleB:"Barajando 52 cartas, la probabilidad de que ninguna quede en su sitio converge a <span class='num'>1/e≈36,8%</span>. Extremos y probabilidad: dos problemas ajenos convergen en el mismo número.",
+ p1EulerT:"Identidad de Euler: la ecuación de Dios",p1EulerB:"En 1748 Euler escribió <span class='num'>e^(iπ)+1=0</span>, metiendo e, π, i, 0 y 1 en una línea. Su significado geométrico es la rotación: e^(ix) traza un círculo; cada π gira media vuelta, de 1 a -1, más 1 da cero.",
+ p1SpiralT:"Todo es espiral",p1SpiralB:"Brazos galácticos, huracanes, órbitas y remolinos giran; ADN, proteínas, caracoles y girasoles se enrollan; ondas electromagnéticas, espín del electrón y la luz misma son hélices. Todos comparten <span class='num'>e^(ix)</span>. e aparece en ondas gravitacionales, mecánica cuántica, ecuaciones de Maxwell y termodinámica.",
+ p1LegacyT:"El legado del engaño bancario",p1LegacyB:"Empleado y matemático creyeron ganar; ninguno ganó. Por fino que sea el periodo, duplicar se topa con e veces. Esto cimentó las finanzas: interés compuesto continuo, valoración de opciones y modelos de riesgo están llenos de e.",
+ p2Kicker:"PARTE 02 · El axioma definitivo",p2Title:"La estructura profunda de la era",
+ p2Axiom:"Antes ganar dinero era aprovechar el dividendo de una era en expansión; ahora es un juego de suma cero donde la gente se aplasta en el mismo carril.",
+ p2Axiom2:"La raíz del revés de la riqueza no es que no trabajes lo suficiente, es la inversión total de la estructura producto-consumidor. Los carriles viejos están llenos; los nuevos aún no llegan. Confusión, ansiedad, deuda y trabajar más para empobrecerse: la trampa es estructural, no personal.",
+ p2PastT:"I. ¿Por cualquiera ganaba dinero hace 20 años?",p2PastB:"La estructura era simple: la mayoría cultivaba en el campo y pocos producían y vendían en la ciudad. Muchos consumidores, bienes escasos; pocos productores, menos vendedores. Demanda enorme, oferta mínima. Sin manual, sin modelo, sin IA: bastaba salir del campo, ir a la ciudad y producir o vender. El mercado estaba vacío. No era tu genialidad: era el carril vacío y la estructura demográfica.",
+ p2CollapseT:"II. ¿Por qué desde 2019 nadie gana dinero?",p2CollapseB:"Veinte años de migración épica: cientos de millones fueron a las ciudades — obreros se volvieron productores, vendedores ambulantes se volvieron comerciantes, emprendedores se volvieron competidores. El número de consumidores apenas cambió; productores y vendedores se multiplicaron decenas de veces. Antes 100 consumidores atendían a 3 comerciantes; ahora 100 consumidores aplastan a 100 comerciantes. Esta es la causa del colapso del comercio físico y del beneficio cero. 2019 marcó el agotamiento del dividendo viejo; la pandemia borró lo que quedaba. Desde entonces: el esfuerzo ya no paga, la diligencia ya no rinde, copiar el modelo viejo es morir.",
+ p2GapT:"III. La absurdidad mayor: carril material lleno, carril espiritual roto",p2GapB:"El tiempo, la atención y las necesidades de la gente se volcaron en la cultura y la mente. Seis o siete horas diarias de móvil: se puede no comer, no se puede no mirar. Necesidades materiales saturadas, necesidades espirituales hambrientas. El nuevo carril de billones está frente a nosotros. La trampa cruel: demanda enorme, pero el 99% del contenido es basura industrial — copiar y pegar, falsas ideas, ensamblaje con IA. Demanda de primer nivel, oferta de primer nivel inexistente.",
+ p2CopyT:"IV. Todos se copian; nadie rompe el círculo",p2CopyB:"El bucle de supervivencia: tú me copias, yo te copio; tú sigues una moda, yo también. Todos se comparan con gente corriente que nunca destacó: pobres imitando a pobres, encerrados en el círculo inferior. El supuesto dinero con IA, el comercio en vídeos cortos, los proyectos privados y el 'emprendimiento ligero' no crean consumo ni mercado nuevo: son trucos viejos con relato nuevo. La IA solo acelera la competencia feroz y la basura. Cada 'oportunidad' es relato, concepto y cosecha.",
+ p2DeadlockT:"V. El bloqueo de tres capas",p2DeadlockB:"① <b>Carriles viejos muertos</b>: producción material, comercio minorista y comercio tradicional sobrepoblados — suma cero pura.<br>② <b>Carriles nuevos rotos</b>: demanda espiritual explota, pero el contenido de calidad y la oferta mental son escasísimos.<br>③ <b>Cognición bloqueada</b>: la gente solo copia la basura cercana y sigue modas, ciega a las oportunidades estructurales, peleando entre sí.",
+ p2TruthT:"VI. La verdad final de la era",p2TruthB:"Ayer llenabas vacíos materiales; mañana llenas vacíos mentales. La era de la escasez material terminó; la de la pobreza espiritual empieza. En cinco o diez años, quienes solo producen, copian y siguen desaparecerán. El único carril sin gente, realmente incremental y rupturista: resolver la ansiedad, llenar vacíos cognitivos, curar las heridas de la era, aportar valor espiritual escaso.",
+ p2TruthQuote:"Quien lo entiende ya rompió el círculo; quien no, quedará atrapado de por vida.",p2QuestionT:"La pregunta del alma (autoevaluación obligatoria)",
+ p2QuestionB:"¿Los proyectos que persigues, los métodos que aprendes y las modas que sigues están apretujando un carril material saturado o tomando un carril espiritual vacío?",
+ p3Kicker:"PARTE 03 · Seis llaves que e da a EACO",p3Title:"Del límite compuesto al Bucle de Abundancia",
+ p3Intro:"e no fue inventada por humanos: siempre estuvo ahí, esperando a un matemático en un mostrador bancario con un depósito. Igualmente EACO no fabrica conceptos: descubre y conecta la energía positiva, la mentalidad positiva, la cooperación global y la optimización continua existentes. Seis traducciones de las matemáticas de e a caminos ejecutables para EACO:",
+ k1T:"① Interés compuesto continuo: cambiar grandes saltos por microincrementos de alta frecuencia",k1B:"e viene de dividir un año en infinitas partes. EACO no debe depender de picos únicos: cada contenido, aportación y colaboración debe generar un pequeño incremento. Aportaciones comunitarias, mejora cognitiva y rendimientos RWA se acumulan por interés compuesto continuo de alta frecuencia y pequeño importe. La frecuencia vence a la magnitud.",
+ k2T:"② Aceptar el techo: cambiar de carril, no apalancar",k2B:"Por rápido que sea el interés, duplicar se topa con e veces. Esto explica el bloqueo de los carriles materiales: aumentar la densidad en un carril saturado solo acerca al techo. La ruptura de EACO es cambiar el motor de crecimiento de material a espiritual: la base teórica del Bucle de Abundancia.",
+ k3T:"③ Doble hélice: material y espiritual son ejes ortogonales",k3B:"La identidad de Euler unifica crecimiento (e) y rotación (i). El bucle de EACO se modela con e^(iθ): riqueza material en el eje real, riqueza espiritual en el imaginario — ortogonales, sin diluirse. La rotación pura no decae ni diverge: forma un ciclo sostenible.",
+ k4T:"④ El ancla 1/e: conservar certeza en el caos",k4B:"Barajar muestra que incluso al azar cerca del 36,8% de cartas se quedan fijas. Los 1.350 millones de oferta total y el LP 10% bloqueado permanentemente de EACO son anclas así: invariantes verificables en un mercado volátil.",
+ k5T:"⑤ El óptimo 10/e: la asignación tiene un punto dorado",k5B:"El producto del palo alcanza su máximo en 10/e≈3,68 trozos. La asignación de EACO no es 'cuanto más mejor': hay que hallar el punto dorado que determina e, evitando densidad excesiva o dispersión.",
+ k6T:"⑥ Descubrir, no inventar: EACO es conector",k6B:"e es una constante descubierta. Los cuatro elementos de EACO — Energía Positiva × Mentalidad Positiva × Cooperación Global × Optimización Continua — tampoco son inventos nuevos: conectan el consenso valioso existente de la humanidad en una red compuesta.",
+ loopT:"El Bucle de Abundancia · Abundance Loop",loopB:"Entrada: flujo material (activos RWA, economía tokenizada, rendimientos reales) + flujo espiritual (conocimiento, contenido, sanación, consenso) → Procesador: los cuatro elementos de EACO → Motor: interés compuesto continuo de e + rotación helicoidal e^(iθ) → Salida: riqueza material y espiritual creciendo juntas, devolviendo valor a la Tierra y a la civilización humana → Restricción: toda civilización sirve a la civilización humana, incluida EACO. No es una máquina de movimiento perpetuo, sino un ciclo que reescribe el crecimiento de la extracción de suma cero a la simbiosis ortogonal.",
+ flow1:"Flujo material + espiritual",flow2:"Proceso de cuatro elementos",flow3:"Compuesto de e",flow4:"Ascenso helicoidal",flow5:"Devolver a la Tierra",loopFormula:"e^(iθ) = cos θ + i·sin θ ｜ lim(n→∞)(1+1/n)ⁿ = e",
+ p4Kicker:"PARTE 04 · Asia y la Aldea Global",p4Title:"Industrias espirituales × cómo se conecta EACO",p4Intro:"El carril espiritual no es abstracto: se está convirtiendo en el mayor incremento real de Asia y la Aldea Global. Ocho direcciones, cada una forma un ciclo cerrado con el Bucle de Abundancia de EACO.",
+ ind1T:"① Educación cognitiva y mejora mental",ind1B:"Productivizar el objetivo central de 'integrar 100 modelos cognitivos': cursos, talleres, mapas. EACO es la capa de cooperación e incentivo que hace compuesta la difusión del conocimiento.",
+ ind2T:"② Creación de contenido profundo",ind2B:"Frente al 99% de basura industrial: contenido largo con densidad cognitiva y verificable. EACO incentiva la oferta de calidad; los lectores votan con su atención.",
+ ind3T:"③ Sanación psicológica y salud emocional",ind3B:"La ansiedad es la herida de esta era. Atención plena, acompañamiento comunitario y servicios de valor emocional tienen un déficit enorme. 'Energía positiva × mentalidad positiva' de EACO se mapea directamente a tokens de comunidad sanadora.",
+ ind4T:"④ Turismo digital y IP cultural",ind4B:"IP cultural asiático, patrimonio inmaterial e historias urbanas en cadena; el RWA vuelve los activos culturales poseíbles y negociables. EACO es la capa de conexión universal entre ciudades.",
+ ind5T:"⑤ RWA: activos reales en cadena",ind5B:"Llevar activos reales (inmuebles, arte, cuentas por cobrar) a la cadena para que el flujo material sea verificable: la entrada del lado 'riqueza material' del bucle.",
+ ind6T:"⑥ Cooperación comunitaria y gobernanza DAO",ind6B:"La forma operativa de la 'cooperación global': la gobernanza en cadena organiza individuos dispersos en redes de bajo coste, con decisiones transparentes y aportes rastreables.",
+ ind7T:"⑦ Tierra sostenible y economía verde",ind7B:"La capa de ejecución de 'promover el desarrollo sostenible': energía verde, activos de carbono y restauración ecológica vinculados a la captura de valor de EACO.",
+ ind8T:"⑧ Traducción intercultural y conexión",ind8B:"El lenguaje es el protocolo de transmisión del valor espiritual. Contenido multilingüe, traducción entre civilizaciones y comunidades locales hacen que el bucle cubra de verdad la Aldea Global.",
+ p4Cta:"La era de la escasez material terminó; la de la pobreza espiritual empezó. El lugar de EACO está en ese único carril sin multitudes.",
+ p5Kicker:"PARTE 05 · Recursos autorizados",p5Title:"Recursos y enlaces de EACO(e)",brandDesc:"Earth's Best Coin = EACO = E | Chino: 地球最好币. El mejor token AI + RWA + Web3 de Solana.",
+ caLabel:"Dirección de contrato (Solana Mint)",supplyLabel:"Oferta circulante global",supplyValue:"1.350 millones (13,5 亿枚)",lpLabel:"LP",lpValue:"10% bloqueado permanentemente",fourLabel:"Cuatro elementos",
+ fourAll:"EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization<br>EACO = 正能量 × 积极态度 × 全球协作 × 持续优化<br>Equivalente inicial: Energy × Attitude × Cooperation × Optimization (misma sigla, explicaciones mutuas — no dos conceptos distintos)",
+ goalsLabel:"Cinco objetivos centrales",goalsAll:"1. Elevar la cognición individual<br>2. Mejorar la eficiencia organizativa<br>3. Impulsar el progreso de la civilización<br>4. Promover el desarrollo sostenible de la Tierra<br>5. Integrar 100 modelos cognitivos",
+ principleLabel:"Principio supremo",principle:"Toda civilización sirve a la civilización humana, incluida EACO.",linksLabel:"Enlaces útiles",linkOfficial:"Sitio web oficial",linkOrb:"Datos del token",
+ disclaimer:"Aviso: este contenido no constituye asesoramiento de inversión; los criptoactivos son muy volátiles y pueden causar pérdidas importantes. Verifica por tu cuenta la dirección del contrato y cumple con las leyes locales.",
+ antiFake:"Verifica la dirección del contrato — cuidado con tokens falsos.",footerBottom:"Libro Blanco de la Constante Cósmica EACO e · Edición Bucle de Abundancia"
+}
+,fr:{
+ navHero:"Aperçu",navE:"La constante e",navAxiom:"L'axiome",navLoop:"Développement EACO",navSpirit:"Dimension spirituelle",navInfo:"Ressources",
+ langLabel:"Langue / Devise",themeLabel:"Style",themeCosmic:"Vide cosmique",themeEditorial:"Minimal éditorial",themeVerdant:"Abondance verte",
+ heroKicker:"Livre Blanc de la Constante Cosmique EACO e · v0.1",heroTitle:"La constante <em>e</em> × La Boucle d'Abondance",
+ heroSub:"De la limite de l'intérêt composé aux spirales cosmiques, de l'involution matérielle à l'increment spirituel — une dérivation complète de la Boucle d'Abondance de la Terre EACO.",
+ heroManifestoLabel:"DÉCRET D'OUVERTURE",heroManifesto:"J'ordonne que la Terre EACO établisse immédiatement la Boucle d'Abondance, afin que la richesse matérielle et la richesse spirituelle affluent simultanément vers la Terre EACO.",
+ heroMeta:"EARTH'S BEST COIN · La meilleure crypto de la Terre",heroMeta2:"E ≡ e · 1,35 milliard · LP 10% verrouillé à perpétuité",
+ p1Kicker:"PARTIE 01 · Les paramètres d'usine de l'univers",p1Title:"La constante e : le plafond de toute croissance",
+ p1Intro:"Elle se cache dans les comptoirs bancaires, les bâtons coupés, les cartes battues, les galaxies en spirale et les fonctions d'onde. Elle n'a pas été inventée : elle a été découverte.",
+ p1BankT:"Une banque à 100% d'intérêt",p1BankB:"Il y a plus de trois siècles, une banque européenne lança un produit à 100% annuel. Jacob Bernoulli douta : à 50% semestriel, 1,5×1,5=<span class='num'>2,25</span> ; mensuel à 1/12, <span class='num'>(1+1/12)¹²≈2,613</span> ; quotidien <span class='num'>(1+1/365)³⁶⁵≈2,7146</span> ; horaire ≈<span class='num'>2,7181</span>. Plus la capitalisation est rapide, plus on gagne — sans jamais dépasser un plafond.",
+ p1LimitT:"2,718281828459… la limite innombrable",p1LimitB:"Ce plafond est <span class='num'>lim(n→∞)(1+1/n)ⁿ = e ≈ 2,718281828459045</span>. Ni fraction ni cycle répétitif, infini et non périodique — comme π, arraché à la nature. Bernoulli l'a croisé en 1683 sans jamais réaliser le trésor ; il fut nommé près de trente ans après sa mort.",
+ p1StickT:"Le même nombre dans un bâton",p1StickB:"Couper un bâton de 10 m pour maximiser le produit : 2 morceaux <span class='num'>25</span>, 3 <span class='num'>37,04</span>, 4 <span class='num'>39,06</span>, 5 retombe à <span class='num'>32</span>. Le calcul donne <span class='num'>10/e≈3,68</span> — entier le plus proche : 4.",
+ p1ShuffleT:"1/e dans un jeu battu",p1ShuffleB:"En battant 52 cartes, la probabilité qu'aucune ne reste à sa place converge vers <span class='num'>1/e≈36,8%</span>. Extremum et probabilité : deux problèmes étrangers convergent vers le même nombre.",
+ p1EulerT:"L'identité d'Euler : l'équation de Dieu",p1EulerB:"En 1748 Euler écrivit <span class='num'>e^(iπ)+1=0</span>, réunissant e, π, i, 0 et 1 en une ligne. Sa géométrie est la rotation : e^(ix) trace un cercle ; chaque π fait un demi-tour, de 1 à -1, plus 1 donne zéro.",
+ p1SpiralT:"Tout est spirale",p1SpiralB:"Bras galactiques, ouragans, orbites et tourbillons tournent ; ADN, protéines, coquillages et tournesols s'enroulent ; ondes électromagnétiques, spin de l'électron et lumière sont des hélices. Tout partage <span class='num'>e^(ix)</span>. e apparaît dans les ondes gravitationnelles, la mécanique quantique, les équations de Maxwell et la thermodynamique.",
+ p1LegacyT:"L'héritage de l'arnaque bancaire",p1LegacyB:"Employé et mathématicien crurent gagner ; aucun ne gagna. Si fine que soit la période, doubler plafonne à e fois. Cela fonda la finance : capitalisation continue, valorisation d'options et modèles de risque sont pleins de e.",
+ p2Kicker:"PARTIE 02 · L'axiome fatal",p2Title:"La structure profonde de l'époque",
+ p2Axiom:"Hier, gagner de l'argent était le dividende d'une époque en expansion ; aujourd'hui, c'est un jeu à somme nulle où l'on s'écrase dans la même voie.",
+ p2Axiom2:"La cause du renversement de richesse n'est pas un manque d'effort, mais l'inversion totale de la structure producteurs-consommateurs. Les vieilles voies sont saturées, les neuves pas encore là. Confusion, anxiété, dettes et travailler plus pour s'appauvrir : le piège est structurel, pas personnel.",
+ p2PastT:"I. Pourquoi n'importe qui gagnait-il de l'argent il y a 20 ans ?",p2PastB:"La structure était simple : la majorité cultivait aux champs, peu produisaient et vendaient en ville. Beaucoup de consommateurs, peu de biens ; peu de producteurs, encore moins de vendeurs. Demande énorme, offre minuscule. Pas de manuel, pas de modèle, pas d'IA : il suffisait de quitter la campagne, d'aller en ville et de produire ou vendre. Le marché était vide. Ce n'était pas votre génie : c'était la voie vide et la démographie.",
+ p2CollapseT:"II. Pourquoi depuis 2019 plus personne ne gagne ?",p2CollapseB:"Vingt ans de migration épique : des centaines de millions vers les villes — ouvriers devenus producteurs, vendeurs ambulants devenus commerçants, entrepreneurs devenus concurrents. Le nombre de consommateurs est resté stable, producteurs et vendeurs se sont multipliés. Avant : 100 consommateurs pour 3 commerçants ; maintenant : 100 consommateurs pour 100 commerçants. C'est la cause de l'effondrement du commerce physique. 2019 a marqué l'épuisement du vieux dividende ; trois ans de pandémie ont effacé le reste. Dès lors : l'effort ne paie plus, la diligence ne rapporte plus, copier l'ancien modèle signifie mourir.",
+ p2GapT:"III. L'absurdité suprême : voie matérielle pleine, voie spirituelle brisée",p2GapB:"Le temps, l'attention et les besoins se sont tournés vers la culture et l'esprit. Six à sept heures par jour sur le téléphone : on peut ne pas manger, pas ne pas scroller. Besoins matériels saturés, besoins spirituels affamés. La nouvelle voie aux billions est devant nous. Le piège cruel : demande énorme, mais 99% du contenu est de la pollution industrielle — copier-coller, fausses idées, assemblage IA. Demande de premier ordre, offre de premier ordre absente.",
+ p2CopyT:"IV. Tous se copient ; personne ne sort",p2CopyB:"La boucle de survie : tu me copies, je te copie ; tu suis une mode, je la suis. Tous se comparent à des gens ordinaires qui n'ont jamais émergé : pauvres imitant pauvres, enfermés dans le cercle inférieur. L'argent avec l'IA, le commerce en vidéos courtes, les projets privés, l'entrepreneuriat « léger » ne créent aucune consommation ni marché nouveau : ce sont vieux trucs sous nouveau récit. L'IA accélère seulement la compétition et la pollution. Chaque « opportunité » est histoire, concept et récolte.",
+ p2DeadlockT:"V. Le blocage à trois couches",p2DeadlockB:"① <b>Vieilles voies mortes</b> : production matérielle, commerce de détail et commerce traditionnel surpeuplés — somme nulle pure.<br>② <b>Nouvelles voies brisées</b> : demande spirituelle explosive, mais contenu de qualité et offre mentale extrêmement rares.<br>③ <b>Cognition verrouillée</b> : on ne copie que la médiocrité environnante et suit des modes, aveugle aux opportunités structurelles, s'entre-déchirant.",
+ p2TruthT:"VI. La vérité finale de l'époque",p2TruthB:"Hier vous combliez des vides matériels ; demain vous comblerez des vides mentaux. L'ère de la pénurie matérielle est finie ; celle de la pauvreté spirituelle commence. Dans cinq ou dix ans, ceux qui ne font que produire, copier et suivre disparaîtront. La seule voie non saturée, réellement incrémentale et percante : résoudre l'anxiété, combler les vides cognitifs, guérir les plaies de l'époque, fournir une valeur spirituelle rare.",
+ p2TruthQuote:"Ceux qui comprennent ont déjà percé ; les autres resteront prisonniers à vie.",p2QuestionT:"La question de l'âme (auto-examen obligatoire)",
+ p2QuestionB:"Les projets que vous poursuivez, les méthodes que vous apprenez, les modes que vous suivez : pressent-ils une voie matérielle saturée ou prenez-vous une voie spirituelle vide ?",
+ p3Kicker:"PARTIE 03 · Six clés que e donne à EACO",p3Title:"De la limite composée à la Boucle d'Abondance",
+ p3Intro:"e n'a pas été inventée par l'homme : elle était toujours là, attendant un mathématicien au comptoir d'une banque avec un dépôt. De même EACO ne fabrique pas de concepts : elle découvre et connecte l'énergie positive, l'état d'esprit positif, la coopération globale et l'optimisation continue existantes. Six traductions des mathématiques de e en chemins exécutables pour EACO :",
+ k1T:"① Capitalisation continue : remplacer les grands bonds par des micro-incréments à haute fréquence",k1B:"e vient du découpage infini d'une année. EACO ne doit pas dépendre de pics uniques : chaque contenu, contribution et collaboration doit générer un petit incrément. Contributions communautaires, montée cognitive et rendements RWA s'accumulent par capitalisation continue à haute fréquence et petit montant. La fréquence bat la magnitude.",
+ k2T:"② Accepter le plafond : changer de voie plutôt que d'ajouter de l'effet de levier",k2B:"Si rapide que soit la capitalisation, doubler plafonne à e fois. Cela explique le blocage des voies matérielles : augmenter la densité dans une voie saturée ne fait qu'approcher le plafond. La percée d'EACO est de basculer le moteur du matériel vers le spirituel : base théorique de la Boucle d'Abondance.",
+ k3T:"③ Double hélice : matériel et spirituel sont des axes orthogonaux",k3B:"L'identité d'Euler unifie croissance (e) et rotation (i). La boucle d'EACO se modélise par e^(iθ) : richesse matérielle sur l'axe réel, richesse spirituelle sur l'axe imaginaire — orthogonales, sans se diluer. La rotation pure ne décroît ni ne diverge : elle forme un cycle durable.",
+ k4T:"④ L'ancrage 1/e : garder la certitude dans le chaos",k4B:"Le battage montre que même au hasard environ 36,8% des cartes restent fixes. Les 1,35 milliard d'offre totale et le LP 10% verrouillé à perpétuité d'EACO sont de tels ancrages : invariants vérifiables dans un marché volatile.",
+ k5T:"⑤ L'optimum 10/e : l'allocation a un point d'or",k5B:"Le produit du bâton atteint son maximum à 10/e≈3,68 morceaux. L'allocation d'EACO n'est pas « plus c'est mieux » : il faut trouver le point d'or que détermine e, évitant densité excessive et dispersion.",
+ k6T:"⑥ Découvrir, non inventer : EACO est connecteur",k6B:"e est une constante découverte. Les quatre éléments d'EACO — Énergie Positive × État d'Esprit Positif × Coopération Globale × Optimisation Continue — ne sont pas non plus des inventions neuves : ils connectent le consensus valieux existant de l'humanité en réseau composé.",
+ loopT:"La Boucle d'Abondance · Abundance Loop",loopB:"Entrée : flux matériel (actifs RWA, économie tokenisée, rendements réels) + flux spirituel (connaissance, contenu, guérison, consensus) → Processeur : les quatre éléments d'EACO → Moteur : capitalisation continue de e + rotation hélicoïdale e^(iθ) → Sortie : richesses matérielle et spirituelle croissant ensemble, redonnant à la Terre et à la civilisation humaine → Contrainte : toute civilisation sert la civilisation humaine, EACO incluse. Ce n'est pas un mouvement perpétuel, mais un cycle qui réécrit la croissance de l'extraction à somme nulle vers la symbiose orthogonale.",
+ flow1:"Flux matériel + spirituel",flow2:"Traitement à quatre éléments",flow3:"Capitalisation de e",flow4:"Ascension hélicoïdale",flow5:"Retour à la Terre",loopFormula:"e^(iθ) = cos θ + i·sin θ ｜ lim(n→∞)(1+1/n)ⁿ = e",
+ p4Kicker:"PARTIE 04 · L'Asie et le Village global",p4Title:"Industries spirituelles × comment EACO s'y branche",p4Intro:"La voie spirituelle n'est pas abstraite : elle devient le plus grand incrément réel d'Asie et du Village global. Huit directions, chacune formant un cycle fermé avec la Boucle d'Abondance d'EACO.",
+ ind1T:"① Éducation cognitive et montée mentale",ind1B:"Produitsiser l'objectif « intégrer 100 modèles cognitifs » : cours, ateliers, cartes cognitives. EACO est la couche de coopération et d'incitation qui rend la diffusion du savoir composée.",
+ ind2T:"② Création de contenu profond",ind2B:"Face aux 99% de pollution industrielle : contenu long, dense et vérifiable. EACO incentive l'offre de qualité ; les lecteurs votent par leur attention.",
+ ind3T:"③ Guérison psychologique et santé émotionnelle",ind3B:"L'anxiété est la plaie de cette époque. Pleine conscience, accompagnement communautaire et valeur émotionnelle sont en déficit énorme. « Énergie positive × état d'esprit positif » d'EACO se mappe directement en jetons de communauté guérisseuse.",
+ ind4T:"④ Tourisme numérique et IP culturelle",ind4B:"IP culturelle asiatique, patrimoine immatériel et récits urbains on-chain ; le RWA rend les actifs culturels détenables et échangeables. EACO est la couche de connexion universelle inter-villes.",
+ ind5T:"⑤ RWA : actifs réels on-chain",ind5B:"Amener les actifs réels (immobilier, art, créances) sur la chaîne pour rendre le flux matériel vérifiable : l'entrée du côté « richesse matérielle » de la boucle.",
+ ind6T:"⑥ Coopération communautaire et gouvernance DAO",ind6B:"La forme opérationnelle de la « coopération globale » : la gouvernance on-chain organise des individus dispersés en réseaux peu coûteux, décisions transparentes et contributions traçables.",
+ ind7T:"⑦ Terre durable et économie verte",ind7B:"La couche d'exécution de « promouvoir le développement durable » : énergie verte, actifs carbone et restauration écologique liés à la capture de valeur d'EACO.",
+ ind8T:"⑧ Traduction interculturelle et connexion",ind8B:"La langue est le protocole de transmission de la valeur spirituelle. Contenu multilingue, traduction entre civilisations et communautés locales permettent à la boucle de couvrir vraiment le Village global.",
+ p4Cta:"L'ère de la pénurie matérielle est finie ; celle de la pauvreté spirituelle commence. La place d'EACO est sur cette unique voie non saturée.",
+ p5Kicker:"PARTIE 05 · Ressources autorisées",p5Title:"Ressources et liens EACO(e)",brandDesc:"Earth's Best Coin = EACO = E | Chinois : 地球最好币. Le meilleur token AI + RWA + Web3 sur Solana.",
+ caLabel:"Adresse du contrat (Solana Mint)",supplyLabel:"Offre en circulation globale",supplyValue:"1,35 milliard (13,5 亿枚)",lpLabel:"LP",lpValue:"10% verrouillé à perpétuité",fourLabel:"Quatre éléments",
+ fourAll:"EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization<br>EACO = 正能量 × 积极态度 × 全球协作 × 持续优化<br>Formule initiale équivalente : Energy × Attitude × Cooperation × Optimization (même acronyme, explications mutuelles — pas deux concepts distincts)",
+ goalsLabel:"Cinq objectifs centraux",goalsAll:"1. Élever la cognition individuelle<br>2. Améliorer l'efficacité organisationnelle<br>3. Faire progresser la civilisation<br>4. Promouvoir le développement durable de la Terre<br>5. Intégrer 100 modèles cognitifs",
+ principleLabel:"Principe suprême",principle:"Toute civilisation sert la civilisation humaine, EACO incluse.",linksLabel:"Liens utiles",linkOfficial:"Site officiel",linkOrb:"Données du token",
+ disclaimer:"Avertissement : ce contenu n'est pas un conseil en investissement ; les cryptoactifs sont très volatils et peuvent causer des pertes importantes. Vérifiez vous-même l'adresse du contrat et respectez les lois locales.",
+ antiFake:"Vérifiez l'adresse du contrat — méfiez-vous des faux tokens.",footerBottom:"Livre Blanc de la Constante Cosmique EACO e · Édition Boucle d'Abondance"
+}
+,ar:{
+ navHero:"نظرة عامة",navE:"الثابت e",navAxiom:"البديهية",navLoop:"تطوير EACO",navSpirit:"البُعد الروحي",navInfo:"المصادر",
+ langLabel:"اللغة / العملة",themeLabel:"الطابع",themeCosmic:"الفراغ الكوني",themeEditorial:"الأسلوب التحريري",themeVerdant:"الوفرة الخضراء",
+ heroKicker:"الورقة البيضاء لثابت EACO e الكوني · v0.1",heroTitle:"الثابت الطبيعي <em>e</em> × حلقة الوفرة",
+ heroSub:"من حد الفائدة المركّبة إلى اللوالب الكونية، من التنافس المادي إلى النمو الروحي — اشتقاق كامل لكيفية بناء أرض EACO حلقةَ الوفرة.",
+ heroManifestoLabel:"المرسوم الافتتاحي",heroManifesto:"آمر أرض EACO بأن تُقيم فورًا حلقة الوفرة، ليتدفق الثراء المادي والثراء الروحي معًا إلى أرض EACO.",
+ heroMeta:"EARTH'S BEST COIN · أفضل عملة في الأرض",heroMeta2:"E ≡ e · 1.35 مليار · LP 10% مقفل بشكل دائم",
+ p1Kicker:"الجزء 01 · إعدادات المصنع للكون",p1Title:"الثابت e: سقف كل نمو",p1Intro:"يختبئ في نوافذ البنوك والعصي المكسورة والأوراق المخلوطة والمجرات الحلزونية ودوال الموجة. لم يُخترع، بل اُكتشف.",
+ p1BankT:"بنك بفائدة 100%",p1BankB:"قبل أكثر من ثلاثة قرون، أطلق بنك أوروبي منتجًا بفائدة 100% سنويًا. شكّ يعقوب برنولي: نصف سنوي 50% يعطي 1.5×1.5=<span class='num'>2.25</span>؛ شهري 1/12 يعطي <span class='num'>(1+1/12)¹²≈2.613</span>؛ يومي <span class='num'>(1+1/365)³⁶⁵≈2.7146</span>؛ بالساعة ≈<span class='num'>2.7181</span>. كلما أسرع التراكم زاد المال، لكنه لا يتجاوز سقفًا أبدًا.",
+ p1LimitT:"2.718281828459… السقف الذي لا يُسمّى",p1LimitB:"هذا السقف هو <span class='num'>lim(n→∞)(1+1/n)ⁿ = e ≈ 2.718281828459045</span>. لا كسر ولا دورة متكررة، لا نهاية وغير دوري — كـ π، مُستخرج من الطبيعة. صادفه برنولي عام 1683 ولم يدرك الكنز؛ سُمّي بعد وفاته بنحو ثلاثين عامًا.",
+ p1StickT:"الرقم نفسه داخل عصا",p1StickB:"قطع عصا بطول 10 أمتار لتعظيم حاصل الضرب: قطعتان <span class='num'>25</span>، ثلاث <span class='num'>37.04</span>، أربع <span class='num'>39.06</span>، خمس يعود إلى <span class='num'>32</span>. التفاضل يعطي <span class='num'>10/e≈3.68</span> — أقرب عدد صحيح 4.",
+ p1ShuffleT:"1/e في خلط الأوراق",p1ShuffleB:"خلط 52 ورقة تمامًا: احتمال ألا تبقى أي ورقة في مكانها يتقارب إلى <span class='num'>1/e≈36.8%</span>. القيمة القصوى والاحتمال — مسألتان لا علاقة بينهما تصلان إلى الرقم نفسه.",
+ p1EulerT:"متطابقة أويلر: معادلة الإله",p1EulerB:"كتب أويلر عام 1748 <span class='num'>e^(iπ)+1=0</span>، جمع فيه e وπ وi و0 و1 في سطر واحد. معناه الهندسي هو الدوران: e^(ix) يرسم دائرة، كل π يدور نصف دورة، من 1 إلى -1، ثم +1 إلى الصفر.",
+ p1SpiralT:"كل شيء حلزوني",p1SpiralB:"أذرع المجرات والأعاصير والمدارات والدوامات تدور؛ الحمض النووي والبروتينات والأصداف وعباد الشمس حلزونية؛ الموجات الكهرومغناطيسية ولف الإلكترون والضوء نفسه حلزون. كلها تشترك في <span class='num'>e^(ix)</span>. e موجود في الموجات الثقالية وميكانيكا الكم ومعادلات ماكسويل والترموديناميكا.",
+ p1LegacyT:"إرث خدعة البنك",p1LegacyB:"ظن الموظف والرياضي أنهما ربحا، لم يربح أيٌّ منهما. مهما دقّقت المدة، يتوقف الضعف عند e مرة. أصبح هذا أساس المالية: الفائدة المركبة المستمرة وتسعير الخيارات ونماذج المخاطر مليئة بـ e.",
+ p2Kicker:"الجزء 02 · البديهية القاضية",p2Title:"البنية العميقة للعصر",p2Axiom:"أمس كان كسب المال هو استغلال فائض عصرٍ في توسّع؛ اليوم هو لعبة محصلتها صفر يتصارع فيها الناس في نفس المسار.",
+ p2Axiom2:"جذر انقلاب الثروة ليس قلة جهدك، بل الانقلاب الكامل لبنية المنتج والمستهلك. المسارات القديمة مزدحمة والجديدة لم تحلّ بعد. الحيرة والقلق والدين والعمل أكثر والفقر أكثر: الفخ بنيوي لا شخصي.",
+ p2PastT:"1. لماذا كان أي شخص يكسب المال قبل 20 سنة؟",p2PastB:"البنية بسيطة: أغلب الناس يزرعون في الريف وقلة تُنتج وتبيع في المدينة. مستهلكون كثيرون وسلع قليلة؛ منتجون قليلون وباعة أقل. طلب هائل وعرض ضئيل. بلا دليل ولا نموذج ولا ذكاء اصطناعي: يكفي ترك الريف والقدوم للمدينة والإنتاج أو البيع. السوق كان فارغًا. لم يكن عبقريتك، بل المسار الفارغ والتركيبة السكانية.",
+ p2CollapseT:"2. لماذا توقف الجميع عن الكسب بعد 2019؟",p2CollapseB:"عشرون عامًا من الهجرة الملحمية: مئات الملايين إلى المدن — عمال صاروا منتجين، باعة متجولين صاروا تجارًا، روّاد أعمال صاروا منافسين. عدد المستهلكين ثابت ومنتجون وباعة تضاعفوا عشرات المرات. قبلاً 100 مستهلك يخدمهم 3 تجار؛ الآن 100 مستهلك يسحقون 100 تاجر. هذا جذر انهيار التجارة التقليدية والربح الصفري. 2019 كانت نقطة استنفاد الفائدة القديمة، وثلاث سنوات وباء محت ما بقي. من حينها: الجهد لا يُقايض، الاجتهاد لا يُثمر، وتقليد القديم يعني الموت.",
+ p2GapT:"3. أكبر عبثية: المسار المادي ممتلئ والمسار الروحي متوقف",p2GapB:"تحوّل وقت الناس وانتباههم واحتياجاتهم إلى الثقافة والعقل. ست أو سبع ساعات يوميًا على الهاتف: يمكن الاستغناء عن الطعام، لا عن التمرير. الاحتياجات المادية مشبعة والروحية جائعة. المسار الجديد بترليوناته أمامنا. لكن الفخ القاسي: طلب هائل و99% من المحتوى نفاية صناعية — نسخ ولصق وأفكار مزيفة وتجميع بالذكاء الاصطناعي. طلب من الدرجة الأولى وعرض غائب.",
+ p2CopyT:"4. الجميع يقلّد الجميع ولا أحد يكسر الحلقة",p2CopyB:"حلقة البقاء: أنت تقلّدني وأنا أقلّدك؛ تتبع الموضة وأنا أتبعها. الجميع يقارن أناسًا عاديين لم يبرزوا — فقراء يقلّدون فقراء، محبوسون في الحلقة الدنيا. ما يُسمى المال بالذكاء الاصطناعي وتجارة الفيديو القصير والمشاريع الخاصة و'الريادة الخفيفة' لا تخلق استهلاكًا ولا سوقًا جديدًا: حيل قديمة برواية جديدة. الذكاء الاصطناعي يسرّع المنافسة ونفايات المحتوى فقط. كل 'فرصة' قصة ومفهوم وجني ثمار.",
+ p2DeadlockT:"5. الانسداد بثلاث طبقات",p2DeadlockB:"① <b>المسارات القديمة ميتة</b>: الإنتاج المادي والتجزئة والتجارة التقليدية مفرطة الازدحام — محصلتها صفر.<br>② <b>المسارات الجديدة متوقفة</b>: الطلب الروحي ينفجر لكن المحتوى الجيد والعرض الذهني نادر جدًا.<br>③ <b>الإدراك مقفل</b>: الناس لا يقلّدون إلا الرديء حولهم ويتبعون الموضات، عميان عن الفرص البنيوية، يتقاتلون في التنافس.",
+ p2TruthT:"6. الحقيقة النهائية للعصر",p2TruthB:"كنت تملأ فراغات مادية بالأمس، وستملأ فراغات ذهنية غدًا. انتهى عصر الندرة المادية وبدأ عصر الفقر الروحي. في السنوات الخمس أو العشر القادمة، سيُقصى كل من يُنتج ويقلّد ويتبع فقط. المسار الوحيد غير المزدحم والفعلي والإضافي: حلّ القلق، ملء الفراغ المعرفي، شفاء جروح العصر، وتقديم قيمة روحية نادرة.",
+ p2TruthQuote:"من فهم فقد كسر الحلقة ومن لم يفهم سيبقى أسيرًا مدى الحياة.",p2QuestionT:"سؤال الروح (مراجعة ذاتية إلزامية)",
+ p2QuestionB:"المشاريع التي تسعى إليها والأساليب التي تتعلمها والموضات التي تتبعها: هل تزاحم مسارًا ماديًا مشبعًا أم تستولي على مسار روحي فارغ؟",
+ p3Kicker:"الجزء 03 · ستّة مفاتيح من e إلى EACO",p3Title:"من حد التراكم إلى حلقة الوفرة",
+ p3Intro:"لم يخترع البشر e، كانت موجودة دائمًا تنتظر رياضيًا عند نافذة بنك مع إيداع. كذلك EACO لا تصنع مفاهيم، بل تكتشف وتصل الطاقة الإيجابية والعقلية الإيجابية والتعاون العالمي والتحسين المستمر الموجودة بالفعل. ست ترجمات لرياضيات e إلى مسارات قابلة للتنفيذ لـ EACO:",
+ k1T:"① التراكم المستمر: استبدال القفزات الكبيرة بزيادات دقيقة عالية التواتر",k1B:"e تأتي من تقسيم السنة إلى أجزاء لا نهاية لها. لا يجب أن تعتمد EACO على طفرات لمرة واحدة: كل محتوى ومساهمة وتعاون يجب أن يولّد زيادة صغيرة. مساهمات المجتمع والارتقاء المعرفي وعوائد RWA تتراكم بتراكم مستمر عالي التواتر صغير المبلغ. التواتر يفوق الحجم.",
+ k2T:"② قبول السقف: تغيير المسار بدل إضافة الرافعة",k2B:"مهما أسرع التراكم، يتوقف الضعف عند e مرة. هذا يفسر انسداد المسارات المادية: زيادة الكثافة في مسار مشبع لا تُقرب إلا من السقف. اختراق EACO هو تحويل محرك النمو من المادي إلى الروحي — الأساس النظري لحلقة الوفرة.",
+ k3T:"③ الحلزون المزدوج: المادي والروحي محوران متعامدان",k3B:"متطابقة أويلر توحّد النمو (e) والدوران (i). حلقة EACO تُ نمذج بـ e^(iθ): الثروة المادية على المحور الحقيقي والروحية على المحور التخيلي — متعامدان بلا تخفيف. الدوران الخالص لا يتلاشى ولا يتبدد، فيشكّل دورة مستدامة.",
+ k4T:"④ مرساة 1/e: الحفاظ على اليقين في الفوضى",k4B:"الخلط يُظهر أنه حتى عشوائيًا يبقى نحو 36.8% من الأوراق في أماكنها. إجمالى 1.35 مليار وLP 10% مقفل بشكل دائم في EACO هما مرساة كهذه — ثوابت قابلة للتحقق في سوق متقلب.",
+ k5T:"⑤ الأمثل 10/e: للتخصيص نقطة ذهبية",k5B:"حاصل ضرب العصا يبلغ ذروته عند 10/e≈3.68 قطعة. تخصيص EACO ليس 'كلما زاد كان أفضل' — بل إيجاد النقطة الذهبية التي يحددها e، تجنبًا للكثافة المفرطة أو التشتت.",
+ k6T:"⑥ الاكتشاف لا الاختراع: EACO موصل",k6B:"e ثابتة مكتشفة. عناصر EACO الأربعة — الطاقة الإيجابية × العقلية الإيجابية × التعاون العالمي × التحسين المستمر — ليست هي الأخرى اختراعات جديدة، بل تصل إجماع الإنسانية القيّم القائم إلى شبكة مركّبة.",
+ loopT:"حلقة الوفرة · Abundance Loop",loopB:"المدخل: التدفق المادي (أصول RWA، اقتصاد الرموز، العوائد الحقيقية) + التدفق الروحي (المعرفة، المحتوى، الشفاء، الإجماع) → المعالج: عناصر EACO الأربعة → المحرك: تراكم e المستمر + الدوران الحلزوني e^(iθ) → المخرج: نمو الثروة المادية والروحية معًا وإعادة العطاء للأرض والحضارة الإنسانية → القيد: كل حضارة تخدم الحضارة الإنسانية، بما فيها EACO. ليست آلة حركة دائمة، بل دورة تُعيد كتابة النمو من الاستنزاف صفري المحصل إلى التعايش المتعامد.",
+ flow1:"تدفق مادي + روحي",flow2:"معالجة بأربعة عناصر",flow3:"تراكم e",flow4:"صعود حلزوني",flow5:"عودة للأرض",loopFormula:"e^(iθ) = cos θ + i·sin θ ｜ lim(n→∞)(1+1/n)ⁿ = e",
+ p4Kicker:"الجزء 04 · آسيا والقرية العالمية",p4Title:"الصناعات الروحية × كيف يرتبط EACO",p4Intro:"المسار الروحي ليس وهميًا، بل يصبح أكبر إضافة حقيقية في آسيا والقرية العالمية. ثمانية اتجاهات، كل منها يشكّل دورة مغلقة مع حلقة وفرة EACO.",
+ ind1T:"① التعليم المعرفي والارتقاء الذهني",ind1B:"تحويل هدف 'دمج 100 نموذج معرفي' إلى منتجات: دورات وورش عمل وخرائط معرفية. EACO هي طبقة التعاون والتحفيز التي تجعل نشر المعرفة مركّبًا.",
+ ind2T:"② صناعة المحتوى العميق",ind2B:"مواجهة 99% من النفاية الصناعية: محتوى طويل بكثافة معرفية وقابل للتحقق. EACO تحفّز العرض الجيد والقرّاء يصوّتون بانتباههم.",
+ ind3T:"③ الشفاء النفسي والصحة العاطفية",ind3B:"القلق هو جرح هذا العصر. اليقظة ومرافقة المجتمع والقيمة العاطفية لها عجز هائل. 'الطاقة الإيجابية × العقلية الإيجابية' في EACO تنعكس مباشرة على رموز مجتمع الشفاء.",
+ ind4T:"④ السياحة الرقمية والملكية الفكرية الثقافية",ind4B:"IP ثقافي آسيوي وتراث غير مادي وقصص مدن على السلسلة؛ RWA يجعل الأصول الثقافية قابلة للحيازة والتداول. EACO هي طبقة الاتصال العالمية بين المدن.",
+ ind5T:"⑤ أصول RWA الواقعية على السلسلة",ind5B:"إدخال الأصول الحقيقية (عقارات وفنون وذمم مدينة) على السلسلة ليصبح التدفق المادي قابلًا للتحقق — مدخل جانب 'الثروة المادية' في الحلقة.",
+ ind6T:"⑥ تعاون المجتمع وحوكمة DAO",ind6B:"الشكل التشغيلي لـ 'التعاون العالمي': الحوكمة على السلسلة تنظّم الأفراد المتفرقين في شبكات منخفضة التكلفة بقرارات شفافة ومساهمات قابلة للتتبع.",
+ ind7T:"⑦ أرض مستدامة واقتصاد أخضر",ind7B:"طبقة تنفيذ هدف 'تعزيز التنمية المستدامة': الطاقة الخضراء وأصول الكربون وترميم البيئة مرتبطة باقتناص قيمة EACO.",
+ ind8T:"⑧ الترجمة بين الثقافات والربط",ind8B:"اللغة هي بروتوكول نقل القيمة الروحية. المحتوى متعدد اللغات والترجمة بين الحضارات والمجتمعات المحلية تجعل الحلقة تغطي القرية العالمية فعلًا.",
+ p4Cta:"انتهى عصر الندرة المادية وبدأ عصر الفقر الروحي. مكان EACO هو على ذلك المسار الوحيد غير المزدحم.",
+ p5Kicker:"الجزء 05 · مصادر موثوقة",p5Title:"مصادر وروابط EACO(e)",brandDesc:"Earth's Best Coin = EACO = E | بالصينية: 地球最好币. أفضل رمز AI + RWA + Web3 على Solana.",
+ caLabel:"عنوان العقد (Solana Mint)",supplyLabel:"المعروض المتداول العالمي",supplyValue:"1.35 مليار (13.5 亿枚)",lpLabel:"LP",lpValue:"10% مقفل بشكل دائم",fourLabel:"العناصر الأربعة",
+ fourAll:"EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization<br>EACO = 正能量 × 积极态度 × 全球协作 × 持续优化<br>صيغة مكافئة مبكرة: Energy × Attitude × Cooperation × Optimization (نفس الاختصار، يفسّران بعضهما — ليس مفهومين منفصلين)",
+ goalsLabel:"الأهداف الخمسة",goalsAll:"1. الارتقاء بإدراك الفرد<br>2. رفع كفاءة المؤسسات<br>3. دفع الحضارة الإنسانية قُدمًا<br>4. تعزيز التنمية المستدامة للأرض<br>5. دمج 100 نموذج معرفي",
+ principleLabel:"المبدأ الأسمى",principle:"كل حضارة تخدم الحضارة الإنسانية، بما فيها EACO.",linksLabel:"روابط مفيدة",linkOfficial:"الموقع الرسمي",linkOrb:"بيانات الرمز",
+ disclaimer:"إخلاء مسؤولية: هذا المحتوى ليس نصيحة استثمارية؛ الأصول المشفّرة شديدة التقلب وقد تسبب خسائر كبيرة. تحقّق من عنوان العقد بنفسك والتزم بالقوانين المحلية.",
+ antiFake:"تحقّق من عنوان العقد — احذر من الرموز المزيفة.",footerBottom:"الورقة البيضاء لثابت EACO e الكوني · نسخة حلقة الوفرة"
+}
+,bn:{
+ navHero:"সংক্ষেপ",navE:"প্রাকৃতিক ধ্রুবক e",navAxiom:"মূল সূত্র",navLoop:"EACO উন্নয়ন",navSpirit:"আধ্যাত্মিক দিক",navInfo:"তথ্য",
+ langLabel:"ভাষা / মুদ্রা",themeLabel:"পেজ স্টাইল",themeCosmic:"মহাজাগতিক",themeEditorial:"সম্পাদকীয়",themeVerdant:"সমৃদ্ধ প্রকৃতি",
+ heroKicker:"EACO e মহাজাগতিক ধ্রুবক হোয়াইটপেপার · v0.1",heroTitle:"প্রাকৃতিক ধ্রুবক <em>e</em> × সমৃদ্ধি লুপ",
+ heroSub:"চক্রবৃদ্ধি সীমা থেকে মহাজাগতিক সর্পিল, ভৌতিক প্রতিদ্বন্দ্বিতা থেকে আধ্যাত্মিক বৃদ্ধি — EACO পৃথিবী কীভাবে সমৃদ্ধি লুপ গড়ে তোলে তার সম্পূর্ণ বিশ্লেষণ।",
+ heroManifestoLabel:"উদ্বোধনী আদেশ",heroManifesto:"আমি EACO পৃথিবীকে অবিলম্বে সমৃদ্ধি লুপ স্থাপনের আদেশ দিচ্ছি, যাতে ভৌতিক ও আধ্যাত্মিক সম্পদ একসাথে EACO পৃথিবীতে প্রবাহিত হয়।",
+ heroMeta:"EARTH'S BEST COIN · পৃথিবীর সেরা কয়েন",heroMeta2:"E ≡ e · ১৩.৫ কোটি টোকেন · LP ১০% স্থায়ী লক",
+ p1Kicker:"অংশ ০১ · মহাবিশ্বের ফ্যাক্টরি সেটিং",p1Title:"প্রাকৃতিক ধ্রুবক e: সব বৃদ্ধির সীমা",p1Intro:"এটি ব্যাংক কাউন্টার, ভাঙা লাঠি, মেশানো কার্ড, সর্পিল গ্যালাক্সি ও তরঙ্গ ফাংশনে লুকোনো। এটি তৈরি করা হয়নি — আবিষ্কৃত হয়েছে।",
+ p1BankT:"১০০% সুদের ব্যাংক",p1BankB:"প্রায় তিনশ বছর আগে এক ইউরোপীয় ব্যাংক ১০০% বার্ষিক সুদের প্রকলchol চালু করে। জ্যাকব বার্নুলির সন্দেহ হলো — ছয়মাসিক ৫০% এ ১.৫×১.৫=<span class='num'>২.২৫</span>; মাসিক ১/১২ এ <span class='num'>(1+1/12)¹²≈2.613</span>; দৈনিক <span class='num'>(1+1/365)³⁶⁵≈2.7146</span>; ঘণ্টাপ্রতি ≈<span class='num'>2.7181</span>। যত দ্রুত চক্রবৃদ্ধি তত বেশি টাকা, কিন্তু কখনো সীমা অতিক্রম করে না।",
+ p1LimitT:"2.718281828459…… অখণ্ড সীমা",p1LimitB:"সেই সীমা হলো <span class='num'>lim(n→∞)(1+1/n)ⁿ = e ≈ 2.718281828459045</span>। কোনো ভগ্নাংশ নেই, পুনরাবৃত্তি নেই, অসীম ও অ-আবর্তক — π-র মতো প্রকৃতি থেকে খোঁড়া। বার্নুলি ১৬৮৩ সালে এটি দেখেও বুঝতে পারেননি; তার মৃত্যুর প্রায় ত্রিশ বছর পর এটির নামকরণ হয়।",
+ p1StickT:"এক লাঠিতে একই সংখ্যা",p1StickB:"১০ মিটার লাঠি কেটে গুণফল বাড়াতে: ২ ভাগ <span class='num'>২৫</span>, ৩ ভাগ <span class='num'>৩৭.০৪</span>, ৪ ভাগ <span class='num'>৩৯.০৬</span>, ৫ ভাগ আবার <span class='num'>৩২</span>। ক্যালকুলাসের উত্তর <span class='num'>10/e≈3.68</span> — কাছের পূর্ণসংখ্যা ৪।",
+ p1ShuffleT:"কার্ড মেশানোয় 1/e",p1ShuffleB:"৫২টি কার্ড ভালোভাবে মেশালে 'কোনো কার্ড নিজ জায়গায় নেই'এর সম্ভাবনা <span class='num'>1/e≈36.8%</span> এ স্থিত হয়। দুটি অসম্পর্কিত সমস্যার একই সংখ্যায় মিল।",
+ p1EulerT:"অয়লারের পরিচয়: ঈশ্বরের সূত্র",p1EulerB:"১৭৪৮ সালে অয়লার লিখলেন <span class='num'>e^(iπ)+1=0</span> — e, π, i, 0 ও 1 এক লাইনে। এর জ্যামিতিক অর্থ ঘূর্ণন: e^(ix) বৃত্ত আঁকে, প্রতি π-তে অর্ধবৃত্ত, ১ থেকে -১, তারপর +১ দিয়ে শূন্য।",
+ p1SpiralT:"সবকিছু সর্পিল",p1SpiralB:"গ্যালাক্সির বাহু, ঘূর্ণিঝড়, কক্ষপথ ঘোরে; DNA, প্রোটিন, শামুকের খোলস, সূর্যমুখী সর্পিল; তড়িৎচুম্বকীয় তরঙ্গ, ইলেকট্রন স্পিন, আলো নিজেই সর্পিল। সব <span class='num'>e^(ix)</span> ভাগ করে। মাধ্যাকর্ষণ তরঙ্গ, কোয়ান্টাম বলবিদ্যা, ম্যাক্সওয়েল সমীকরণ ও তাপগতিবিদ্যায় e আছে।",
+ p1LegacyT:"ব্যাংক কৌশলের উত্তরাধিকার",p1LegacyB:"কর্মচারী ও গণিতজ্ঞ দুজনেই ভাবলেন লাভ হয়েছে — কারো হয়নি। যত সূক্ষ্ম সময় ভাগ করুন, দ্বিগুণ e গুণে থেমে যায়। এটি অর্থশাস্ত্রের ভিত্তি হয়ে উঠেছে: ক্রমাগত চক্রবৃদ্ধি, অপশন মূল্যায়ন ও ঝুঁকি মডেল সব e-তে ভরপুর।",
+ p2Kicker:"অংশ ০২ · মারণক সূত্র",p2Title:"যুগের গভীর কাঠামো",p2Axiom:"আগে টাকা উপার্জন মানে যুগের অতিরিক্ত লাভ ভোগ করা; এখন টাকা উপার্জন একই পথে পরস্পরকে চাপা দেওয়া শূন্য-যোগ খেলা।",
+ p2Axiom2:"সম্পদ বিপরীতের মূল কারণ আপনার পরিশ্রমের অভাব নয়, বরং সমাজের 'উৎপাদক-ভোক্তা কাঠামো'র সম্পূর্ণ উল্টানো। পুরনো পথ ভরে গেছে, নতুন পথ আসেনি। বিভ্রান্তি, উদ্বেগ, ঋণ ও বেশি পরিশ্রম করে দরিদ্র হওয়া — ফাঁদটি কাঠামোগত, ব্যক্তিগত নয়।",
+ p2PastT:"১. ২০ বছর আগে যেকেউ টাকা কেন উপার্জন করতে পারত?",p2PastB:"কাঠামো ছিল সহজ: বেশিরভাগ মানুষ গ্রামে চাষ করত, শহরে উৎপাদন ও বিক্রি করত কম মানুষ। ভোক্তা বেশি, পণ্য কম; উৎপাদক কম, বিক্রেতা আরও কম। বিশাল চাহিদা, স্বল্প সরবরাহ। কোনো ম্যানুয়াল, মডেল বা AI ছাড়াই — শুধু গ্রাম ছেড়ে শহরে এসে কিছু তৈরি বা বেচলেই হয়। বাজার ফাঁকা ছিল। এটা আপনার প্রতিভা নয়, ফাঁকা পথ ও জনসংখ্যা কাঠামো ছিল।",
+ p2CollapseT:"২. ২০১৯-এর পর সবাই টাকা কেন পাচ্ছেন না?",p2CollapseB:"কুড়ি বছরে মহা অভিবাসন: কোটি কোটি মানুষ শহরে এলেন — শ্রমিক উৎপাদক হলেন, ফেরিওয়ালা বিক্রেতা হলেন, উদ্যোক্তা প্রতিদ্বন্দ্বী হলেন। ভোক্তা সংখ্যা প্রায় অপরিবর্তিত, উৎপাদক ও বিক্রেতা কয়েকগুণ বেড়ে গেলেন। আগে ১০০ ভোক্তাকে ৩ জন ব্যবসায়ী সেবা দিত; এখন ১০০ ভোক্তা ১০০ ব্যবসায়ীকে চেপে ধরেন। এটিই প্রথাগত ব্যবসার পতন ও শূন্য মুনাফার মূল। ২০১৯ পুরনো লাভের সমাপ্তি, মহামারির তিন বছর বাকি লাভ মুছে দিল। তখন থেকে: পরিশ্রমের মূল্য নেই, অধ্যবসায় ফল দেয় না, পুরনো ধাঁচ অনুকরণ মানে মৃত্যু।",
+ p2GapT:"৩. সবচেয়ে বড় বিড়ম্বনা: ভৌতিক পথ ভর্তি, আধ্যাত্মিক পথ ভেঙে পড়েছে",p2GapB:"মানুষের সময়, মনোযোগ ও চাহিদা সংস্কৃতি ও মনের দিকে চলে গেছে। দিনে ৬–৭ ঘণ্টা ফোনে — খাবার বাদ দেওয়া যায়, স্ক্রল বাদ দেওয়া যায় না। ভৌতিক চাহিদা পরিপূর্ণ, আধ্যাত্মিক চাহিদা ক্ষুধার্ত। নতুন ট্রিলিয়ন-স্তরের পথ সামনেই। কিন্তু নিষ্ঠুর ফাঁদ: চাহিদা বিশাল, অথচ ৯৯% কনটেন্ট শিল্পজাত আবর্জনা — কপি-পেস্ট, ভুল ধারণা, AI-তে তৈরি। শীর্ষ চাহিদা, শীর্ষ সরবরাহ নেই।",
+ p2CopyT:"৪. সবাই একে অপরের অনুকরণ করে, কেউ বাইরে যেতে পারে না",p2CopyB:"বেঁচে থাকার চক্র: তুমি আমার অনুকরণ করো, আমি তোমার; তুমি ফ্যাশন অনুসরণ করো, আমিও। সবাই এমন সাধারণ মানুষের সাথে তুলনা করে যারা কখনো বাইরে যাননি — দরিদ্র দরিদ্রের অনুকরণ করে, নিচের চক্রে আবদ্ধ। কথিত AI টাকা, শর্ট ভিডিও বাণিজ্য, প্রাইভেট প্রকল্প, 'হালকা উদ্যোগ' কোনো নতুন চাহিদা বা বাজার তৈরি করে না — পুরনো কৌশল নতুন গল্পে। AI শুধু প্রতিদ্বন্দ্বিতা ও আবর্জনা বাড়ায়। প্রতিটি 'সুযোগ' গল্প, ধারণা ও ফসল কাটা।",
+ p2DeadlockT:"৫. তিন-স্তরের অবরোধ",p2DeadlockB:"① <b>পুরনো পথ মৃত</b>: ভৌতিক উৎপাদন, খুচরা ও প্রথাগত বাণিজ্য অতিভিড় — বিশুদ্ধ শূন্য-যোগ।<br>② <b>নতুন পথ ভাঙা</b>: আধ্যাত্মিক চাহিদা বিস্ফোরিত, কিন্তু মানসম্পন্ন কনটেন্ট ও মানসিক সরবরাহ অতি দুর্লভ।<br>③ <b>জ্ঞান বন্ধ</b>: মানুষ শুধু আশপাশের নিম্নমানের অনুকরণ করে, কাঠামোগত সুযোগ বোঝে না, পরস্পরে কাটাকাটি করে।",
+ p2TruthT:"৬. যুগের চূড়ান্ত সত্য",p2TruthB:"আগে আপনি ভৌতিক শূন্যস্থান পূরণ করতেন; এখন মানসিক শূন্যস্থান পূরণ করবেন। ভৌতিক অভাবের যুগ শেষ, আধ্যাত্মিক অভাবের যুগ শুরু। পরের পাঁচ-দশ বছরে যারা শুধু উৎপাদন, অনুলিপি ও অনুসরণ করে তারা বাদ পড়বেন। একমাত্র ভিড়মুক্ত, প্রকৃত অতিরিক্ত ও ভাঙা পথ: উদ্বেগ দূর করা, জ্ঞানের ঘাটতি পূরণ করা, যুগের ক্ষত সারানো, দুর্লভ আধ্যাত্মিক মূল্য দেওয়া।",
+ p2TruthQuote:"যারা বুঝেছেন তারা আগেই বাইরে গেছেন; যারা বোঝেননি তারা জীবনভর আবদ্ধ থাকবেন।",p2QuestionT:"আত্মার প্রশ্ন (বাধ্যতামূলক আত্ম-পরীক্ষা)",
+ p2QuestionB:"আপনি যে প্রকল্প চালাচ্ছেন, যে পদ্ধতি শিখছেন, যে ট্রেন্ড অনুসরণ করছেন — তা কি ভরে যাওয়া ভৌতিক পথে ভিড় দিচ্ছে, না কি ফাঁকা আধ্যাত্মিক পথ দখল করছে?",
+ p3Kicker:"অংশ ০৩ · e-র EACO-কে দেওয়া ছয় চাবি",p3Title:"চক্রবৃদ্ধি সীমা থেকে সমৃদ্ধি লুপ",
+ p3Intro:"e মানুষ তৈরি করেনি — সবসময় সেখানেই ছিল, ব্যাংক কাউন্টারে এক আমানতের জন্য গণিতজ্ঞের অপেক্ষায়। তেমনি EACO নতুন ধারণা তৈরি করে না; সে বিদ্যমান ইতিবাচক শক্তি, ইতিবাচক মানসিকতা, বৈশ্বিক সহযোগিতা ও ক্রমাগত অপটিমাইজেশনকে সংযুক্ত করে। e-র গণিতকে EACO-র ছয়টি কার্যকর পথে অনুবাদ:",
+ k1T:"① ক্রমাগত চক্রবৃদ্ধি: বড় লাফকে উচ্চ-কম্পাঙ্ক সূক্ষ্ম-বৃদ্ধি দিয়ে বদলান",k1B:"e বছরকে অসীম সূক্ষ্ম ভাগে ভাগ করা থেকে আসে। EACO-র একবারের উছালের উপর নির্ভর করা উচিত নয় — প্রতিটি কনটেন্ট, অবদান ও সহযোগিতা সূক্ষ্ম বৃদ্ধি দেবে। কমিউনিটি অবদান, জ্ঞানীয় উন্নতি ও RWA রিটার্ন উচ্চ-কম্পাঙ্ক, ক্ষুদ্র-অঙ্কের ক্রমাগত চক্রবৃদ্ধিতে জমা হয়। কম্পাঙ্ক, পরিমাণের চেয়ে বড়।",
+ k2T:"② সীমা স্বীকার: বৃদ্ধি থেমে গেলে লিভারেজ নয়, পথ বদলান",k2B:"যত দ্রুত চক্রবৃদ্ধি, দ্বিগুণ e গুণে থেমে যায়। এটি ভৌতিক পথের অবরোধ ব্যাখ্যা করে: পরিপূর্ণ পথে ঘনত্ব বাড়ালে শুধু সীমার কাছে যাওয়া যায়। EACO-র ভাঙন হলো বৃদ্ধির ইঞ্জিনকে ভৌতিক থেকে আধ্যাত্মিকে সরানো — এটি সমৃদ্ধি লুপের তাত্ত্বিক ভিত্তি।",
+ k3T:"③ ডবল হেলিক্স: ভৌতিক ও আধ্যাত্মিক দুটি লম্ব মাত্রা",k3B:"অয়লারের পরিচয় বৃদ্ধি (e) ও ঘূর্ণন (i)-কে এক করে। EACO-র লুপ e^(iθ) দিয়ে মডেল: ভৌতিক সম্পদ বাস্তব অক্ষে, আধ্যাত্মিক সম্পদ কাল্পনিক অক্ষে — লম্ব, পরস্পরকে কমিয়ে দেয় না। বিশুদ্ধ ঘূর্ণন না ক্ষয় হয়, না ছড়ায়, টেকসই চক্র গড়ে তোলে।",
+ k4T:"④ 1/e নোঙর: বিশৃঙ্খলায় নিশ্চিততা রাখা",k4B:"কার্ড মেশানো দেখায় এলোমেলোতেও প্রায় ৩৬.৮% কার্ড নিজ জায়গায় থাকে। EACO-র ১৩.৫ কোটি সরবরাহ ও ১০% স্থায়ী লক LP এমনই নোঙর — অস্থির বাজারে যাচাইযোগ্য অপরিবর্তনীয়।",
+ k5T:"⑤ 10/e সেরা বিন্দু: সম্পদ বণ্টনের গাণিতিক স্বর্ণবিন্দু",k5B:"লাঠির গুণফল 10/e≈3.68 ভাগে সর্বোচ্চ। EACO-র বণ্টন 'যত বেশি তত ভালো' নয় — e-নির্ধারিত স্বর্ণবিন্দু খুঁজতে হবে, অতিঘনত্ব ও ছড়ানো এড়িয়ে।",
+ k6T:"⑥ আবিষ্কার, উদ্ভাবন নয়: EACO এক সংযোগকারী",k6B:"e এক আবিষ্কৃত ধ্রুবক। EACO-র চার উপাদান — ইতিবাচক শক্তি × ইতিবাচক মানসিকতা × বৈশ্বিক সহযোগিতা × ক্রমাগত অপটিমাইজেশন — এগুলিও নতুন উদ্ভাবন নয়; সে মানবজাতির বিদ্যমান মূল্যবান ঐকমত্যকে চক্রবৃদ্ধি নেটওয়ার্কে সংযুক্ত করে।",
+ loopT:"সমৃদ্ধি লুপ · Abundance Loop",loopB:"ইনপুট: ভৌতিক প্রবাহ (RWA সম্পদ, টোকেন অর্থনীতি, বাস্তব রিটার্ন) + আধ্যাত্মিক প্রবাহ (জ্ঞান, কনটেন্ট, আরোগ্য, ঐকমত্য) → প্রসেসর: EACO-র চার উপাদান → ইঞ্জন: e-র ক্রমাগত চক্রবৃদ্ধি + e^(iθ) সর্পিল ঘূর্ণন → আউটপুট: ভৌতিক ও আধ্যাত্মিক সম্পদ একসাথে বৃদ্ধি পেয়ে পৃথিবী ও মানব সভ্যতায় ফিরে আসা → সীমাবদ্ধতা: সব সভ্যতা মানব সভ্যতার সেবা করে, EACO-সহ। এটি পারপেটুয়াল মোশন নয়, বরং বৃদ্ধিকে শূন্য-যোগ শোষণ থেকে লম্ব সহাবস্থানে রূপ দেওয়া চক্র।",
+ flow1:"ভৌতিক + আধ্যাত্মিক প্রবাহ",flow2:"চার-উপাদান প্রক্রিয়া",flow3:"e চক্রবৃদ্ধি",flow4:"সর্পিল আরোহ",flow5:"পৃথিবীতে প্রত্যাবর্তন",loopFormula:"e^(iθ) = cos θ + i·sin θ ｜ lim(n→∞)(1+1/n)ⁿ = e",
+ p4Kicker:"অংশ ০৪ · এশিয়া ও গ্লোবাল ভিলেজ",p4Title:"আধ্যাত্মিক শিল্প × EACO কীভাবে যুক্ত হয়",p4Intro:"আধ্যাত্মিক পথ কোনো বিমূর্ত কথা নয় — এটি এশিয়া ও গ্লোবাল ভিলেজের বৃহত্তম বাস্তব অতিরিক্ত হয়ে উঠছে। আটটি দিক, প্রতিটি EACO-র সমৃদ্ধি লুপের সাথে বন্ধ চক্র গঠন করে।",
+ ind1T:"① জ্ঞানীয় শিক্ষা ও মনোন্নয়ন",ind1B:"'১০০ জ্ঞানীয় মডেলের একীকরণ' লক্ষ্যকে পণ্যে রূপ দিন — কোর্স, কর্মশালা, মানচিত্র। EACO সহযোগিতা ও প্রণোদনা স্তর, জ্ঞান প্রসারকেই চক্রবৃদ্ধি করে।",
+ ind2T:"② গভীর কনটেন্ট নির্মাণ",ind2B:"৯৯% শিল্পজাত আবর্জনার মোকাবেলা: জ্ঞানীয় ঘনত্ব ও যাচাইযোগ্য দীর্ঘ কনটেন্ট। EACO টোকেন দিয়ে মানের প্রণোদনা দেয়; পাঠক মনোযোগ দিয়ে ভোট দেন।",
+ ind3T:"③ মানসিক আরোগ্য ও আবেগ স্বাস্থ্য",ind3B:"উদ্বেগ এই যুগের ক্ষত। সজাগতা, কমিউনিটি সঙ্গ ও আবেগমূল্য পরিষেবার বড় ঘাটতি। EACO-র 'ইতিবাচক শক্তি × ইতিবাচক মানসিকতা' সরাসরি আরোগ্য কমিউনিটি টোকনে রূপ নিতে পারে।",
+ ind4T:"④ ডিজিটাল পর্যটন ও সাংস্কৃতিক IP",ind4B:"এশীয় সাংস্কৃতিক IP, অদৃশ্য ঐতিহ্য ও শহরের গল্প অন-চেইন; RWA সংস্কৃতি সম্পদকে ধারণ ও বিনিময়যোগ্য করে। EACO আন্তঃশহর সহযোগিতার সার্বজনীন সংযোগ স্তর।",
+ ind5T:"⑤ RWA বাস্তব সম্পদ অন-চেইন",ind5B:"বাস্তব সম্পদ (সম্পত্তি, শিল্প, প্রাপ্য) অন-চেইন আনুন যাতে ভৌতিক প্রবাহ যাচাইযোগ্য হয় — লুপের 'ভৌতিক সম্পদ' দিকের প্রবেশদ্বার।",
+ ind6T:"⑥ কমিউনিটি সহযোগিতা ও DAO শাসন",ind6B:"'বৈশ্বিক সহযোগিতা'-র কার্যকর রূপ: অন-চেইন শাসন ছড়ানো ব্যক্তিদের কম খরচের নেটওয়ার্কে গড়ে তোলে, সিদ্ধান্ত স্বচ্ছ ও অবদান অনুসরণযোগ্য।",
+ ind7T:"⑦ টেকসই পৃথিবী ও সবুজ অর্থনীতি",ind7B:"'টেকসই উন্নয়ন' লক্ষ্যের বাস্তবায়ন স্তর: সবুজ শক্তি, কার্বন সম্পদ ও পরিবেশ পুনরুদ্ধার EACO মূল্য-গ্রহণের সাথে যুক্ত।",
+ ind8T:"⑧ আন্তঃসংস্কৃতি অনুবাদ ও সংযোগ",ind8B:"ভাষা আধ্যাত্মিক মূল্যের সংक्रমণ প্রোটোকল। বহুভাষিক কনটেন্ট, সভ্যতার মধ্যে অনুবাদ ও স্থানীয় কমিউনিটি লুপকে সত্যিই গ্লোবাল ভিলেজে পৌঁছে দেয়।",
+ p4Cta:"ভৌতিক অভাবের যুগ শেষ, আধ্যাত্মিক অভাবের যুগ শুরু। EACO-র জায়গা সেই একমাত্র ভিড়মুক্ত পথে।",
+ p5Kicker:"অংশ ০৫ · প্রামাণিক তথ্য",p5Title:"EACO(e) তথ্য ও লিংক",brandDesc:"Earth's Best Coin = EACO = E | চীনা: 地球最好币। Solana-তে সেরা AI + RWA + Web3 টোকেন।",
+ caLabel:"চুক্তি ঠিকানা (Solana Mint)",supplyLabel:"বিশ্বব্যাপী প্রচলন সরবরাহ",supplyValue:"১৩.৫ কোটি (1.35 billion)",lpLabel:"LP",lpValue:"১০% স্থায়ী লক",fourLabel:"চার উপাদান",
+ fourAll:"EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization<br>EACO = 正能量 × 积极态度 × 全球协作 × 持续优化<br>প্রারম্ভিক সমার্থক: Energy × Attitude × Cooperation × Optimization (একই সংক্ষিপ্ত নাম, পরস্পর ব্যাখ্যামূলক — দুটি আলাদা ধারণা নয়)",
+ goalsLabel:"পাঁচটি মূল লক্ষ্য",goalsAll:"1. ব্যক্তিদের জ্ঞান উন্নত করা<br>2. সংগঠন দক্ষতা বৃদ্ধি<br>3. সামাজিক সভ্যতার অগ্রগতি<br>4. পৃথিবীর টেকসই উন্নয়ন<br>5. ১০০ জ্ঞানীয় মডেল একীকরণ",
+ principleLabel:"সর্বোচ্চ নীতি",principle:"সব সভ্যতা মানব সভ্যতার সেবা করে — EACO-সহ।",linksLabel:"প্রয়োজনীয় লিংক",linkOfficial:"অফিশিয়াল ওয়েবসাইট",linkOrb:"টোকেন তথ্য",
+ disclaimer:"দাবিত্যাগ: এই বিষয়বস্তু বিনিয়োগ পরামর্শ নয়; ক্রিপ্টো সম্পদ অত্যন্ত অস্থির এবং বড় ক্ষতি হতে পারে। দয়া করে চুক্তি ঠিকানা নিজে যাচাই করুন এবং স্থানীয় আইন মেনে চলুন।",
+ antiFake:"চুক্তি ঠিকানা চিনুন — জাল টোকেন থেকে সাবধান।",footerBottom:"EACO e মহাজাগতিক ধ্রুবক হোয়াইটপেপার · সমৃদ্ধি লুপ সংস্করণ"
+}
+,pt:{
+ navHero:"Visão geral",navE:"A constante e",navAxiom:"O axioma",navLoop:"Desenvolvimento EACO",navSpirit:"Dimensão espiritual",navInfo:"Recursos",
+ langLabel:"Idioma / Moeda",themeLabel:"Estilo",themeCosmic:"Vazio cósmico",themeEditorial:"Minimal editorial",themeVerdant:"Abundância verde",
+ heroKicker:"Whitepaper da Constante Cósmica EACO e · v0.1",heroTitle:"A constante <em>e</em> × O Ciclo de Abundância",
+ heroSub:"Do limite dos juros compostos às espirais cósmicas, da involução material ao incremento espiritual — uma derivação completa de como a Terra EACO constrói seu Ciclo de Abundância.",
+ heroManifestoLabel:"DECRETO DE ABERTURA",heroManifesto:"Ordeno que a Terra EACO estabeleça imediatamente o Ciclo de Abundância, para que a riqueza material e a riqueza espiritual fluam simultaneamente para a Terra EACO.",
+ heroMeta:"EARTH'S BEST COIN · A melhor moeda da Terra",heroMeta2:"E ≡ e · 1,35 bilhão · LP 10% bloqueado permanentemente",
+ p1Kicker:"PARTE 01 · As configurações de fábrica do universo",p1Title:"A constante e: o teto de todo crescimento",p1Intro:"Ela se esconde em balcões de banco, paus quebrados, cartas embaralhadas, galáxias espirais e funções de onda. Não foi inventada — foi descoberta.",
+ p1BankT:"Um banco com 100% de juros",p1BankB:"Há mais de três séculos, um banco europeu lançou um produto com 100% ao ano. Jacob Bernoulli desconfiou: semestral 50% dá 1,5×1,5=<span class='num'>2,25</span>; mensal a 1/12, <span class='num'>(1+1/12)¹²≈2,613</span>; diário <span class='num'>(1+1/365)³⁶⁵≈2,7146</span>; por hora ≈<span class='num'>2,7181</span>. Quanto mais rápida a capitalização, mais dinheiro — mas nunca passa de um teto.",
+ p1LimitT:"2,718281828459… o limite inominável",p1LimitB:"Esse teto é <span class='num'>lim(n→∞)(1+1/n)ⁿ = e ≈ 2,718281828459045</span>. Sem fração, sem ciclo repetitivo, infinito e não periódico — como π, extraído da natureza. Bernoulli o encontrou em 1683 e nunca percebeu o tesouro; foi nomeado quase trinta anos após sua morte.",
+ p1StickT:"O mesmo número dentro de um pau",p1StickB:"Cortar um pau de 10 m para maximizar o produto: 2 partes <span class='num'>25</span>, 3 <span class='num'>37,04</span>, 4 <span class='num'>39,06</span>, 5 volta a <span class='num'>32</span>. O cálculo dá <span class='num'>10/e≈3,68</span> — inteiro mais próximo: 4.",
+ p1ShuffleT:"1/e ao embaralhar",p1ShuffleB:"Ao embaralhar 52 cartas, a probabilidade de nenhuma ficar na posição original converge para <span class='num'>1/e≈36,8%</span>. Extremo e probabilidade: dois problemas alheios chegam ao mesmo número.",
+ p1EulerT:"Identidade de Euler: a equação de Deus",p1EulerB:"Em 1748 Euler escreveu <span class='num'>e^(iπ)+1=0</span>, reunindo e, π, i, 0 e 1 numa linha. Seu significado geométrico é rotação: e^(ix) desenha um círculo; cada π gira meia volta, de 1 a -1, mais 1 dá zero.",
+ p1SpiralT:"Tudo é espiral",p1SpiralB:"Braços galácticos, furacões, órbitas e redemoinhos giram; DNA, proteínas, conchas e girassóis enrolam-se; ondas eletromagnéticas, spin do elétron e a própria luz são hélices. Todos compartilham <span class='num'>e^(ix)</span>. e aparece em ondas gravitacionais, mecânica quântica, equações de Maxwell e termodinâmica.",
+ p1LegacyT:"O legado do golpe bancário",p1LegacyB:"Funcionário e matemático acharam que haviam ganho — nenhum ganhou. Por mais fina que seja a capitalização, dobrar para no e vezes. Isso se tornou a base das finanças: juros compostos contínuos, precificação de opções e modelos de risco estão cheios de e.",
+ p2Kicker:"PARTE 02 · O axioma fatal",p2Title:"A estrutura profunda da era",p2Axiom:"Ontem ganhar dinheiro era aproveitar o dividendo de uma era em expansão; hoje é um jogo de soma zero em que as pessoas se esmagam na mesma faixa.",
+ p2Axiom2:"A raiz da inversão de riqueza não é falta de esforço, mas a inversão total da estrutura produtor-consumidor. As faixas velhas estão lotadas e as novas ainda não chegaram. Confusão, ansiedade, dívida e trabalhar mais para ficar mais pobre: a armadilha é estrutural, não pessoal.",
+ p2PastT:"I. Por que qualquer um ganhava dinheiro há 20 anos?",p2PastB:"A estrutura era simples: a maioria plantava no campo e poucos produziam e vendiam na cidade. Muitos consumidores, bens escassos; poucos produtores, menos vendedores. Demanda enorme, oferta mínima. Sem manual, sem modelo, sem IA: bastava sair do campo, ir à cidade e produzir ou vender. O mercado estava vazio. Não era seu talento: era a faixa vazia e a demografia.",
+ p2CollapseT:"II. Por que desde 2019 ninguém mais ganha?",p2CollapseB:"Vinte anos de migração épica: centenas de milhões foram às cidades — operários viraram produtores, vendedores ambulantes viraram comerciantes, empreendedores viraram concorrentes. O número de consumidores ficou estável e produtores e vendedores multiplicaram-se dezenas de vezes. Antes 100 consumidores atendiam 3 comerciantes; agora 100 consumidores esmagam 100 comerciantes. Essa é a causa do colapso do comércio físico e do lucro zero. 2019 marcou o esgotamento do velho dividendo; três anos de pandemia apagaram o que restava. Desde então: esforço não rende, diligência não converte, copiar o modelo antigo é morrer.",
+ p2GapT:"III. A absurdez máxima: faixa material cheia, faixa espiritual quebrada",p2GapB:"O tempo, a atenção e as necessidades das pessoas migraram para cultura e mente. Seis ou sete horas por dia no celular: dá para não comer, não dá para não rolar o feed. Necessidades materiais saturadas, espirituais famintas. A nova faixa de trilhões está diante de nós. A armadilha cruel: demanda enorme, mas 99% do conteúdo é lixo industrial — copiar e colar, falsas ideias, montagem com IA. Demanda de primeira linha, oferta de primeira linha inexistente.",
+ p2CopyT:"IV. Todos se copiam; ninguém sai",p2CopyB:"O ciclo de sobrevivência: você me copia, eu te copio; você segue uma moda, eu sigo. Todos se comparam a pessoas comuns que nunca emergiram — pobres imitando pobres, presos no ciclo inferior. O suposto dinheiro com IA, comércio em vídeos curtos, projetos privados e 'empreendedorismo leve' não criam consumo nem mercado novo: são truques velhos com narrativa nova. A IA apenas acelera a competição e o lixo. Cada 'oportunidade' é história, conceito e colheita.",
+ p2DeadlockT:"V. O bloqueio de três camadas",p2DeadlockB:"① <b>Faixas velhas mortas</b>: produção material, varejo e comércio tradicional superlotados — soma zero pura.<br>② <b>Faixas novas quebradas</b>: demanda espiritual explode, mas conteúdo de qualidade e oferta mental são raríssimos.<br>③ <b>Cognição travada</b>: as pessoas só copiam o lixo ao redor e seguem modas, cegas às oportunidades estruturais, se digladiando.",
+ p2TruthT:"VI. A verdade final da era",p2TruthB:"Antes você preenchia vazios materiais; amanhã preencherá vazios mentais. A era da escassez material acabou; a da pobreza espiritual começou. Nos próximos cinco ou dez anos, quem apenas produz, copia e segue será eliminado. A única faixa não lotada, realmente incremental e disruptiva: resolver a ansiedade, preencher lacunas cognitivas, curar as feridas da era, entregar valor espiritual escasso.",
+ p2TruthQuote:"Quem entendeu já rompeu o ciclo; quem não entendeu ficará preso para sempre.",p2QuestionT:"A pergunta da alma (autoexame obrigatório)",
+ p2QuestionB:"Os projetos que você persegue, os métodos que aprende, as modas que segue: estão apertando uma faixa material saturada ou tomando uma faixa espiritual vazia?",
+ p3Kicker:"PARTE 03 · Seis chaves que e dá ao EACO",p3Title:"Do limite composto ao Ciclo de Abundância",
+ p3Intro:"e não foi inventada por humanos — sempre esteve lá, esperando um matemático no balcão de um banco com um depósito. Da mesma forma, EACO não fabrica conceitos: descobre e conecta a energia positiva, a mentalidade positiva, a cooperação global e a otimização contínua existentes. Seis traduções da matemática de e em caminhos executáveis para o EACO:",
+ k1T:"① Juros compostos contínuos: trocar grandes saltos por microincrementos de alta frequência",k1B:"e vem de dividir um ano em infinitas partes. O EACO não deve depender de picos únicos: cada conteúdo, contribuição e colaboração deve gerar um pequeno incremento. Contribuições comunitárias, evolução cognitiva e retornos RWA se acumulam por capitalização contínua de alta frequência e pequeno valor. Frequência vence magnitude.",
+ k2T:"② Aceitar o teto: mudar de faixa em vez de alavancar",k2B:"Por mais rápida que seja a capitalização, dobrar para no e vezes. Isso explica o bloqueio das faixas materiais: aumentar a densidade numa faixa saturada só aproxima do teto. A ruptura do EACO é mudar o motor de crescimento do material para o espiritual — base teórica do Ciclo de Abundância.",
+ k3T:"③ Dupla hélice: material e espiritual são eixos ortogonais",k3B:"A identidade de Euler unifica crescimento (e) e rotação (i). O ciclo do EACO é modelado por e^(iθ): riqueza material no eixo real, riqueza espiritual no imaginário — ortogonais, sem se diluírem. A rotação pura não decai nem diverge: forma um ciclo sustentável.",
+ k4T:"④ A âncora 1/e: manter certeza no caos",k4B:"Embaralhar mostra que mesmo ao acaso cerca de 36,8% das cartas ficam fixas. Os 1,35 bilhão de oferta total e o LP 10% bloqueado permanentemente do EACO são âncoras assim — invariantes verificáveis num mercado volátil.",
+ k5T:"⑤ O ótimo 10/e: a alocação tem um ponto de ouro",k5B:"O produto do pau atinge o máximo em 10/e≈3,68 partes. A alocação do EACO não é 'quanto mais melhor': é preciso achar o ponto de ouro que e determina, evitando densidade excessiva ou dispersão.",
+ k6T:"⑥ Descobrir, não inventar: EACO é conector",k6B:"e é uma constante descoberta. Os quatro elementos do EACO — Energia Positiva × Mentalidade Positiva × Cooperação Global × Otimização Contínua — também não são invenções novas: conectam o consenso valioso existente da humanidade numa rede composta.",
+ loopT:"O Ciclo de Abundância · Abundance Loop",loopB:"Entrada: fluxo material (ativos RWA, economia tokenizada, rendimentos reais) + fluxo espiritual (conhecimento, conteúdo, cura, consenso) → Processador: os quatro elementos do EACO → Motor: capitalização contínua de e + rotação helicoidal e^(iθ) → Saída: riqueza material e espiritual crescendo juntas e devolvendo valor à Terra e à civilização humana → Restrição: toda civilização serve à civilização humana, incluído o EACO. Não é máquina de movimento perpétuo, mas um ciclo que reescreve o crescimento da extração de soma zero para a simbiose ortogonal.",
+ flow1:"Fluxo material + espiritual",flow2:"Processo dos quatro elementos",flow3:"Capitalização de e",flow4:"Ascensão helicoidal",flow5:"Retorno à Terra",loopFormula:"e^(iθ) = cos θ + i·sin θ ｜ lim(n→∞)(1+1/n)ⁿ = e",
+ p4Kicker:"PARTE 04 · Ásia e a Aldeia Global",p4Title:"Indústrias espirituais × como o EACO se conecta",p4Intro:"A faixa espiritual não é abstrata — está se tornando o maior incremento real da Ásia e da Aldeia Global. Oito direções, cada uma formando um ciclo fechado com o Ciclo de Abundância do EACO.",
+ ind1T:"① Educação cognitiva e evolução mental",ind1B:"Transforme o objetivo 'integrar 100 modelos cognitivos' em produtos: cursos, oficinas, mapas. O EACO é a camada de cooperação e incentivo que torna a difusão do conhecimento composta.",
+ ind2T:"② Criação de conteúdo profundo",ind2B:"Contra os 99% de lixo industrial: conteúdo longo, denso e verificável. O EACO incentiva a oferta de qualidade; os leitores votam com atenção.",
+ ind3T:"③ Cura psicológica e saúde emocional",ind3B:"A ansiedade é a ferida desta era. Atenção plena, companhia comunitária e valor emocional têm déficit enorme. 'Energia positiva × mentalidade positiva' do EACO mapeia diretamente para tokens de comunidade curativa.",
+ ind4T:"④ Turismo digital e IP cultural",ind4B:"IP cultural asiático, patrimônio imaterial e histórias urbanas on-chain; o RWA torna ativos culturais possuíveis e negociáveis. O EACO é a camada universal de conexão entre cidades.",
+ ind5T:"⑤ RWA: ativos reais on-chain",ind5B:"Levar ativos reais (imóveis, arte, recebíveis) à cadeia para tornar o fluxo material verificável — a entrada do lado 'riqueza material' do ciclo.",
+ ind6T:"⑥ Cooperação comunitária e governança DAO",ind6B:"A forma operacional da 'cooperação global': governança on-chain organiza indivíduos dispersos em redes de baixo custo, decisões transparentes e contribuições rastreáveis.",
+ ind7T:"⑦ Terra sustentável e economia verde",ind7B:"A camada de execução de 'promover o desenvolvimento sustentável': energia verde, ativos de carbono e restauração ecológica ligados à captura de valor do EACO.",
+ ind8T:"⑧ Tradução intercultural e conexão",ind8B:"A linguagem é o protocolo de transmissão do valor espiritual. Conteúdo multilíngue, tradução entre civilizações e comunidades locais fazem o ciclo cobrir de verdade a Aldeia Global.",
+ p4Cta:"A era da escassez material acabou; a da pobreza espiritual começou. O lugar do EACO está nessa única faixa sem multidões.",
+ p5Kicker:"PARTE 05 · Recursos autorizados",p5Title:"Recursos e links do EACO(e)",brandDesc:"Earth's Best Coin = EACO = E | Chinês: 地球最好币. O melhor token AI + RWA + Web3 na Solana.",
+ caLabel:"Endereço do contrato (Solana Mint)",supplyLabel:"Oferta circulante global",supplyValue:"1,35 bilhão (13,5 亿枚)",lpLabel:"LP",lpValue:"10% bloqueado permanentemente",fourLabel:"Quatro elementos",
+ fourAll:"EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization<br>EACO = 正能量 × 积极态度 × 全球协作 × 持续优化<br>Equivalente inicial: Energy × Attitude × Cooperation × Optimization (mesma sigla, explicações mútuas — não dois conceitos distintos)",
+ goalsLabel:"Cinco objetivos centrais",goalsAll:"1. Elevar a cognição individual<br>2. Melhorar a eficiência organizacional<br>3. Impulsionar a civilização social<br>4. Promover o desenvolvimento sustentável da Terra<br>5. Integrar 100 modelos cognitivos",
+ principleLabel:"Princípio supremo",principle:"Toda civilização serve à civilização humana, incluído o EACO.",linksLabel:"Links úteis",linkOfficial:"Site oficial",linkOrb:"Dados do token",
+ disclaimer:"Aviso: este conteúdo não é recomendação de investimento; criptoativos são muito voláteis e podem causar perdas significativas. Verifique você mesmo o endereço do contrato e cumpra as leis locais.",
+ antiFake:"Confira o endereço do contrato — cuidado com tokens falsos.",footerBottom:"Whitepaper da Constante Cósmica EACO e · Edição Ciclo de Abundância"
+}
+,ru:{
+ navHero:"Обзор",navE:"Константа e",navAxiom:"Аксиома",navLoop:"Развитие EACO",navSpirit:"Духовное измерение",navInfo:"Ресурсы",
+ langLabel:"Язык / Валюта",themeLabel:"Стиль",themeCosmic:"Космическая пустота",themeEditorial:"Минимализм",themeVerdant:"Зелёное изобилие",
+ heroKicker:"Белая книга космической константы EACO e · v0.1",heroTitle:"Константа <em>e</em> × Петля изобилия",
+ heroSub:"От предела сложных процентов к космическим спиралям, от материальной конкуренции к духовному приросту — полный вывод того, как Земля EACO строит Петлю изобилия.",
+ heroManifestoLabel:"УКАЗ ОТКРЫТИЯ",heroManifesto:"Я приказываю Земле EACO немедленно установить Петлю изобилия, чтобы материальное и духовное богатство текли в Землю EACO одновременно.",
+ heroMeta:"EARTH'S BEST COIN · Лучшая монета Земли",heroMeta2:"E ≡ e · 1,35 млрд · LP 10% заблокирован навсегда",
+ p1Kicker:"ЧАСТЬ 01 · Заводские настройки Вселенной",p1Title:"Константа e: потолок любого роста",p1Intro:"Она скрыта в банковских окнах, сломанных палках, перетасованных картах, спиральных галактиках и волновых функциях. Она не изобретена — она обнаружена.",
+ p1BankT:"Банк со 100% процентами",p1BankB:"Более трёх веков назад европейский банк запустил продукт со 100% годовых. Якоб Бернулли заподозрил неладное: полугодовые 50% дают 1,5×1,5=<span class='num'>2,25</span>; месячные 1/12 — <span class='num'>(1+1/12)¹²≈2,613</span>; ежедневные <span class='num'>(1+1/365)³⁶⁵≈2,7146</span>; почасовые ≈<span class='num'>2,7181</span>. Чем быстрее капитализация, тем больше денег — но никогда не выше потолка.",
+ p1LimitT:"2,718281828459… невыразимый предел",p1LimitB:"Этот потолок — <span class='num'>lim(n→∞)(1+1/n)ⁿ = e ≈ 2,718281828459045</span>. Ни дроби, ни периода, бесконечная и непериодическая — как π, выкопанная из природы. Бернулли встретил её в 1683 году и не понял сокровища; название она получила почти через тридцать лет после его смерти.",
+ p1StickT:"То же число в палке",p1StickB:"Разрежьте палку длиной 10 м так, чтобы произведение было максимальным: 2 части <span class='num'>25</span>, 3 — <span class='num'>37,04</span>, 4 — <span class='num'>39,06</span>, 5 снова <span class='num'>32</span>. Исчисление даёт <span class='num'>10/e≈3,68</span> — ближайшее целое 4.",
+ p1ShuffleT:"1/e в перетасовке",p1ShuffleB:"Перетасовав 52 карты, вероятность того, что ни одна не останется на месте, стремится к <span class='num'>1/e≈36,8%</span>. Экстремум и вероятность — две чужые задачи приходят к одному числу.",
+ p1EulerT:"Тождество Эйлера: уравнение Бога",p1EulerB:"В 1748 году Эйлер написал <span class='num'>e^(iπ)+1=0</span>, собрав e, π, i, 0 и 1 в одну строку. Его геометрия — вращение: e^(ix) описывает окружность, каждый π — полоборота, от 1 к -1, плюс 1 даёт ноль.",
+ p1SpiralT:"Всё — спираль",p1SpiralB:"Рукава галактик, ураганы, орбиты и водовороты вращаются; ДНК, белки, ракушки и подсолнухи закручиваются; электромагнитные волны, спин электрона и сам свет — спирали. Всё описано <span class='num'>e^(ix)</span>. e есть в гравитационных волнах, квантовой механике, уравнениях Максвелла и термодинамике.",
+ p1LegacyT:"Наследие банковской уловки",p1LegacyB:"И служащий, и математик думали, что выиграли — не выиграл никто. Как ни дроби период, удвоение упирается в e раз. Это стало фундаментом финансов: непрерывные проценты, оценка опционов и модели риска полны e.",
+ p2Kicker:"ЧАСТЬ 02 · Убийственная аксиома",p2Title:"Глубокая структура эпохи",p2Axiom:"Раньше зарабатывать — значит пользоваться дивидендом расширяющейся эпохи; теперь это игра с нулевой суммой, где люди давят друг друга в одной колее.",
+ p2Axiom2:"Корень переворота богатства — не недостаток стараний, а полный переворот структуры производитель-потребитель. Старые колеи забиты, новые ещё не пришли. Растерянность, тревога, долги и всё более тяжёлая работа при растущей бедности — ловушка структурная, а не личная.",
+ p2PastT:"I. Почему 20 лет назад зарабатывал кто угодно?",p2PastB:"Структура была простой: большинство работало в поле, немногие производили и продавали в городе. Много потребителей, мало товаров; мало производителей, ещё меньше продавцов. Огромный спрос, крошечное предложение. Без методики, модели, ИИ — достаточно было уйти из деревни, прийти в город и начать производить или торговать. Рынок был пустым. Это не ваш гений: это пустая колея и демография.",
+ p2CollapseT:"II. Почему после 2019 все перестали зарабатывать?",p2CollapseB:"Двадцать лет эпической миграции: сотни миллионов ушли в города — рабочие стали производителями, торговцы с лотков — продавцами, предприниматели — конкурентами. Число потребителей почти не изменилось, а производителей и продавцов выросло в десятки раз. Раньше 100 потребителей обслуживали 3 коммерсантов; теперь 100 потребителей давят 100 коммерсантов. Это корень краха офлайн-торговли и нулевой прибыли. 2019 стал точкой исчерпания старого дивиденда, три года пандемии стёрли остатки. С тех пор: труд не оплачивается, старание не конвертируется, копирование старой модели означает смерть.",
+ p2GapT:"III. Величайший абсурд: материальная колея заполнена, духовная сломана",p2GapB:"Время, внимание и потребности людей перешли к культуре и разуму. Шесть-семь часов в день в телефоне: можно не поесть, нельзя не листать. Материальные потребности насыщены, духовные голодны. Новая триллионная колея прямо перед нами. Жесткая ловушка: спрос огромен, но 99% контента — индустриальный мусор — копипаст, ложные идеи, сборка при помощи ИИ. Высший спрос, высшего предложения нет.",
+ p2CopyT:"IV. Все копируют друг друга, никто не вырывается",p2CopyB:"Цикл выживания: ты копируешь меня, я копирую тебя; ты гонишься за трендом, я за ним же. Все сравнивают себя с обычными людьми, которые так и не вырвались — бедные подражают бедным, запертые в нижнем круге. Так называемые деньги на ИИ, торговля в коротких видео, приватные проекты и «лёгкий предпринимательский путь» не создают нового потребления или рынка — это старые трюки в новой упаковке. ИИ лишь ускоряет конкуренцию и мусор. Каждый «шанс» — история, концепт и сбор урожая.",
+ p2DeadlockT:"V. Трёхслойный тупик",p2DeadlockB:"① <b>Старые колеи мертвы</b>: материальное производство, розница и традиционная торговля переполнены — чистая нулевая сумма.<br>② <b>Новые колеи сломаны</b>: духовный спрос взрывается, но качественный контент и ментальное предложение крайне дефицитны.<br>③ <b>Познание заперто</b>: люди копируют только мусор вокруг и гонятся за трендами, не видя структурных возможностей и истребляя друг друга.",
+ p2TruthT:"VI. Высшая правда эпохи",p2TruthB:"Раньше вы заполняли материальные пустоты; теперь — ментальные. Эпоха материального дефицита закончилась, эпоха духовной бедности началась. За пять-десять лет все, кто только производит, копирует и следует, будут отсеяны. Единственная незаполненная, действительно растущая и прорывная колея: решать тревогу, заполнять когнитивные пробелы, исцелять раны эпохи, давать дефицитную духовную ценность.",
+ p2TruthQuote:"Кто понял — уже вырвался; кто нет — останется в ловушке на всю жизнь.",p2QuestionT:"Вопрос души (обязательная самопроверка)",
+ p2QuestionB:"Проекты, которые вы ведёте, методы, которые изучаете, тренды, за которыми гонитесь, — давят ли они заполненную материальную колею или захватывают пустую духовную?",
+ p3Kicker:"ЧАСТЬ 03 · Шесть ключей, которые e даёт EACO",p3Title:"От предела процентов к Петле изобилия",
+ p3Intro:"e не была изобретена людьми — она всегда была там, ожидая математика у банковского окна с вкладом. Так же EACO не изобретает концепты: она обнаруживает и соединяет существующие позитивную энергию, позитивный настрой, глобальное сотрудничество и постоянную оптимизацию. Шесть переводов математики e в исполнимые пути EACO:",
+ k1T:"① Непрерывные сложные проценты: заменить большие рывки высокочастотными микро-приростами",k1B:"e происходит от бесконечного дробления года. EACO не должна опираться на разовые всплески: каждый контент, вклад и сотрудничество должен давать малый прирост. Вклады сообщества, когнитивный рост и доходы RWA накапливаются высокочастотными микро-суммами. Частота важнее величины.",
+ k2T:"② Принять потолок: менять колею, а не добавлять рычаг",k2B:"Как ни быстра капитализация, удвоение упирается в e раз. Это объясняет тупик материальных колей: в насыщенной колее рост плотности лишь приближает к потолку. Прорыв EACO — переключение двигателя с материального на духовный: теоретическая основа Петли изобилия.",
+ k3T:"③ Двойная спираль: материальное и духовное — ортогональные оси",k3B:"Тождество Эйлера объединяет рост (e) и вращение (i). Петля EACO моделируется как e^(iθ): материальное богатство на вещественной оси, духовное на мнимой — ортогональные, не разбавляющие друг друга. Чистое вращение не затухает и не расходится, образуя устойчивый цикл.",
+ k4T:"④ Якорь 1/e: сохранить определённость в хаосе",k4B:"Перетасовка показывает, что даже случайно около 36,8% карт остаются на местах. 1,35 млрд общего предложения и LP 10%, заблокированный навсегда, в EACO — такие якоря: проверяемые инварианты на волатильном рынке.",
+ k5T:"⑤ Оптимум 10/e: у распределения есть золотая точка",k5B:"Произведение палки максимально при 10/e≈3,68 частях. Распределение ресурсов EACO — не «чем больше, тем лучше»: нужно найти определённую e золотую точку, избегая избыточной плотности и разреженности.",
+ k6T:"⑥ Открытие, а не изобретение: EACO — соединитель",k6B:"e — открытая константа. Четыре элемента EACO — Позитивная Энергия × Позитивный Настрой × Глобальное Сотрудничество × Постоянная Оптимизация — тоже не новые изобретения: они соединяют существующий ценный консенсус человечества в сеть сложных процентов.",
+ loopT:"Петля изобилия · Abundance Loop",loopB:"Вход: материальный поток (активы RWA, токен-экономика, реальная доходность) + духовный поток (познание, контент, исцеление, консенсус) → Процессор: четыре элемента EACO → Двигатель: непрерывные проценты e + спиральное вращение e^(iθ) → Выход: материальное и духовное богатство растут вместе, возвращаясь к Земле и человеческой цивилизации → Ограничение: всякая цивилизация служит человеческой, включая EACO. Это не вечный двигатель, а цикл, переписывающий рост от нулевой игры к ортогональному симбиозу.",
+ flow1:"Материальный + духовный поток",flow2:"Обработка четырьмя элементами",flow3:"Проценты e",flow4:"Спиральный подъём",flow5:"Возврат Земле",loopFormula:"e^(iθ) = cos θ + i·sin θ ｜ lim(n→∞)(1+1/n)ⁿ = e",
+ p4Kicker:"ЧАСТЬ 04 · Азия и Глобальная деревня",p4Title:"Духовные отрасли × как подключается EACO",p4Intro:"Духовная колея — не абстракция: она становится крупнейшим реальным приростом Азии и Глобальной деревни. Восемь направлений, каждое образует замкнутый цикл с Петлёй изобилия EACO.",
+ ind1T:"① Когнитивное образование и рост разума",ind1B:"Превратите цель «интегрировать 100 когнитивных моделей» в продукты: курсы, воркшопы, карты. EACO — слой сотрудничества и поощрения, делающий распространение знаний сложным процентом.",
+ ind2T:"② Создание глубокого контента",ind2B:"Против 99% индустриального мусора: длинный контент с когнитивной плотностью и проверяемостью. EACO поощряет качественное предложение; читатели голосуют вниманием.",
+ ind3T:"③ Психологическое исцеление и эмоциональное здоровье",ind3B:"Тревога — рана этой эпохи. Осознанность, поддержка сообщества и эмоциональная ценность в огромном дефиците. «Позитивная энергия × позитивный настрой» EACO напрямую отображается в токены исцеляющего сообщества.",
+ ind4T:"④ Цифровой туризм и культурная IP",ind4B:"Азиатская культурная IP, нематериальное наследие и истории городов на цепочке; RWA делает культурные активы удерживаемыми и торгуемыми. EACO — универсальный слой связи между городами.",
+ ind5T:"⑤ RWA: реальные активы на цепочке",ind5B:"Перенести реальные активы (недвижимость, искусство, дебиторскую задолженность) в цепочку, чтобы материальный поток стал проверяемым — вход на стороне «материального богатства» петли.",
+ ind6T:"⑥ Общинное сотрудничество и DAO-управление",ind6B:"Рабочая форма «глобального сотрудничества»: ончейн-управление объединяет разрозненных людей в низкозатратные сети с прозрачными решениями и отслеживаемым вкладом.",
+ ind7T:"⑦ Устойчивая Земля и зелёная экономика",ind7B:"Исполнительный слой цели «содействовать устойчивому развитию»: зелёная энергия, углеродные активы и экологическое восстановление связаны с захватом стоимости EACO.",
+ ind8T:"⑧ Межкультурный перевод и связь",ind8B:"Язык — протокол передачи духовной ценности. Многоязычный контент, перевод между цивилизациями и локальные сообщества позволяют петле реально покрыть Глобальную деревню.",
+ p4Cta:"Эпоха материальной скудости закончилась; эпоха духовной бедности началась. Место EACO — на единственной незаполненной колее.",
+ p5Kicker:"ЧАСТЬ 05 · Авторитетные ресурсы",p5Title:"Ресурсы и ссылки EACO(e)",brandDesc:"Earth's Best Coin = EACO = E | по-китайски: 地球最好币. Лучший AI + RWA + Web3 токен в Solana.",
+ caLabel:"Адрес контракта (Solana Mint)",supplyLabel:"Мировое обращение",supplyValue:"1,35 млрд (13,5 亿枚)",lpLabel:"LP",lpValue:"10% заблокирован навсегда",fourLabel:"Четыре элемента",
+ fourAll:"EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization<br>EACO = 正能量 × 积极态度 × 全球协作 × 持续优化<br>Ранний эквивалент: Energy × Attitude × Cooperation × Optimization (та же аббревиатура, взаимное объяснение — не два разных понятия)",
+ goalsLabel:"Пять главных целей",goalsAll:"1. Повысить познание индивида<br>2. Повысить эффективность организаций<br>3. Двигать человеческую цивилизацию вперёд<br>4. Содействовать устойчивому развитию Земли<br>5. Интегрировать 100 когнитивных моделей",
+ principleLabel:"Высший принцип",principle:"Всякая цивилизация служит человеческой цивилизации, включая EACO.",linksLabel:"Полезные ссылки",linkOfficial:"Официальный сайт",linkOrb:"Данные токена",
+ disclaimer:"Дисклеймер: этот материал не является инвестиционной рекомендацией; криптоактивы крайне волатильны и могут привести к серьёзным убыткам. Самостоятельно проверьте адрес контракта и соблюдайте местное законодательство.",
+ antiFake:"Проверьте адрес контракта — остерегайтесь поддельных токенов.",footerBottom:"Белая книга космической константы EACO e · Издание Петли изобилия"
+}
+,ja:{
+ navHero:"概要",navE:"自然定数 e",navAxiom:"开篇の公理",navLoop:"EACO の発展",navSpirit:"精神文明の方向",navInfo:"資料とリンク",
+ langLabel:"言語 / 通貨",themeLabel:"ページスタイル",themeCosmic:"宇宙の深淵",themeEditorial:"杂志ミニマル",themeVerdant:"豊かさの生態",
+ heroKicker:"EACO e 宇宙定数ホワイトペーパー · v0.1",heroTitle:"自然定数 <em>e</em> × 豊かさのループ",
+ heroSub:"複利の極限から宇宙の螺旋へ、物質の内巻きから精神の増分へ——EACO 地球が豊かさのループをどう構築するかの完全な推論。",
+ heroManifestoLabel:"冒頭の命令",heroManifesto:"私は EACO 地球に命じる。ただちに豊かさのループを確立し、物質的富と精神的富を同時に EACO 地球へ流入させよ。",
+ heroMeta:"EARTH'S BEST COIN · 地球最高のコイン",heroMeta2:"E ≡ e · 13.5 億枚 · LP 10% 永久ロック",
+ p1Kicker:"第 1 部 · 宇宙の工場出荷設定",p1Title:"自然定数 e：すべての成長の天井",p1Intro:"銀行の窓口、折れた棒、混ぜたトランプ、渦巻き銀河、波動関数の中に潜む。これは発明されたのではなく、発見された。",
+ p1BankT:"年利 100% の銀行",p1BankB:"三百年前、ヨーロッパの銀行が年利 100% の商品を出した。ヤコブ・ベルヌーイは疑った——半年 50% なら 1.5×1.5=<span class='num'>2.25</span>、月 1/12 なら <span class='num'>(1+1/12)¹²≈2.613</span>、日ごと <span class='num'>(1+1/365)³⁶⁵≈2.7146</span>、時間ごと ≈<span class='num'>2.7181</span>。複利を細かくするほど増えるが、決して天井を超えない。",
+ p1LimitT:"2.718281828459…… 名づけえぬ極限",p1LimitB:"その天井は <span class='num'>lim(n→∞)(1+1/n)ⁿ = e ≈ 2.718281828459045</span>。分数も循環もなく、無限に続く非循環小数——π と同じく自然から「掘り出された」定数。ベルヌーイは 1683 年に出会いながら宝とは気づかず、命名は死後およそ 30 年だった。",
+ p1StickT:"一本の棒に同じ数字",p1StickB:"10 メートルの棒を切って積を最大にする：2 分割 <span class='num'>25</span>、3 分割 <span class='num'>37.04</span>、4 分割 <span class='num'>39.06</span>、5 分割で <span class='num'>32</span> に戻る。微分積分の答えは <span class='num'>10/e≈3.68</span>——最も近い整数は 4。",
+ p1ShuffleT:"シャッフルに現れる 1/e",p1ShuffleB:"52 枚を十分に混ぜたとき「一枚も元の位置にない」確率は <span class='num'>1/e≈36.8%</span> に収束する。極値と確率、無関係な二つの問題が同じ数字にぶつかる。",
+ p1EulerT:"オイラーの恒等式：神の公式",p1EulerB:"1748 年、オイラーは <span class='num'>e^(iπ)+1=0</span> を書いた。e、π、i、そして人間が作った 0 と 1 を一行に。幾何的意味は回転——e^(ix) は成長曲線ではなく円を描き、π ごとに半周し、1 から -1 へ、+1 して零になる。",
+ p1SpiralT:"万物は螺旋",p1SpiralB:"銀河の腕、台風、惑星の軌道、渦が回る。DNA、タンパク質、巻き貝、ひまわりの種が螺旋を描く。電磁波、電子のスピン、光そのものも螺旋。すべて <span class='num'>e^(ix)</span> で表される。重力波、量子力学、マックスウェルの方程式、熱力学にも e がある。",
+ p1LegacyT:"銀行の駆け引きが残したもの",p1LegacyB:"行員も数学者も得したと思ったが、どちらも得しなかった。どんなに細かく割っても倍増は e 倍で止まる。これは金融の基礎となった——連続複利、オプション価格付け、リスクモデルは e で満ちている。",
+ p2Kicker:"第 2 部 · 开篇の決定的公理",p2Title:"時代の底层構造",p2Axiom:"過去にお金を稼ぐとは時代の増分配当を食うことだった。今は、同じレースで人々が押し合うゼロサムゲームだ。",
+ p2Axiom2:"貧富逆転の根本は努力不足ではない。社会の「生産者・消費者構造」が完全に逆転し、古いレースは満員で、新しいレースはまだ着地していない。迷い、不安、借金、頑張るほど貧しくなる——それは能力ではなく構造の問題だ。",
+ p2PastT:"一、なぜ 20 年前は誰でも儲かったのか？",p2PastB:"構造は単純だった。大多数は農村で農耕し、都市で生産・販売する者は少ない。消費者は多く物は乏しく、生産者は少なく販売者はさらに少ない。巨大な需要、極小の供給。ノウハウもモデルも AI も要らなかった——村を出て街へ行き、作るか売ればいい。市場は空だった。あなたの才能ではなく、空いたレースと人口構造が支えていた。",
+ p2CollapseT:"二、なぜ 2019 年以降、誰も儲からなくなったのか？",p2CollapseB:"20 年で壮大な人口移動が起きた。数億人が都市へ——工場労働者は生産者に、露店商は販売者に、起業家は競争相手になった。消費者数はほぼ変わらないのに、生産者と販売者は数十倍に。以前は 100 人の消費者を 3 人の商人が支えていた。今は 100 人の消費者が 100 人の商人を潰す。これが実体経済崩壊と利益ゼロの根本原因だ。2019 年は古い配当の限界点、パンデミックの三年で残りも消えた。以来、努力は報われず、勤勉は換金されず、古い型の模倣は死を意味する。",
+ p2GapT:"三、最大の矛盾：物質レースは満員、精神レースは途絶",p2GapB:"人々の時間・注意・欲求は文化と心へ向かった。一日 6〜7 時間スマホ——食事は抜けても、スクロールは抜けない。物質的欲求は飽和し、精神的欲求は飢えている。新たな数兆円の増分レースは目の前にある。しかし残酷な行き詰まり：巨大な需要があるのに、コンテンツの 99% は産業ゴミ——コピペ、偽の洞察、AI のはぎはぎ。最高の需要に、最高の供給がない。",
+ p2CopyT:"四、全員が「宿題を写し合い」、誰も抜け出せない",p2CopyB:"生存のループ：あなたが私を写し、私があなたを写す。あなたが流行を追い、私も追う。誰もが目の前の平凡な人を目標にする——貧しい者が貧しい者を模倣し、底の輪から出られない。いわゆる AI 稼ぎ、ショート動画物販、プライベートドメイン、軽起業は新たな消費も市場も生まない。ただの古い手口の言い換えだ。AI は競争とゴミを加速させるだけ。すべての「風口」は物語、概念、そして刈り取りだ。",
+ p2DeadlockT:"五、三層の行き詰まり",p2DeadlockB:"① <b>古いレースは死んだ</b>：物質生産、小売、伝統商売は過密で純粋なゼロサム。<br>② <b>新しいレースは途絶</b>：精神需要は爆発するが、良質なコンテンツと深い認知、心の供給は極端に少ない。<br>③ <b>認知がロック</b>：周囲の粗悪な模倣と流行だけを追い、構造的機会が見えず、内輪で潰し合う。",
+ p2TruthT:"六、時代の最終真理",p2TruthB:"過去は物質の空白を埋める稼ぎ方、未来は心の空白を埋める稼ぎ方。物質不足の時代は終わり、精神貧乏の時代が始まった。この先五年、十年、生産・運搬・模倣しかしない者は淘汰される。唯一混んでおらず、唯一の巨大な増分で、唯一突破できるレース——不安を解き、認知の穴を埋め、時代の病を癒し、希少な精神的価値を出すこと。",
+ p2TruthQuote:"理解した者はすでに抜け出している。理解しない者は一生内巻きの中にいる。",p2QuestionT:"魂の問い（強制自省）",
+ p2QuestionB:"いま必死に追うプロジェクト、学ぶ方法、追随する流行は、すでに満員の物質レースを混み合わせているのか、それとも空いた精神価値レースを確保しているのか？",
+ p3Kicker:"第 3 部 · e が EACO に授ける六つの鍵",p3Title:"複利の極限から豊かさのループへ",
+ p3Intro:"e は人間が発明したのではない。ずっとそこにあり、銀行の窓口で預金のために数学者を待っていた。同じように EACO は概念を造らず、既存のポジティブなエネルギー、前向きな姿勢、世界的協力、継続的な最適化を「発見して接続する」。e の数学を EACO の実行可能な六つの道に翻訳する：",
+ k1T:"① 連続複利：大きな跳躍を高頻度の微小増分に変える",k1B:"e は一年を無限に細かく刻むことから生まれる。EACO は一度きりの急騰に頼らず、すべてのコンテンツ、貢献、協力が小さな増分を生むべきだ。コミュニティ貢献、認知の向上、RWA 収益は高頻度・少額の連続複利で積み上がる。頻度が規模に勝つ。",
+ k2T:"② 天井を認める：レバレッジではなくレースを替える",k2B:"どんなに速く複利を回しても倍増は e 倍で止まる。これは物質レースの内巻き行き詰まりを説明する。飽和したレースで密度を上げても天井に近づくだけ。EACO の突破は成長エンジンを物質から精神へ切り替えること——豊かさループの理論的根拠だ。",
+ k3T:"③ ダブルヘリックス：物質と精神は直交する二軸",k3B:"オイラーの恒等式は成長 (e) と回転 (i) を統一する。EACO のループは e^(iθ) でモデル化される：物質的富は実軸、精神的富は虚軸、直交して互いを薄めない。純粋な回転は減衰も発散もせず、持続可能な循環をつくる。",
+ k4T:"④ 1/e の錨：混沌の中で確実性を保つ",k4B:"シャッフルは、ランダムでも約 36.8% のカードが元の位置に残ることを示す。EACO の 13.5 億の総供給と 10% 永久ロック LP はそんな錨だ——変動する市場で検証可能な不変量。",
+ k5T:"⑤ 10/e の最適：資源配分には黄金点がある",k5B:"棒の積は 10/e≈3.68 分割で最大になる。EACO の配分は「多ければ多いほど良い」ではない。e が決める黄金点を見つけ、過密と過散を避けるべきだ。",
+ k6T:"⑥ 発見であって発明でない：EACO はConnector",k6B:"e は発見された定数だ。EACO の四要素——ポジティブ・エネルギー × ポジティブ・マインドセット × グローバル・コラボレーション × 継続的最適化——も新しい発明ではない。人類の既存の良質な共識を複利ネットワークへ繋ぐ。",
+ loopT:"豊かさのループ · Abundance Loop",loopB:"入力：物質の流れ（RWA 資産、トークン経済、実収益）+ 精神の流れ（認知、コンテンツ、癒し、共識）→ プロセッサ：EACO の四要素 → エンジン：e の連続複利 + e^(iθ) の螺旋回転 → 出力：物質と精神の富が共に成長し、地球と人類文明へ還元 → 制約：すべての文明は人類文明に奉仕する。EACO も例外ではない。これは永久機関ではなく、成長を「ゼロサムの搾取」から「直交する共生」へ書き換える循環構造だ。",
+ flow1:"物質 + 精神の流れ",flow2:"四要素の処理",flow3:"e の複利",flow4:"螺旋の上昇",flow5:"地球への還元",loopFormula:"e^(iθ) = cos θ + i·sin θ ｜ lim(n→∞)(1+1/n)ⁿ = e",
+ p4Kicker:"第 4 部 · アジアと地球村",p4Title:"精神文明の産業方向 × EACO の接続方法",p4Intro:"精神のレースは架空の話ではない。アジアひいては地球村最大の実在的増分になりつつある。以下八つの方向は、それぞれ EACO の豊かさループと閉じた循環を形成できる。",
+ ind1T:"① 認知教育と心の向上",ind1B:"「100 の認知モデルの融合」という中核目標を製品化する——講座、ワークショップ、認知マップ。EACO は協力とインセンティブの層として、知識の伝播そのものを複利にする。",
+ ind2T:"② 深いコンテンツ制作",ind2B:"99% の産業ゴミに対抗し、認知密度が高く検証可能な長文を。EACO はトークンで質の高い供給を激励し、読者は注意で投票する。",
+ ind3T:"③ 心理的癒しと感情の健康",ind3B:"不安はこの時代の病だ。マインドフルネス、コミュニティの寄り添い、感情的価値サービスに巨大な不足がある。EACO の「ポジティブなエネルギー × 前向きな姿勢」は癒しコミュニティ・トークンへ直接写像できる。",
+ ind4T:"④ デジタル観光と文化 IP",ind4B:"アジアの文化 IP、無形遺産、都市の物語をオンチェーンへ。RWA により文化資産が保有・流通可能になる。EACO は都市間協力の普遍的な接続層だ。",
+ ind5T:"⑤ RWA 実物資産のオンチェーン化",ind5B:"不動産、美術品、売掛金などの実物資産をチェーン上へ移し、物質の流れを検証可能にする——ループの「物質的富」側の入口だ。",
+ ind6T:"⑥ コミュニティ協力と DAO ガバナンス",ind6B:"「グローバル協力」の運用形。オンチェーンガバナンスが散在する個人を低コストな協力ネットワークに組織し、意思決定は透明で貢献は追跡可能。",
+ ind7T:"⑦ 持続可能な地球とグリーン経済",ind7B:"「地球の持続的発展の促進」目標の実行層：再生可能エネルギー、カーボン資産、生態系修復を EACO の価値捕捉と連動させる。",
+ ind8T:"⑧ 異文化翻訳と接続",ind8B:"言語は精神的価値の伝送プロトコルだ。多言語コンテンツ、文明間の翻訳、ローカルコミュニティが、ループを文字通り地球村全体へ届ける。",
+ p4Cta:"物質不足の時代は終わり、精神貧乏の時代が始まった。EACO の居場所は、この唯一混んでいないレースの上にある。",
+ p5Kicker:"第 5 部 · 権威ある資料",p5Title:"EACO(e) の資料と常用リンク",brandDesc:"Earth's Best Coin = EACO = E ｜ 中国語：地球最好币。Solana 上の最高の AI + RWA + Web3 トークン。",
+ caLabel:"コントラクトアドレス（Solana Mint）",supplyLabel:"地球全体の流通総量",supplyValue:"13.5 億枚（1.35 billion）",lpLabel:"LP",lpValue:"10% 永久ロック",fourLabel:"四要素",
+ fourAll:"EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization<br>EACO = 正能量 × 积极态度 × 全球协作 × 持续优化<br>初期の等価表現：Energy × Attitude × Cooperation × Optimization（同じ略語、相互に説明し合う——二つの別概念ではない）",
+ goalsLabel:"中核目標（五条）",goalsAll:"1. 个体の認知を高める<br>2. 組織の効率を上げる<br>3. 社会文明の進歩を推し進める<br>4. 地球の持続可能な発展を促進する<br>5. 100 の認知モデルを融合する",
+ principleLabel:"最高原則",principle:"すべての文明は人類文明に奉仕する。EACO も例外ではない。",linksLabel:"常用リンク",linkOfficial:"公式サイト",linkOrb:"トークンデータ",
+ disclaimer:"免責事項：本内容は投資助言ではありません。暗号資産は価格変動が激しく、重大な損失が生じる可能性があります。コントラクトアドレスをご自身で確認し、現地の法令・規制を遵守してください。",
+ antiFake:"コントラクトアドレスを確認し、偽トークンに注意してください。",footerBottom:"EACO e 宇宙定数ホワイトペーパー · 豊かさループ版"
+}
+};
+
+/* ================= 语言元数据：前十大语言 + 货币符号 ================= */
+const LANGS=[
+ {code:"zh",name:"中文",cur:"CNH",flag:"🇨🇳"},
+ {code:"en",name:"English",cur:"$",flag:"🇺🇸"},
+ {code:"hi",name:"हिन्दी",cur:"₹",flag:"🇮🇳"},
+ {code:"es",name:"Español",cur:"€",flag:"🇪🇸"},
+ {code:"fr",name:"Français",cur:"€",flag:"🇫🇷"},
+ {code:"ar",name:"العربية",cur:"$",flag:"🌐",rtl:true},
+ {code:"bn",name:"বাংলা",cur:"৳",flag:"🇧🇩"},
+ {code:"pt",name:"Português",cur:"R$",flag:"🇧🇷"},
+ {code:"ru",name:"Русский",cur:"₽",flag:"🇷🇺"},
+ {code:"ja",name:"日本語",cur:"¥",flag:"🇯🇵"}
+];
+const THEMES=[
+ {id:"cosmic",key:"themeCosmic"},{id:"editorial",key:"themeEditorial"},{id:"verdant",key:"themeVerdant"}
+];
+
+let lang="zh", theme="cosmic";
+try{ const s=JSON.parse(localStorage.getItem("eacoWP")||"{}"); if(s.lang&&I18N[s.lang])lang=s.lang; if(s.theme&&THEMES.some(t=>t.id===s.theme))theme=s.theme; }catch(e){}
+
+function render(){
+  const d=I18N[lang]||I18N.zh;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(LANGS.find(l=>l.code===lang)||{}).rtl?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(d[k]!=null)el.textContent=d[k];});
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{const k=el.getAttribute("data-i18n-html");if(d[k]!=null)el.innerHTML=d[k];});
+  document.getElementById("langSwitch").innerHTML=LANGS.map(l=>`<button data-lang="${l.code}" class="${l.code===lang?'on':''}">${l.flag} ${l.name} <span style="opacity:.7">${l.cur}</span></button>`).join("");
+  document.getElementById("themeSwitch").innerHTML=THEMES.map(t=>`<button data-theme="${t.id}" class="theme-dot ${t.id===theme?'on':''}">${d[t.key]}</button>`).join("");
+  document.body.setAttribute("data-theme",theme);
+  document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;save();render();});
+  document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{theme=b.dataset.theme;save();render();});
+  document.title=d.heroKicker;
+}
+function save(){try{localStorage.setItem("eacoWP",JSON.stringify({lang,theme}));}catch(e){}}
+(function stars(){const box=document.getElementById("starfield");let h="";for(let i=0;i<90;i++){h+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*4).toFixed(2)}s"></i>`;}box.innerHTML=h;})();
+render();
+</script>
+</body>
+</html>
