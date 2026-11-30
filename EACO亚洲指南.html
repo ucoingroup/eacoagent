@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EACO · Asia Guide</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#F4F2EC; --panel:#FFFDF6; --ink:#1B1B1A; --muted:#6E6B63;
+  --accent:#33574A; --accent2:#A88B5C; --line:rgba(27,27,26,.12);
+  --radius:3px; --shadow:none;
+  --head:"Noto Serif SC","Noto Serif JP",Georgia,"Songti SC",serif;
+  --body:"Noto Sans SC","Noto Sans JP","Noto Sans KR",-apple-system,"PingFang SC","Hiragino Sans",sans-serif;
+  --hw:600; --ls:.02em;
+  --chip:#EFEADF;
+}
+body[data-theme="kr"]{
+  --bg:#F2F6FF; --panel:#FFFFFF; --ink:#23253A; --muted:#6B7089;
+  --accent:#5C7CFA; --accent2:#FF8FB1; --line:rgba(60,70,120,.10);
+  --radius:22px; --shadow:0 14px 34px rgba(90,110,180,.14);
+  --head:"Noto Sans KR","Noto Sans SC",-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --body:"Noto Sans KR","Noto Sans SC",-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --hw:700; --ls:-.01em;
+  --chip:#EEF2FF;
+  background-image:radial-gradient(1000px 520px at 8% -8%,#E6EEFF 0%,transparent 62%),radial-gradient(900px 480px at 96% 4%,#FFE9F1 0%,transparent 60%),radial-gradient(800px 500px at 50% 108%,#E8FBF3 0%,transparent 62%);
+  background-attachment:fixed;
+}
+body[data-theme="neo"]{
+  --bg:#0E2A22; --panel:rgba(255,255,255,.055); --ink:#F2EBDC; --muted:#C3B9A3;
+  --accent:#E0574A; --accent2:#D6B36A; --line:rgba(214,179,106,.26);
+  --radius:4px; --shadow:0 10px 30px rgba(0,0,0,.28);
+  --head:"Noto Serif SC","Songti SC",Georgia,serif;
+  --body:"Noto Sans SC",-apple-system,"PingFang SC",sans-serif;
+  --hw:600; --ls:.05em;
+  --chip:rgba(214,179,106,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--body);
+  line-height:1.72; -webkit-font-smoothing:antialiased;
+  transition:background .45s ease,color .45s ease;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--head);font-weight:var(--hw);letter-spacing:var(--ls);line-height:1.28;margin:0}
+p{margin:0}
+a{color:inherit}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:18px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:20px;letter-spacing:.06em}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+nav{display:flex;gap:16px;margin-left:8px;flex-wrap:wrap}
+nav a{font-size:13px;text-decoration:none;color:var(--muted);letter-spacing:.02em;padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+.ctrl{margin-left:auto;display:flex;align-items:center;gap:8px}
+select{
+  appearance:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);padding:7px 26px 7px 11px;font-size:12.5px;font-family:var(--body);
+  cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 15px,calc(100% - 9px) 15px;background-size:5px 5px;background-repeat:no-repeat;
+}
+.themes{display:flex;gap:6px}
+.tbtn{
+  width:26px;height:26px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0;
+  background:var(--panel);position:relative;transition:transform .2s,box-shadow .2s;
+}
+.tbtn[data-t="jp"]{background:#F4F2EC}
+.tbtn[data-t="kr"]{background:linear-gradient(135deg,#DCE7FF,#FFD9E6)}
+.tbtn[data-t="neo"]{background:#0E2A22;border-color:#D6B36A}
+.tbtn.on{box-shadow:0 0 0 2px var(--accent);transform:translateY(-1px)}
+.tbtn:hover{transform:translateY(-2px)}
+
+/* ---------- hero ---------- */
+.hero{padding:76px 0 54px;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:20px}
+.kicker::before{content:"";display:block;width:26px;height:1px;background:var(--accent2)}
+h1{font-size:clamp(38px,6vw,66px);letter-spacing:.01em;margin-bottom:20px}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{max-width:660px;font-size:16px;color:var(--muted);line-height:1.95}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.badge{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted);background:var(--chip)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:44px;border:1px solid var(--line);background:var(--line);border-radius:var(--radius);overflow:hidden}
+.stat{background:var(--panel);padding:22px 20px}
+.stat .v{font-family:var(--head);font-weight:700;font-size:clamp(20px,2.6vw,30px);letter-spacing:.01em;line-height:1.2}
+.stat .v .fx{color:var(--accent)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.06em;margin-top:6px;text-transform:uppercase}
+
+/* ---------- sections ---------- */
+section{padding:64px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:26px;align-items:flex-start;margin-bottom:34px}
+.idx{font-family:var(--head);font-size:13px;color:var(--accent2);letter-spacing:.16em;padding-top:9px;min-width:38px}
+.sec-head h2{font-size:clamp(22px,3vw,30px);margin-bottom:10px}
+.sec-head p{color:var(--muted);font-size:14.5px;max-width:720px;line-height:1.9}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 22px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(20,30,25,.10)}
+.card .n{font-family:var(--head);font-size:11px;letter-spacing:.16em;color:var(--accent2);margin-bottom:12px}
+.card h3{font-size:16px;margin-bottom:9px}
+.card p{font-size:13px;color:var(--muted);line-height:1.85}
+
+.rows{margin-top:30px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .lab{font-size:12.5px;letter-spacing:.08em;color:var(--accent2);text-transform:uppercase}
+.row .txt{font-size:14px;color:var(--ink)}
+.row .txt small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:13px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.04em;color:var(--muted);font-weight:500;background:var(--chip);white-space:nowrap}
+td:first-child{font-weight:600;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent) 4%,transparent)}
+.tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;border:1px solid var(--line)}
+.tag.a{color:#2E6B4F;border-color:#9ECBB2;background:#EAF5EE}
+.tag.b{color:#8A6A28;border-color:#DFC79A;background:#FBF3E4}
+.tag.x{color:#A33B32;border-color:#E0A9A3;background:#FBEBE9}
+body[data-theme="neo"] .tag.a{background:rgba(90,180,140,.14);color:#B9E3C9;border-color:rgba(90,180,140,.35)}
+body[data-theme="neo"] .tag.b{background:rgba(214,179,106,.14);color:#EBD6A2;border-color:rgba(214,179,106,.35)}
+body[data-theme="neo"] .tag.x{background:rgba(224,87,74,.14);color:#F3B6AE;border-color:rgba(224,87,74,.35)}
+
+.note{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.8;padding-left:14px;border-left:2px solid var(--accent2)}
+
+/* currency */
+.fxbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.fxhead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.fxhead h3{font-size:15px}
+.fxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:calc(var(--radius) - 1px);overflow:hidden}
+.fxcell{background:var(--panel);padding:14px 16px}
+.fxcell .c{font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.fxcell .a{font-family:var(--head);font-weight:700;font-size:19px;margin-top:4px;letter-spacing:.01em}
+.fxcell.cur .c{color:var(--accent)}
+.fxcell.cur .a{color:var(--accent)}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow)}
+.tier .t{font-family:var(--head);font-size:24px;font-weight:700;letter-spacing:.01em}
+.tier .t span{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:.04em;margin-left:6px}
+.tier .u{font-size:11.5px;color:var(--accent2);letter-spacing:.08em;margin:6px 0 14px}
+.tier ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--muted);line-height:1.9}
+.tier li::marker{color:var(--accent)}
+
+footer{padding:52px 0 70px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+footer .fr{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+footer b{color:var(--ink);font-weight:600}
+
+/* ---------- rtl ---------- */
+body[dir="rtl"]{text-align:right}
+body[dir="rtl"] .kicker::before{margin-left:0}
+body[dir="rtl"] .note{border-left:0;border-right:2px solid var(--accent2);padding-left:0;padding-right:14px}
+body[dir="rtl"] .ctrl{margin-left:0;margin-right:auto}
+body[dir="rtl"] nav{margin-left:0;margin-right:8px}
+body[dir="rtl"] table th,body[dir="rtl"] table td{text-align:right}
+body[dir="rtl"] .tier ul{padding-left:0;padding-right:16px}
+body[dir="rtl"] .sec-head{flex-direction:row-reverse;justify-content:flex-end}
+body[dir="rtl"] footer .fr{flex-direction:row-reverse}
+body[dir="rtl"] .ctrl{direction:ltr}
+body[dir="rtl"] .bar .logo{direction:ltr}
+
+@media (max-width:860px){  .wrap{padding:0 18px}
+  nav{display:none}
+  .bar{height:60px}
+  .stats,.cards,.tiers{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:6px}
+  section{padding:48px 0}
+  .hero{padding:52px 0 36px}
+}
+</style>
+</head>
+<body data-theme="jp">
+<header>
+  <div class="wrap bar">
+    <div class="logo"><span class="dot"></span>EACO</div>
+    <nav>
+      <a href="#s1" data-i18n="nav1">关于</a>
+      <a href="#s2" data-i18n="nav2">绿色实体</a>
+      <a href="#s3" data-i18n="nav3">友好城市</a>
+      <a href="#me" data-i18n="nav7">中东</a>
+      <a href="#s4" data-i18n="nav4">合规</a>
+      <a href="#s5" data-i18n="nav5">行业</a>
+      <a href="#hu" data-i18n="nav8">华人</a>
+      <a href="#s6" data-i18n="nav6">货币</a>
+    </nav>
+    <div class="ctrl">
+      <select id="lang" aria-label="language"></select>
+      <select id="cur" aria-label="currency"></select>
+      <div class="themes">
+        <button class="tbtn on" data-t="jp" title="日式极简"></button>
+        <button class="tbtn" data-t="kr" title="韩式清新"></button>
+        <button class="tbtn" data-t="neo" title="新中式"></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker" data-i18n="kicker">EACO · ASIA FIELD GUIDE</div>    <h1 data-i18n="hero_t">用一个 <em>$e</em>，连接亚洲的绿色实体</h1>
+    <p class="lede" data-i18n="hero_s">EACO 是 Solana 上的环保叙事代币：做光伏与绿色实体的收益权存证、AI Agent 协作、开放社区治理。它不承诺暴富，也不替任何人做投资决定。</p>
+    <div class="badges">
+      <span class="badge">Solana SPL Token</span>
+      <span class="badge">$e · Earth's Best Coin</span>
+      <span class="badge">eCNH · SPL Token-2022</span>
+      <span class="badge" data-i18n="hero_n">仅供参考 · 非投资建议</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="v">11</div><div class="k">ASEAN APG SIGNATORIES</div></div>
+      <div class="stat"><div class="v"><span class="fx" data-usd="764000000000"></span></div><div class="k">APG INVESTMENT BY 2045</div></div>
+      <div class="stat"><div class="v">17</div><div class="k">FRIENDLY CITIES &amp; MARKETS</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="s1">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">01</div>
+      <div>
+        <h2 data-i18n="s1_t">EACO 是什么</h2>
+        <p data-i18n="s1_d">一句话：一枚代币、一条链、一群把绿色实体搬上链的人。</p>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="n">01 / NARRATIVE</div>
+        <h3 data-i18n="c1">环保叙事，不是暴富叙事</h3>
+        <p>唯一代币 $e，不做增发噱头。讲的是"守护地球的社区"，不是"下一个百倍"。<br><small style="color:inherit;opacity:.75">One token, one story: guarding the Earth, not chasing 100x.</small></p>
+      </div>
+      <div class="card">
+        <div class="n">02 / CHAIN</div>
+        <h3 data-i18n="c2">Solana 原生，链上可查</h3>
+        <p>SPL Token 合约公开，秒级结算、低成本转账；eCNH 按 SPL-Token-2022 标准发行。<br><small style="color:inherit;opacity:.75">Native SPL Token; eCNH follows Token-2022.</small></p>
+      </div>
+      <div class="card">
+        <div class="n">03 / WORK</div>
+        <h3 data-i18n="c3">AI + RWA 干实事</h3>
+        <p>AI Agent 做尽调、披露与社区运营；RWA 把光伏发电量、减排量、设备台账上链存证。<br><small style="color:inherit;opacity:.75">AI agents handle diligence; RWA anchors real output on-chain.</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">02</div>
+      <div>
+        <h2 data-i18n="s2_t">绿色实体与东盟电网</h2>
+        <p data-i18n="s2_d">2026 年 11 月 15 日，东盟 11 国全部完成《东盟电网增强谅解备忘录》签署。跨境电力贸易要花几万亿美元，而 EACO 只做最末端、最小、最可验证的那一段。</p>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <div class="lab">FACT · 2026-11-15</div>
+        <div class="txt">第 49 届东盟峰会（马尼拉）期间正式生效，11 国全员签署，自愿、分步推进。
+          <small>Signed by all 11 members at the 49th ASEAN Summit in Manila; voluntary and step-by-step.</small></div>
+      </div>
+      <div class="row">
+        <div class="lab">MONEY</div>
+        <div class="txt">IEA：2025–2040 年跨境互联投资约 <b><span class="fx" data-usd="27000000000"></span></b>；含国内电网改造超 <b><span class="fx" data-usd="300000000000"></span></b>；东盟自估到 2045 年发电+输电共 <b><span class="fx" data-usd="764000000000"></span></b>。
+          <small>Cross-border USD 27bn; with domestic upgrades over USD 300bn; ASEAN's own estimate USD 764bn by 2045.</small></div>
+      </div>
+      <div class="row">
+        <div class="lab">FIRST CABLE</div>
+        <div class="txt">首条海底互联电缆指向马来西亚沙巴—菲律宾民答那峨，岛屿经济体是重点。
+          <small>First subsea link: Sabah (Malaysia) – Mindanao (Philippines).</small></div>
+      </div>
+      <div class="row">
+        <div class="lab">EACO DO</div>
+        <div class="txt">① 多语种科普与公开信息归档　② 户用/工商业光伏发电量上链存证　③ 减排量核算 Demo　④ 设备与运维台账溯源　⑤ 仅在持牌地区的微型收益权试点。
+          <small>Multilingual explainers · PV output attestation · carbon-avoidance demo · equipment traceability · licensed micro pilots only.</small></div>
+      </div>
+      <div class="row">
+        <div class="lab">RED LINE</div>
+        <div class="txt">不宣称"参与 7640 亿美元建设"；不虚构与 ASEAN、ADB、世界银行的合作关系；未持牌不发行证券型代币。
+          <small>No claim of joining the USD 764bn programme; no fake partnerships; no security tokens without a licence.</small></div>
+      </div>
+    </div>
+    <p class="note" data-i18n="s2_note">提醒：MOU 是框架性文件，电力市场整合的法律与商业框架、建设时间表都还没定。"能买电"离"已买电"还有很长的路。</p>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">03</div>
+      <div>
+        <h2 data-i18n="s3_t">亚洲 Web3 友好城市</h2>
+        <p data-i18n="s3_d">日本、韩国是"牌照优先"，俄罗斯是"强监管+限制"。评级 A 可落地，B 可观察，X 不碰。</p>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>City 城市</th><th>Grade 等级</th><th>Key points 监管要点</th></tr></thead>
+      <tbody>
+        <tr><td>东京 Tokyo</td><td><span class="tag a">A</span></td><td>FSA 注册制；2027 起按金融工具税制、推进 ETF 框架</td></tr>
+        <tr><td>大阪 Osaka</td><td><span class="tag a">A</span></td><td>交易所牌照与托管体系成熟，适合合规发行与二级流通</td></tr>
+        <tr><td>福冈 Fukuoka</td><td><span class="tag a">A</span></td><td>地方 Web3 扶持与创业生态，成本低于东京</td></tr>
+        <tr><td>首尔 Seoul</td><td><span class="tag b">B</span></td><td>VASP 实名+牌照；ICO 仍受限，代币证券立法 2027-02 起分阶段</td></tr>
+        <tr><td>釜山 Busan</td><td><span class="tag a">A</span></td><td>2019 年唯一区块链规制自由特区；BIFC 区块链 Hub、民营 RWA 交易所、年度 Blockchain Week</td></tr>
+        <tr><td>济州 Jeju</td><td><span class="tag b">B</span></td><td>2026 年申请特区拟放开 ICO，尚未获批，按 B 级跟踪</td></tr>
+        <tr><td>莫斯科 Moscow</td><td><span class="tag b">B</span></td><td>2026-09-01 新法：仅持牌中介，初期仅 BTC/ETH/USDT；MOEX 2026-12-01 上线；市内及州内挖矿禁令至 2032</td></tr>
+        <tr><td>圣彼得堡 St. Petersburg</td><td><span class="tag b">B</span></td><td>金融与法律资源集中，适合做合规架构与本地顾问</td></tr>
+        <tr><td>喀山 Kazan</td><td><span class="tag b">B</span></td><td>技术与人才成本低，宜做开发与测试，不宜公推代币</td></tr>
+      </tbody>
+    </table>
+    <p class="note" data-i18n="s3_note">俄罗斯整体不宜公开推广代币：制裁、出入金受限、P2P 通道面临清理。挖矿另看伊尔库茨克（约 800MW）、克拉斯诺亚尔斯克（约 350MW）、哈卡斯与摩尔曼斯克（AKRA 评 2026 家用挖矿最低成本区）。</p>
+  </div>
+</section>
+<section id="me">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">04</div>
+      <div>
+        <h2 data-i18n="me_t">西亚（中东）：亚洲的另一半</h2>
+        <p data-i18n="me_d">算。中东绝大多数国家属于西南亚：伊朗、伊拉克、叙利亚、黎巴嫩、约旦、以色列、巴勒斯坦、沙特、阿联酋、卡塔尔、科威特、巴林、阿曼、也门，加上跨欧亚的土耳其，共 15 个。例外只有三个：埃及属非洲（仅西奈半岛在亚洲）、土耳其约 97% 领土在亚洲、塞浦路斯地理属亚洲但政治属欧盟。</p>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Market 市场</th><th>Grade 等级</th><th>Channel &amp; key points 通道与要点</th></tr></thead>
+      <tbody>
+        <tr><td>迪拜 Dubai (VARA)</td><td><span class="tag a">A</span></td><td>2022 年设全球首个专职虚拟资产监管局；Rulebook 2.0 于 2025-06-19 生效，2026-04-09 发布发行指引与衍生品规则；持牌方可做交易、经纪、托管、发行</td></tr>
+        <tr><td>阿布扎比 ADGM</td><td><span class="tag a">A</span></td><td>FSRA 法币锚定代币框架 2026-01-01 生效；在多边交易设施上交易虚拟资产属受监管活动，须逐个授权</td></tr>
+        <tr><td>巴林 Manama</td><td><span class="tag a">A</span></td><td>CBB《加密资产模块》自 2019-02 起，四类牌照；稳定币模块 2025-07 落地，2026-06 出现首家持牌稳定币发行商（注册资本门槛 BD 25 万）</td></tr>
+        <tr><td>沙特 Riyadh</td><td><span class="tag x">X</span></td><td>截至 2026-10 仍无 VASP 牌照类别，FATF 将其记为禁止虚拟资产；机构侧只走 CST/DGA 的区块链与 REGA 沙盒，零售代币不碰</td></tr>
+        <tr><td>卡塔尔 Doha</td><td><span class="tag b">B</span></td><td>QFC 金融中心框架内个案审批，岛内零售端仍受限；做机构结构可以，做公众发行不行</td></tr>
+        <tr><td>以色列 Tel Aviv</td><td><span class="tag b">B</span></td><td>ISA 按证券法延伸监管，VASP 须持牌并向监管报备；银行出入金受 AML 指令约束</td></tr>
+        <tr><td>土耳其 Istanbul</td><td><span class="tag b">B</span></td><td>2024 年立法把加密服务商纳入资本市场委员会（SPK）牌照；加密支付仍被禁；里拉年波动大，定价要用 USD 锚</td></tr>
+        <tr><td>伊朗 Tehran</td><td><span class="tag x">X</span></td><td>挖矿须持牌且受用电管制，交易与支付受限；制裁环境下不做任何代币业务</td></tr>
+      </tbody>
+    </table>
+    <div class="rows">
+      <div class="row">
+        <div class="lab">EACO DO</div>
+        <div class="txt">① 在迪拜/ADGM 用持牌主体做 RWA 结构与发行，eCNH 走 Token-2022 做结算演示　② 巴林做稳定币与清算的合规模板　③ 沙特只做机构侧技术与培训　④ 土耳其、以色列只做社区与内容，不碰募资　⑤ 海湾光伏+海水淡化的绿电数据存证，是最贴 EACO 叙事的场景。
+          <small>Licensed RWA issuance in Dubai/ADGM · Bahrain as stablecoin template · Saudi: institutional tech only · Turkey/Israel: community only · Gulf solar + desalination data attestation.</small></div>
+      </div>
+      <div class="row">
+        <div class="lab">RED LINE</div>
+        <div class="txt">阿联酋联邦 CMA 2026-02-13 的新规明令禁止隐私币与算法稳定币结构，别把这类设计带进海湾；沙特不得对外宣称"已获许可"；任何辖区都不要用"中东牌照"这种含糊说法替代具体监管机构名称。
+          <small>UAE federal CMA bans privacy and algorithmic tokens · never claim a Saudi licence · always name the actual regulator.</small></div>
+      </div>
+    </div>
+    <p class="note" data-i18n="me_note">一句话：海湾是亚洲资本最密集的加密走廊，但它是"五套监管并行"的走廊——阿联酋一国就有 VARA、ADGM、DIFC、联邦 CMA、央行五个口子，拿一个不等于拿全部。</p>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">05</div>
+      <div>
+        <h2 data-i18n="s4_t">私募与众筹：合规地图</h2>
+        <p data-i18n="s4_d">在亚洲任何市场，用代币募资都是"持牌业务"，不是"社区自发行为"。这里只写监管事实与边界，不写操作步骤。</p>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Market 市场</th><th>Verdict 结论</th><th>Channel 可行通道</th><th>Red line 红线</th></tr></thead>
+      <tbody>
+        <tr><td>中国内地 Mainland</td><td><span class="tag x">X</span></td><td>无</td><td>2017 叫停 ICO，2021 认定虚拟货币业务为非法金融活动</td></tr>
+        <tr><td>香港 HK</td><td><span class="tag b">B</span></td><td>1 号牌 / 7 号牌 VATP</td><td>证券型代币推广分销须持牌，未持牌属刑事罪行；稳定币条例 2025-08-01 生效</td></tr>
+        <tr><td>新加坡 SG</td><td><span class="tag b">B</span></td><td>SFA 豁免：12 个月 ≤S$5m、≤50 人、仅机构/认可投资者</td><td>豁免附广告限制；属资本市场产品即受 SFA 管</td></tr>
+        <tr><td>日本 JP</td><td><span class="tag a">A</span></td><td>第一种金融商品取引业者 / 电子募集工具</td><td>无牌照不得向公众募集</td></tr>
+        <tr><td>韩国 KR</td><td><span class="tag b">B</span></td><td>待《数字资产产业创新及用户保护法》通过</td><td>2017 年起禁 ICO；草案仍待国会，须白皮书披露</td></tr>
+        <tr><td>泰国 TH</td><td><span class="tag a">A</span></td><td>SEC 核准的 ICO 门户</td><td>零售每人每项目 ≤30 万泰铢；零售总额 ≤发行量 70% 或股东权益 4 倍</td></tr>
+        <tr><td>马来西亚 MY</td><td><span class="tag b">B</span></td><td>SC 批准的 DAX 认可市场运营者</td><td>须依《数字资产指引》获 SC 批准</td></tr>
+        <tr><td>菲律宾 PH</td><td><span class="tag b">B</span></td><td>BSP 持牌 VASP、SEC 的 STO/ICO 框架</td><td>众筹平台须注册；未注册即非法集资</td></tr>
+        <tr><td>印尼 ID</td><td><span class="tag b">B</span></td><td>OJK 持牌 SCF 平台</td><td>2024 起加密监管移交 OJK，无牌不得展业</td></tr>
+        <tr><td>越南 VN</td><td><span class="tag x">X</span></td><td>无公开募资通道</td><td>法律地位长期不明；数字资产获承认但公开发行仍受限</td></tr>
+      </tbody>
+    </table>
+    <p class="note" data-i18n="s4_note">闭环五步：① 定主体与辖区 → ② 律师法律意见 → ③ 只走持牌通道 → ④ 只对合格投资者披露 → ⑤ 资金与代币分账、可审计。缺一环，就不做。</p>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">06</div>
+      <div>
+        <h2 data-i18n="s5_t">亚洲行业市值三档</h2>
+        <p data-i18n="s5_d">100 亿 CNH≈15 亿美元，几乎全行业过线；1000 亿≈150 亿美元，只剩长尾；1 万亿≈1500 亿美元，才是真门槛。</p>
+      </div>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="t">≥ 1 万亿 <span>CNH</span></div>
+        <div class="u">≈ USD 150bn · 16 SECTORS</div>
+        <ul>
+          <li>半导体 Semiconductors</li>
+          <li>互联网与电商 Internet / e-commerce</li>
+          <li>银行 Banking</li>
+          <li>汽车 Automobiles</li>
+          <li>消费电子 Consumer electronics</li>
+          <li>半导体设备材料 Semi equipment</li>
+          <li>工业自动化 Industrial automation</li>
+          <li>电信 Telecom</li>
+          <li>保险 Insurance</li>
+          <li>医药生物 Pharma &amp; biotech</li>
+          <li>电池与新能源装备 Batteries</li>
+          <li>白酒与食品饮料 Liquor &amp; food</li>
+          <li>能源石化 Energy &amp; petrochem</li>
+          <li>电力与公用事业 Utilities</li>
+          <li>地产与建筑 Real estate</li>
+          <li>交易所与券商 Exchanges / brokers</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="t">1000 亿 – 1 万亿 <span>CNH</span></div>
+        <div class="u">USD 15bn – 150bn · 14 SECTORS</div>
+        <ul>
+          <li>钢铁 Steel</li>
+          <li>家电 Home appliances</li>
+          <li>建材水泥 Building materials</li>
+          <li>化工 Chemicals</li>
+          <li>资管与证券 Asset management</li>
+          <li>游戏 Gaming</li>
+          <li>零售 Retail</li>
+          <li>物流快递 Logistics</li>
+          <li>航空 Aviation</li>
+          <li>航运港口 Shipping &amp; ports</li>
+          <li>光伏 Solar PV</li>
+          <li>工程机械 Machinery</li>
+          <li>有色与黄金 Metals &amp; gold</li>
+          <li>乳制品调味品 Dairy &amp; condiments</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="t">100 亿 – 1000 亿 <span>CNH</span></div>
+        <div class="u">USD 1.5bn – 15bn · LONG TAIL</div>
+        <ul>
+          <li>宠物食品 Pet food</li>
+          <li>预制菜 Prepared meals</li>
+          <li>新茶饮 Tea chains</li>
+          <li>健身器材 Fitness gear</li>
+          <li>文具 Stationery</li>
+          <li>乐器配件 Instruments</li>
+          <li>殡葬 Funeral services</li>
+          <li>职业培训 Vocational training</li>
+          <li>家政 Home services</li>
+          <li>房车与租车 RV &amp; car rental</li>
+          <li>珠宝 Jewelry</li>
+          <li>造纸包装 Paper &amp; packaging</li>
+          <li>光伏玻璃 Solar glass</li>
+          <li>锂电材料 Battery materials</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">口径：以 2026-11 市值锚点（台积电 1.83 万亿美元、工行 2.99 万亿人民币、阿里 1.72 万亿港元、丰田 3138 亿美元、索尼 1668.5 亿美元）与 USD/CNH 6.65 折算，取行业中位数所处档位。</p>
+  </div>
+</section>
+
+<section id="hu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">07</div>
+      <div>
+        <h2 data-i18n="hu_t">华人分布：EACO 的地球村基本盘</h2>
+        <p data-i18n="hu_d">华人不是均匀分布。26 国合计约 5,670 万，亚洲约 4,017 万（约 71%）；印尼、泰国、马来西亚三国就占 2,821 万，几乎等于亚洲华人的七成。所以打法不是"全球铺开"，而是"三国深耕 + 走廊串联"。</p>
+      </div>
+    </div>
+    <div class="stats" style="margin-top:0;margin-bottom:34px">
+      <div class="stat"><div class="v">约 5,670 万</div><div class="k">26 COUNTRIES TOTAL</div></div>
+      <div class="stat"><div class="v">约 4,017 万</div><div class="k">ASIA · ~71%</div></div>
+      <div class="stat"><div class="v">约 2,821 万</div><div class="k">ID · TH · MY · 70% OF ASIA</div></div>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Country 国家</th><th>华人（万）</th><th>Region 区域</th><th>EACO 切入点 Entry point</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>印度尼西亚 Indonesia</td><td>约 1,138</td><td>亚洲</td><td>电商与小额支付；走 OJK 持牌 SCF，不做公众代币发行</td></tr>
+        <tr><td>2</td><td>泰国 Thailand</td><td>约 1,000</td><td>亚洲</td><td>餐饮零售与旅游结算；募资只走 SEC 核准 ICO 门户</td></tr>
+        <tr><td>3</td><td>马来西亚 Malaysia</td><td>682.92</td><td>亚洲</td><td>建材与屋顶光伏 RWA；交易走 SC 认可的 DAX</td></tr>
+        <tr><td>4</td><td>美国 USA</td><td>597.20</td><td>美洲</td><td>技术与资本侧合作；零售募资受证券法约束，不碰</td></tr>
+        <tr><td>5</td><td>新加坡 Singapore</td><td>约 313</td><td>亚洲</td><td>合规枢纽与家族办公室；SFA 豁免额度内做结构</td></tr>
+        <tr><td>6</td><td>秘鲁 Peru</td><td>近 300</td><td>美洲</td><td>矿业与贸易结算试点，先观察</td></tr>
+        <tr><td>7</td><td>缅甸 Myanmar</td><td>约 250</td><td>亚洲</td><td>边贸与农业存证；政治与支付风险高，仅做技术</td></tr>
+        <tr><td>8</td><td>加拿大 Canada</td><td>约 195</td><td>美洲</td><td>技术与社区，证券法框架内不做代币销售</td></tr>
+        <tr><td>9</td><td>菲律宾 Philippines</td><td>近 162</td><td>亚洲</td><td>岛屿光伏 + 侨汇；BSP 持牌 VASP、SEC 框架</td></tr>
+        <tr><td>10</td><td>澳大利亚 Australia</td><td>约 147</td><td>大洋洲</td><td>矿产与农业 RWA，机构侧为主</td></tr>
+        <tr><td>11</td><td>日本 Japan</td><td>逾 117</td><td>亚洲</td><td>持牌发行与 RWA；第一种金商/电子募集工具</td></tr>
+        <tr><td>12</td><td>柬埔寨 Cambodia</td><td>约 110</td><td>亚洲</td><td>小微商户记账；监管待明确，只做工具</td></tr>
+        <tr><td>13</td><td>韩国 Korea</td><td>逾 100</td><td>亚洲</td><td>内容与游戏社区；ICO 待放开，先做社区</td></tr>
+        <tr><td>14</td><td>法国 France</td><td>约 75</td><td>欧洲</td><td>艺术与奢侈品 RWA，MiCA 框架内</td></tr>
+        <tr><td>15</td><td>越南 Vietnam</td><td>73.63</td><td>亚洲</td><td>制造业供应链溯源；公开发行仍受限</td></tr>
+        <tr><td>16</td><td>英国 UK</td><td>逾 70</td><td>欧洲</td><td>资本市场合作；FCA 注册严格，不做零售</td></tr>
+        <tr><td>17</td><td>南非 South Africa</td><td>约 51</td><td>非洲</td><td>矿业贸易，观察</td></tr>
+        <tr><td>18</td><td>阿联酋 UAE</td><td>约 40</td><td>亚洲</td><td>持牌 RWA 与 eCNH 结算演示；VARA/ADGM</td></tr>
+        <tr><td>19</td><td>意大利 Italy</td><td>约 31</td><td>欧洲</td><td>时尚与食品 RWA</td></tr>
+        <tr><td>20</td><td>俄罗斯 Russia</td><td>30–50</td><td>欧亚</td><td>不碰：制裁与出入金受限</td></tr>
+        <tr><td>21</td><td>德国 Germany</td><td>约 30</td><td>欧洲</td><td>工业设备与能源 RWA</td></tr>
+        <tr><td>22</td><td>西班牙 Spain</td><td>约 30</td><td>欧洲</td><td>旅游与地产代币化观察</td></tr>
+        <tr><td>23</td><td>巴拿马 Panama</td><td>约 30</td><td>美洲</td><td>航运登记与贸易结算</td></tr>
+        <tr><td>24</td><td>老挝 Laos</td><td>约 30</td><td>亚洲</td><td>水电与边贸，小切口试点</td></tr>
+        <tr><td>25</td><td>巴西 Brazil</td><td>近 30</td><td>美洲</td><td>农业与矿业 RWA</td></tr>
+        <tr><td>26</td><td>新西兰 NZ</td><td>约 29</td><td>大洋洲</td><td>乳业与旅游溯源</td></tr>
+      </tbody>
+    </table>
+    <div class="rows">
+      <div class="row">
+        <div class="lab">METHOD 01</div>
+        <div class="txt">语言即入口：先做印尼语、泰语、马来语、英语、西语五语，再扩到 11 语；每个语种配本地收款与客服时区。
+          <small>Language first: five languages, then eleven, each with local payment rails and support hours.</small></div>
+      </div>
+      <div class="row">
+        <div class="lab">METHOD 02</div>
+        <div class="txt">商户即节点：一家中餐馆、一间建材店、一支光伏安装队就是一个 eCNH 记账节点——先记账，后结算，最后才是上链。
+          <small>Merchants as nodes: bookkeeping first, settlement second, on-chain last.</small></div>
+      </div>
+      <div class="row">
+        <div class="lab">METHOD 03</div>
+        <div class="txt">社群即组织：宗亲会、商会、校友会做线下共识单元，卖的是服务（安装、代管、培训），不是"币价"。
+          <small>Clans, chambers and alumni networks as offline consensus units selling services, not price.</small></div>
+      </div>
+      <div class="row">
+        <div class="lab">METHOD 04</div>
+        <div class="txt">内容即信任：当地语言的短视频讲"能干什么"，比讲"能涨多少"有效十倍；每条都带风险与合规提示。
+          <small>Local-language content about what it does beats price talk tenfold.</small></div>
+      </div>
+      <div class="row">
+        <div class="lab">METHOD 05</div>
+        <div class="txt">合规即门票：进入任何一国先问三句——有没有牌照类别、谁发牌、零售能不能碰。三个答案缺一个，就只做技术与内容。
+          <small>Three questions per market: is there a licence category, who issues it, may retail touch it.</small></div>
+      </div>
+    </div>
+    <p class="note" data-i18n="hu_note">数据口径：图片为"26 国公开资料参考排序"，各国对"华人/华裔/华侨"的统计口径不同（血统、国籍、居留权混用），泰国、印尼、缅甸等数字偏宽，只能看量级不能当人口普查。打法是"三国深耕（印尼、泰国、马来西亚）+ 走廊串联（新马—中东—欧美）"。</p>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">08</div>
+      <div>
+        <h2 data-i18n="s6_t">货币视角</h2>
+        <p data-i18n="s6_d">把 7640 亿美元换算成你熟悉的货币，一眼看懂这盘生意有多大——以及 EACO 只做其中多小的一段。</p>
+      </div>
+    </div>
+    <div class="fxbox">
+      <div class="fxhead">
+        <h3>USD 764bn → 20 currencies</h3>
+        <select id="cur2" aria-label="currency2"></select>
+      </div>
+      <div class="fxgrid" id="fxgrid"></div>
+    </div>
+    <p class="note" data-i18n="cur_note">参考汇率，2026-11-30 抓取，非实时报价；数字货币金额仅作体量示意。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fr">
+    <div style="max-width:640px">
+      <b>EACO · $e</b> — Solana SPL Token；eCNH — SPL Token-2022。<br>
+      <span data-i18n="foot">本页为公开信息整理，不构成法律、财务或投资建议。代币发行与销售须由持牌主体、在持牌地区、经当地律师审核后执行。</span>
+    </div>
+    <div style="text-align:right">
+      Sources: Rappler · ASEAN · IEA · FSA · FSC · SFC · MAS · SEC TH · SC MY · BSP · OJK · VARA · ADGM FSRA · CBB · CMA<br>
+      FX snapshot 2026-11-30 · Sina Finance
+    </div>
+  </div>
+</footer>
+<script>
+const LANGS = [
+  {c:"zh", n:"简体中文", loc:"zh-CN"},
+  {c:"en", n:"English", loc:"en-US"},
+  {c:"hi", n:"हिन्दी", loc:"hi-IN"},
+  {c:"bn", n:"বাংলা", loc:"bn-BD"},
+  {c:"ja", n:"日本語", loc:"ja-JP"},
+  {c:"ko", n:"한국어", loc:"ko-KR"},
+  {c:"vi", n:"Tiếng Việt", loc:"vi-VN"},
+  {c:"th", n:"ไทย", loc:"th-TH"},
+  {c:"id", n:"Bahasa Indonesia", loc:"id-ID"},
+  {c:"fil", n:"Filipino", loc:"fil-PH"},
+  {c:"ar", n:"العربية", loc:"ar-SA"}
+];
+
+const CURS = [
+  ["CNH","CNH ¥"],["USD","USD $"],["JPY","JPY ¥"],["KRW","KRW ₩"],["INR","INR ₹"],
+  ["SGD","SGD S$"],["THB","THB ฿"],["MYR","MYR RM"],["IDR","IDR Rp"],["VND","VND ₫"],
+  ["PHP","PHP ₱"],["HKD","HKD HK$"],["TWD","TWD NT$"],
+  ["AED","AED د.إ"],["SAR","SAR ﷼"],["QAR","QAR ﷼"],["KWD","KWD د.ك"],
+  ["BHD","BHD د.ب"],["ILS","ILS ₪"],["TRY","TRY ₺"]
+];
+const RATE = {USD:1, CNH:6.6548, JPY:159.5, KRW:1333.0, INR:92.98, SGD:1.2904, THB:33.87,
+  MYR:4.119, IDR:18387, VND:25822, PHP:63.633, HKD:7.8328, TWD:32.922,
+  AED:3.6725, SAR:3.7513, QAR:3.644, KWD:0.3089, BHD:0.377, ILS:3.3026, TRY:50.78};
+
+const D = {
+zh:{nav1:"关于",nav2:"绿色实体",nav3:"友好城市",nav4:"合规",nav5:"行业",nav6:"货币",
+hero_t:"用一个 <em>$e</em>，连接亚洲的绿色实体",
+hero_s:"EACO 是 Solana 上的环保叙事代币：做光伏与绿色实体的收益权存证、AI Agent 协作、开放社区治理。它不承诺暴富，也不替任何人做投资决定。",
+hero_n:"仅供参考 · 非投资建议",
+s1_t:"EACO 是什么", s1_d:"一枚代币、一条链、一群把绿色实体搬上链的人。",
+c1:"环保叙事，不是暴富叙事", c2:"Solana 原生，链上可查", c3:"AI + RWA 干实事",
+s2_t:"绿色实体与东盟电网",
+s2_d:"2026 年 11 月 15 日，东盟 11 国全部完成《东盟电网增强谅解备忘录》签署。跨境电力贸易要花几万亿美元，而 EACO 只做最末端、最小、最可验证的那一段。",
+s2_note:"提醒：MOU 是框架性文件，电力市场整合的法律与商业框架、建设时间表都还没定。“能买电”离“已买电”还有很长的路。",
+s3_t:"亚洲 Web3 友好城市", s3_d:"日本、韩国是“牌照优先”，俄罗斯是“强监管+限制”。A 可落地，B 可观察，X 不碰。",
+s3_note:"俄罗斯整体不宜公开推广代币：制裁、出入金受限、P2P 通道面临清理。挖矿另看伊尔库茨克、克拉斯诺亚尔斯克、哈卡斯与摩尔曼斯克。",
+s4_t:"私募与众筹：合规地图",
+s4_d:"在亚洲任何市场，用代币募资都是“持牌业务”，不是“社区自发行为”。这里只写监管事实与边界，不写操作步骤。",
+s4_note:"闭环五步：① 定主体与辖区 → ② 律师法律意见 → ③ 只走持牌通道 → ④ 只对合格投资者披露 → ⑤ 资金与代币分账、可审计。缺一环，就不做。",
+s5_t:"亚洲行业市值三档", s5_d:"100 亿 CNH≈15 亿美元，几乎全行业过线；1000 亿≈150 亿美元，只剩长尾；1 万亿≈1500 亿美元，才是真门槛。",
+s6_t:"货币视角", s6_d:"把 7640 亿美元换算成你熟悉的货币，一眼看懂这盘生意有多大——以及 EACO 只做其中多小的一段。",
+cur_note:"参考汇率，2026-11-30 抓取，非实时报价；换算金额仅作体量示意。",
+foot:"本页为公开信息整理，不构成法律、财务或投资建议。代币发行与销售须由持牌主体、在持牌地区、经当地律师审核后执行。"},
+
+en:{nav1:"About",nav2:"Green",nav3:"Cities",nav4:"Compliance",nav5:"Sectors",nav6:"Currency",
+hero_t:"One <em>$e</em>, one Earth, built with Asian builders",
+hero_s:"EACO is an environment-themed token on Solana: attestation for solar and green real assets, AI-agent collaboration, open community governance. No get-rich-quick promise, no investment decision on your behalf.",
+hero_n:"Reference only · Not investment advice",
+s1_t:"What EACO is", s1_d:"One token, one chain, and people who move green real-world assets on-chain.",
+c1:"Green narrative, not a moon shot", c2:"Native on Solana, verifiable", c3:"AI + RWA doing real work",
+s2_t:"Green assets and the ASEAN grid",
+s2_d:"On 15 Nov 2026 all 11 ASEAN members completed the enhanced APG MoU. Cross-border power trade needs trillions; EACO only works at the smallest, verifiable end.",
+s2_note:"Note: the MoU is a framework. The market-integration rules, commercial framework and construction timeline are still undefined. “Can import power” is far from “is importing power”.",
+s3_t:"Web3-friendly cities in Asia", s3_d:"Japan and Korea are licence-first; Russia is heavy regulation plus restrictions. A = build, B = watch, X = stay away.",
+s3_note:"Russia is not a place for public token promotion: sanctions, limited on/off-ramps, P2P channels under cleanup. For mining look at Irkutsk, Krasnoyarsk, Khakassia and Murmansk.",
+s4_t:"Private placement & crowdfunding",
+s4_d:"Across Asia, raising money with tokens is a licensed activity, never a community hobby. This page lists facts and boundaries only — no how-to steps.",
+s4_note:"The loop: ① define issuer and jurisdiction → ② legal opinion → ③ licensed channel only → ④ disclose to qualified investors only → ⑤ segregate and audit funds. Miss one step, do nothing.",
+s5_t:"Three tiers of Asian sector cap", s5_d:"CNH 10bn ≈ USD 1.5bn clears almost every sector; CNH 100bn ≈ USD 15bn leaves the long tail; CNH 1tn ≈ USD 150bn is the real filter.",
+s6_t:"Currency view", s6_d:"Convert USD 764bn into your own currency and see how big this business is — and how tiny the slice EACO touches.",
+cur_note:"Reference rates captured 2026-11-30, not live quotes; converted amounts are scale indicators.",
+foot:"Compiled from public sources. Not legal, financial or investment advice. Token issuance and sales must be run by licensed entities, in licensed jurisdictions, reviewed by local counsel."},
+
+hi:{nav1:"परिचय",nav2:"हरित परियोजना",nav3:"शहर",nav4:"अनुपालन",nav5:"क्षेत्र",nav6:"मुद्रा",
+hero_t:"एक <em>$e</em>, एक पृथ्वी, एशिया के निर्माताओं के साथ",
+hero_s:"EACO सोलाना पर पर्यावरण-केंद्रित टोकन है: सौर और हरित वास्तविक संपत्ति का प्रमाण, AI एजेंट सहयोग और खुला समुदाय। तेज़ अमीरी का वादा नहीं, आपकी ओर से निवेश निर्णय नहीं।",
+hero_n:"केवल संदर्भ · निवेश सलाह नहीं",
+s1_t:"EACO क्या है", s1_d:"एक टोकन, एक चेन, और हरित संपत्ति को चेन पर लाने वाले लोग।",
+c1:"हरित कहानी, जल्दी अमीरी नहीं", c2:"सोलाना पर मूल, सत्यापन-योग्य", c3:"AI + RWA से वास्तविक काम",
+s2_t:"हरित संपत्ति और आसियान ग्रिड",
+s2_d:"15 नवंबर 2026 को आसियान के सभी 11 देशों ने विस्तारित ग्रिड समझौते पर हस्ताक्षर पूरे किए। सीमा-पार बिजली व्यापार में खरबों लगेंगे; EACO केवल सबसे छोटे, सत्यापन-योग्य हिस्से में काम करता है।",
+s2_note:"ध्यान दें: समझौता केवल ढाँचा है। बाज़ार एकीकरण के नियम, वाणिज्यिक ढाँचा और निर्माण समय-सारिणी तय नहीं है।",
+s3_t:"एशिया के Web3-अनुकूल शहर", s3_d:"जापान और कोरिया में लाइसेंस पहले; रूस में सख्त नियंत्रण और प्रतिबंध। A = काम करें, B = देखें, X = दूर रहें।",
+s3_note:"रूस में सार्वजनिक टोकन प्रचार उचित नहीं: प्रतिबंध, सीमित इन/आउट, P2P चैनल साफ़ किए जा रहे हैं।",
+s4_t:"प्राइवेट प्लेसमेंट और क्राउडफंडिंग",
+s4_d:"एशिया में कहीं भी टोकन से धन जुटाना लाइसेंस-योग्य काम है, समुदाय का शौक नहीं। यहाँ केवल तथ्य और सीमाएँ हैं, कोई कार्य-विधि नहीं।",
+s4_note:"पाँच चरण: ① जारीकर्ता और क्षेत्र तय → ② कानूनी राय → ③ केवल लाइसेंस प्राप्त चैनल → ④ केवल योग्य निवेशकों को खुलासा → ⑤ धन और टोकन अलग, ऑडिट-योग्य। एक चरण छूटा तो कुछ नहीं।",
+s5_t:"एशियाई क्षेत्रों के तीन स्तर", s5_d:"10 अरब CNH ≈ 1.5 अरब डॉलर लगभग सभी क्षेत्रों में; 100 अरब ≈ 15 अरब केवल लॉन्ग टेल; 1 खरब ≈ 150 अरब असली छँटाई।",
+s6_t:"मुद्रा दृश्य", s6_d:"764 अरब डॉलर को अपनी मुद्रा में बदलकर देखें कि यह कारोबार कितना बड़ा है।",
+cur_note:"संदर्भ दर, 30-11-2026 को ली गई; लाइव कोट नहीं। रूपांतरण केवल पैमाना दिखाने के लिए।",
+foot:"यह पृष्ठ सार्वजनिक जानकारी का सार है; कानूनी, वित्तीय या निवेश सलाह नहीं। टोकन जारी करना और बेचना लाइसेंस प्राप्त संस्थाओं, लाइसेंस प्राप्त क्षेत्रों और स्थानीय वकील की समीक्षा के बाद ही होना चाहिए।"},
+
+bn:{nav1:"পরিচিতি",nav2:"সবুজ প্রকল্প",nav3:"শহর",nav4:"নিয়ম",nav5:"খাত",nav6:"মুদ্রা",
+hero_t:"এক <em>$e</em>, এক পৃথিবী, এশিয়ার নির্মাতাদের সঙ্গে",
+hero_s:"EACO হলো Solana-ভিত্তিক পরিবেশ-কেন্দ্রিক টোকেন: সৌর ও সবুজ বাস্তব সম্পদের প্রমাণ, AI এজেন্ট সহযোগিতা ও খোলা কমিউনিটি। দ্রুত ধনী হওয়ার প্রতিশ্রুতি নয়, আপনার হয়ে বিনিয়োগ সিদ্ধান্তও নয়।",
+hero_n:"কেবল তথ্য · বিনিয়োগ পরামর্শ নয়",
+s1_t:"EACO কী", s1_d:"এক টোকেন, এক চেইন, আর সবুজ সম্পদ চেইনে আনার মানুষ।",
+c1:"সবুজ বার্তা, হঠাৎ বড়লোক নয়", c2:"Solana-তে নেটিভ, যাচাইযোগ্য", c3:"AI + RWA দিয়ে বাস্তব কাজ",
+s2_t:"সবুজ সম্পদ ও আসিয়ান গ্রিড",
+s2_d:"১৫ নভেম্বর ২০২৬-এ আসিয়ানের ১১টি দেশ বর্ধিত গ্রিড MOU সম্পূর্ণ করেছে। সীমান্ত-পার বিদ্যুৎ বাণিজ্যে ট্রিলিয়ন লাগবে; EACO কেবল সবচেয়ে ছোট, যাচাইযোগ্য অংশে কাজ করে।",
+s2_note:"মনে রাখুন: MOU একটি কাঠামো। বাজার একীকরণের নিয়ম, বাণিজ্যিক কাঠামো ও নির্মাণ সময়সূচি এখনো নির্ধারিত নয়।",
+s3_t:"এশিয়ার Web3-বান্ধব শহর", s3_d:"জাপান ও কোরিয়ায় লাইসেন্স আগে; রাশিয়ায় কঠোর নিয়ন্ত্রণ ও সীমাবদ্ধতা। A = কাজ করুন, B = দেখুন, X = দূরে থাকুন।",
+s3_note:"রাশিয়ায় প্রকাশ্যে টোকেন প্রচার অনুচিত: নিষেধাজ্ঞা, সীমিত ইন/আউট, P2P চ্যানেল পরিষ্কার করা হচ্ছে।",
+s4_t:"প্রাইভেট প্লেসমেন্ট ও ক্রাউডফান্ডিং",
+s4_d:"এশিয়ার যেকোনো বাজারে টোকেনে অর্থ সংগ্রহ লাইসেন্সযুক্ত কাজ, কমিউনিটির শখ নয়। এখানে কেবল তথ্য ও সীমা, কোনো পদ্ধতি নয়।",
+s4_note:"পাঁচ ধাপ: ① ইস্যুয়ার ও এখতিয়ার ঠিক → ② আইনি মতামত → ③ কেবল লাইসেন্সধারী চ্যানেল → ④ কেবল যোগ্য বিনিয়োগকারীদের কাছে প্রকাশ → ⑤ অর্থ ও টোকেন আলাদা, অডিটযোগ্য। একটি বাদ পড়লে কিছুই নয়।",
+s5_t:"এশীয় খাতের তিন স্তর", s5_d:"১০ বিলিয়ন CNH ≈ ১.৫ বিলিয়ন ডলার প্রায় সব খাতে; ১০০ বিলিয়ন ≈ ১৫ বিলিয়ন কেবল লং টেইল; ১ ট্রিলিয়ন ≈ ১৫০ বিলিয়ন আসল ছাঁকনি।",
+s6_t:"মুদ্রা দৃশ্য", s6_d:"৭৬৪ বিলিয়ন ডলার আপনার মুদ্রায় দেখুন — এই ব্যবসা কত বড়, আর EACO কত ছোট অংশে।",
+cur_note:"রেফারেন্স রেট, ৩০-১১-২০২৬; লাইভ নয়। রূপান্তর কেবল আকার বোঝাতে।",
+foot:"এই পৃষ্ঠা প্রকাশ্য তথ্যের সারসংক্ষেপ; আইনি, আর্থিক বা বিনিয়োগ পরামর্শ নয়। টোকেন ইস্যু ও বিক্রয় লাইসেন্সধারী প্রতিষ্ঠান, লাইসেন্সধারী এখতিয়ার ও স্থানীয় আইনজীবীর পর্যালোচনার পরেই করতে হবে।"},
+
+ja:{nav1:"概要",nav2:"グリーン",nav3:"都市",nav4:"コンプライアンス",nav5:"業界",nav6:"通貨",
+hero_t:"ひとつの <em>$e</em>、ひとつの地球、アジアの作り手と",
+hero_s:"EACO は Solana 上の環境テーマのトークン。太陽光とグリーン実物資産の証明、AIエージェント連携、開かれたコミュニティを扱い、一獲千金も投資判断の代行もしません。",
+hero_n:"参考情報 · 投資助言ではありません",
+s1_t:"EACO とは", s1_d:"ひとつのトークン、ひとつのチェーン、グリーン実物資産をオンチェーンに載せる人々。",
+c1:"環境の物語、一獲千金ではない", c2:"Solana ネイティブで検証可能", c3:"AI + RWA で実務を回す",
+s2_t:"グリーン資産と ASEAN 電力網",
+s2_d:"2026年11月15日、ASEAN 11か国が拡張 MOU の署名を完了。越境電力取引には数兆ドルが必要で、EACO は最も小さく検証可能な末端だけを担います。",
+s2_note:"注意：MOU は枠組みです。市場統合の法規制、商業フレーム、建設スケジュールは未確定。「買える」と「買っている」は別物です。",
+s3_t:"アジアの Web3 友好都市", s3_d:"日本と韓国は免許優先、ロシアは強い規制と制限。A は実行可、B は観察、X は近づかない。",
+s3_note:"ロシアは公開でのトークン宣伝に不向き：制裁、入出金の制限、P2P チャネルの整理。",
+s4_t:"私募とクラウドファンディング",
+s4_d:"アジアのどの市場でも、トークンでの資金調達は免許業務であり、コミュニティの自主活動ではありません。ここでは事実と境界だけを示し、手順は書きません。",
+s4_note:"五段階：① 発行体と法域を決める → ② 弁護士の法的意見 → ③ 免許ある経路のみ → ④ 適格投資家にのみ開示 → ⑤ 資金とトークンを分別し監査可能に。ひとつ欠ければ実行しない。",
+s5_t:"アジア業界の時価総額三層", s5_d:"100億 CNH ≈ 15億ドルはほぼ全業界、1000億 ≈ 150億ドルは裾野のみ、1兆 ≈ 1500億ドルが本当の関門。",
+s6_t:"通貨ビュー", s6_d:"7640億ドルを現地通貨に換算し、この事業の規模と EACO の関与の小ささを見る。",
+cur_note:"参考レート（2026年11月30日取得）、リアルタイムではありません。換算額は規模感の目安です。",
+foot:"本ページは公開情報の整理であり、法的・財務的・投資的助言ではありません。トークンの発行・販売は免許主体が、免許法域で、現地弁護士の確認を経て行う必要があります。"},
+
+ko:{nav1:"소개",nav2:"그린",nav3:"도시",nav4:"규제",nav5:"업종",nav6:"통화",
+hero_t:"하나의 <em>$e</em>, 하나의 지구, 아시아의 빌더와 함께",
+hero_s:"EACO는 Solana 기반 환경 테마 토큰입니다. 태양광·그린 실물자산 증명, AI 에이전트 협업, 열린 커뮤니티를 다루며 일확천금도, 투자 판단 대행도 하지 않습니다.",
+hero_n:"참고용 · 투자 조언 아님",
+s1_t:"EACO란", s1_d:"하나의 토큰, 하나의 체인, 그린 실물자산을 온체인으로 옮기는 사람들.",
+c1:"환경 서사, 일확천금 아님", c2:"Solana 네이티브, 검증 가능", c3:"AI + RWA로 실제 업무",
+s2_t:"그린 자산과 아세안 전력망",
+s2_d:"2026년 11월 15일 아세안 11개국이 확대 MOU 서명을 완료했습니다. 국경 간 전력 거래에는 수조 달러가 필요하며, EACO는 가장 작고 검증 가능한 말단만 담당합니다.",
+s2_note:"주의: MOU는 프레임워크입니다. 시장 통합 규범, 상업적 체계, 건설 일정은 아직 미정입니다.",
+s3_t:"아시아 Web3 우호 도시", s3_d:"일본·한국은 라이선스 우선, 러시아는 강한 규제와 제한. A는 실행, B는 관찰, X는 회피.",
+s3_note:"러시아는 공개 토큰 홍보에 부적합: 제재, 입출금 제한, P2P 채널 정리.",
+s4_t:"사모와 크라우드펀딩",
+s4_d:"아시아 어느 시장에서도 토큰 모금은 면허 사업이며 커뮤니티의 자발적 활동이 아닙니다. 여기에는 사실과 경계만 적고 절차는 쓰지 않습니다.",
+s4_note:"다섯 단계: ① 발행사·관할 확정 → ② 법률 자문 → ③ 면허 채널만 → ④ 적격 투자자에게만 공개 → ⑤ 자금·토큰 분리, 감사 가능. 하나라도 빠지면 하지 않습니다.",
+s5_t:"아시아 업종 시가총액 3단계", s5_d:"100억 CNH ≈ 15억 달러는 거의 전 업종, 1,000억 ≈ 150억 달러는 롱테일만, 1조 ≈ 1,500억 달러가 진짜 관문.",
+s6_t:"통화 보기", s6_d:"7,640억 달러를 현지 통화로 환산해 이 사업의 규모와 EACO의 작은 부분을 확인하세요.",
+cur_note:"참고 환율(2026-11-30 기준), 실시간 아님. 환산액은 규모 파악용입니다.",
+foot:"이 페이지는 공개 정보 정리이며 법적·재무적·투자 조언이 아닙니다. 토큰 발행·판매는 면허 기관이, 면허 관할에서, 현지 변호사 검토 후 수행해야 합니다."},
+
+vi:{nav1:"Giới thiệu",nav2:"Năng lượng xanh",nav3:"Thành phố",nav4:"Tuân thủ",nav5:"Ngành",nav6:"Tiền tệ",
+hero_t:"Một <em>$e</em>, một Trái Đất, cùng người xây dựng châu Á",
+hero_s:"EACO là token đề tài môi trường trên Solana: chứng thực tài sản thực xanh và điện mặt trời, phối hợp AI Agent, cộng đồng mở. Không hứa hẹn lãi nhanh, không quyết định đầu tư thay bạn.",
+hero_n:"Chỉ tham khảo · Không phải lời khuyên đầu tư",
+s1_t:"EACO là gì", s1_d:"Một token, một chuỗi, và những người đưa tài sản thực xanh lên chuỗi.",
+c1:"Câu chuyện xanh, không phải làm giàu nhanh", c2:"Native trên Solana, kiểm chứng được", c3:"AI + RWA làm việc thật",
+s2_t:"Tài sản xanh và lưới điện ASEAN",
+s2_d:"Ngày 15/11/2026, 11 nước ASEAN đã hoàn tất ký MOU mở rộng. Buôn bán điện xuyên biên giới cần hàng nghìn tỷ USD; EACO chỉ làm phần nhỏ nhất, kiểm chứng được.",
+s2_note:"Lưu ý: MOU chỉ là khung. Quy tắc hợp nhất thị trường, khung thương mại và tiến độ xây dựng chưa xác định.",
+s3_t:"Thành phố thân thiện Web3 ở châu Á", s3_d:"Nhật và Hàn ưu tiên giấy phép; Nga quản chặt và nhiều hạn chế. A = làm được, B = theo dõi, X = tránh xa.",
+s3_note:"Nga không phù hợp quảng bá token công khai: trừng phạt, hạn chế nạp/rút, kênh P2P đang bị dọn.",
+s4_t:"Private placement và gọi vốn cộng đồng",
+s4_d:"Ở bất kỳ thị trường châu Á nào, gọi vốn bằng token là hoạt động cần giấy phép, không phải việc cộng đồng tự phát. Trang này chỉ nêu sự thật và ranh giới, không nêu các bước.",
+s4_note:"Năm bước: ① xác định tổ chức phát hành và thẩm quyền → ② ý kiến luật sư → ③ chỉ kênh có giấy phép → ④ chỉ công bố cho nhà đầu tư đủ điều kiện → ⑤ tách và kiểm toán dòng tiền. Thiếu một bước là không làm.",
+s5_t:"Ba tầng vốn hóa ngành châu Á", s5_d:"10 tỷ CNH ≈ 1,5 tỷ USD gần như mọi ngành; 100 tỷ ≈ 15 tỷ USD chỉ còn ngách; 1 nghìn tỷ ≈ 150 tỷ USD mới là bộ lọc thật.",
+s6_t:"Góc tiền tệ", s6_d:"Đổi 764 tỷ USD sang tiền tệ của bạn để thấy quy mô và phần nhỏ EACO tham gia.",
+cur_note:"Tỷ giá tham khảo lấy ngày 30/11/2026, không phải giá trực tiếp; số quy đổi chỉ để hình dung quy mô.",
+foot:"Trang này tổng hợp thông tin công khai; không phải tư vấn pháp lý, tài chính hay đầu tư. Việc phát hành và bán token phải do tổ chức có giấy phép, tại khu vực có giấy phép, sau khi luật sư địa phương thẩm định."},
+
+th:{nav1:"เกี่ยวกับ",nav2:"พลังงานสีเขียว",nav3:"เมือง",nav4:"กฎเกณฑ์",nav5:"ภาคธุรกิจ",nav6:"สกุลเงิน",
+hero_t:"หนึ่ง <em>$e</em> หนึ่งโลก สร้างกับคนเอเชีย",
+hero_s:"EACO คือโทเคนธีมสิ่งแวดล้อมบน Solana เน้นการรับรองสินทรัพย์จริงสีเขียวและโซลาร์ เซลล์ AI Agent และชุมชนเปิด ไม่สัญญาว่าจะรวยเร็ว และไม่ตัดสินใจลงทุนแทนคุณ",
+hero_n:"ข้อมูลอ้างอิง · ไม่ใช่คำแนะนำการลงทุน",
+s1_t:"EACO คืออะไร", s1_d:"หนึ่งโทเคน หนึ่งเชน และคนที่พาสินทรัพย์จริงสีเขียวขึ้นบนเชน",
+c1:"เรื่องเล่าสีเขียว ไม่ใช่ทางลัดรวย", c2:"เนทีฟบน Solana ตรวจสอบได้", c3:"AI + RWA ทำงานจริง",
+s2_t:"สินทรัพย์สีเขียวและโครงข่ายไฟฟ้า ASEAN",
+s2_d:"15 พ.ย. 2026 ประเทศอาเซียน 11 ประเทศลงนาม MOU ฉบับเพิ่มเติมครบแล้ว การค้าไฟฟ้าข้ามพรมแดนต้องใช้หลายล้านล้านดอลลาร์ EACO ช่วยเฉพาะส่วนเล็กที่สุดที่ตรวจสอบได้",
+s2_note:"หมายเหตุ: MOU เป็นเพียงกรอบ กฎการรวมตลาด กรอบพาณิชย์ และกำหนดการก่อสร้างยังไม่ชัด",
+s3_t:"เมืองที่เป็นมิตรกับ Web3 ในเอเชีย", s3_d:"ญี่ปุ่นและเกาหลีเน้นใบอนุญาต รัสเซียกำกับเข้มและมีข้อจำกัด A = ทำได้ B = จับตา X = เลี่ยง",
+s3_note:"รัสเซียไม่เหมาะโปรโมตโทเคนแบบเปิดเผย: มีมาตรการคว่ำบาตร จำกัดการเข้า-ออกเงิน และช่อง P2P กำลังถูกจัดการ",
+s4_t:"การระดมทุนส่วนบุคคลและคราวด์ฟันดิ้ง",
+s4_d:"ในทุกตลาดเอเชีย การระดมทุนด้วยโทเคนเป็นธุรกิจที่ต้องมีใบอนุญาต ไม่ใช่งานอดิเรกของชุมชน หน้านี้บอกข้อเท็จจริงและขอบเขตเท่านั้น ไม่มีขั้นตอนปฏิบัติ",
+s4_note:"ห้าขั้น: ① กำหนดผู้ออกและเขตอำนาจ → ② ความเห็นทางกฎหมาย → ③ ช่องทางที่มีใบอนุญาตเท่านั้น → ④ เปิดเผยเฉพาะนักลงทุนที่มีคุณสมบัติ → ⑤ แยกเงินกับโทเคนและตรวจสอบได้ ขาดข้อใดข้อหนึ่งคือไม่ทำ",
+s5_t:"สามระดับมูลค่าตลาดภาคธุรกิจเอเชีย", s5_d:"1 หมื่นล้าน CNH ≈ 1.5 พันล้านดอลลาร์ เกือบทุกภาค; 1 แสนล้าน ≈ 1.5 หมื่นล้าน เหลือปลายหาง; 1 ล้านล้าน ≈ 1.5 แสนล้าน คือตัวกรองจริง",
+s6_t:"มุมมองสกุลเงิน", s6_d:"แปลง 7.64 แสนล้านดอลลาร์เป็นเงินของคุณ เพื่อเห็นขนาดธุรกิจและส่วนเล็กที่ EACO แตะ",
+cur_note:"อัตราอ้างอิง ณ 30-11-2026 ไม่ใช่ราคาเรียลไทม์ ตัวเลขแปลงใช้บอกขนาดเท่านั้น",
+foot:"หน้านี้สรุปข้อมูลสาธารณะ ไม่ใช่คำแนะนำทางกฎหมาย การเงิน หรือการลงทุน การออกและขายโทเคนต้องทำโดยนิติบุคคลที่มีใบอนุญาต ในเขตที่มีใบอนุญาต และผ่านการทบทวนของทนายท้องถิ่น"},
+
+id:{nav1:"Tentang",nav2:"Energi hijau",nav3:"Kota",nav4:"Kepatuhan",nav5:"Sektor",nav6:"Mata uang",
+hero_t:"Satu <em>$e</em>, satu Bumi, dibangun bersama Asia",
+hero_s:"EACO adalah token bertema lingkungan di Solana: atestasi aset nyata hijau dan surya, kolaborasi AI Agent, komunitas terbuka. Bukan janji cepat kaya, bukan keputusan investasi untuk Anda.",
+hero_n:"Referensi saja · Bukan nasihat investasi",
+s1_t:"Apa itu EACO", s1_d:"Satu token, satu chain, dan orang-orang yang membawa aset nyata hijau ke on-chain.",
+c1:"Narasi hijau, bukan jalan pintas", c2:"Native di Solana, bisa diverifikasi", c3:"AI + RWA kerja nyata",
+s2_t:"Aset hijau dan jaringan listrik ASEAN",
+s2_d:"15 Nov 2026, 11 negara ASEAN menuntaskan penandatanganan MoU yang diperkuat. Perdagangan listrik lintas batas butuh triliunan dolar; EACO hanya menggarap ujung terkecil yang bisa diverifikasi.",
+s2_note:"Catatan: MoU hanya kerangka. Aturan integrasi pasar, kerangka komersial, dan jadwal konstruksi belum ditetapkan.",
+s3_t:"Kota ramah Web3 di Asia", s3_d:"Jepang dan Korea mengutamakan lisensi; Rusia regulasi ketat plus pembatasan. A = jalan, B = pantau, X = hindari.",
+s3_note:"Rusia tidak cocok untuk promosi token terbuka: sanksi, akses dana terbatas, kanal P2P sedang dibersihkan.",
+s4_t:"Private placement dan crowdfunding",
+s4_d:"Di mana pun di Asia, menghimpun dana dengan token adalah kegiatan berlisensi, bukan hobi komunitas. Halaman ini hanya memuat fakta dan batas, bukan langkah teknis.",
+s4_note:"Lima langkah: ① tetapkan penerbit dan yurisdiksi → ② opini hukum → ③ hanya kanal berlisensi → ④ hanya untuk investor memenuhi syarat → ⑤ pisahkan dan audit dana. Kurang satu, jangan jalan.",
+s5_t:"Tiga lapis kapitalisasi sektor Asia", s5_d:"10 miliar CNH ≈ 1,5 miliar USD hampir semua sektor; 100 miliar ≈ 15 miliar hanya ceruk; 1 triliun ≈ 150 miliar filter sebenarnya.",
+s6_t:"Tampilan mata uang", s6_d:"Konversi 764 miliar USD ke mata uang Anda untuk melihat skala bisnis ini dan bagian kecil EACO.",
+cur_note:"Kurs referensi per 30-11-2026, bukan harga langsung; angka konversi hanya indikator skala.",
+foot:"Ringkasan informasi publik. Bukan nasihat hukum, keuangan, atau investasi. Penerbitan dan penjualan token harus oleh entitas berlisensi, di yurisdiksi berlisensi, setelah tinjauan pengacara lokal."},
+
+fil:{nav1:"Tungkol",nav2:"Berde",nav3:"Lungsod",nav4:"Pagsunod",nav5:"Sektor",nav6:"Pera",
+hero_t:"Isang <em>$e</em>, isang Mundo, kasama ang mga builder ng Asya",
+hero_s:"Ang EACO ay token na pangkalikasan sa Solana: atestasyon ng berdeng totoong asset at solar, kolaborasyon ng AI Agent, bukas na komunidad. Walang pangakong mabilis na kita, walang desisyon sa pamumuhunan para sa iyo.",
+hero_n:"Sanggunian lamang · Hindi payo sa pamumuhunan",
+s1_t:"Ano ang EACO", s1_d:"Isang token, isang chain, at mga taong nagdadala ng berdeng totoong asset sa on-chain.",
+c1:"Berdeng kuwento, hindi jackpot", c2:"Native sa Solana, ma-verify", c3:"AI + RWA na totoong trabaho",
+s2_t:"Berdeng asset at ASEAN grid",
+s2_d:"Nob 15, 2026, tinapos ng 11 bansa ng ASEAN ang pinatibay na MoU. Kailangan ng trilyon sa cross-border na kuryente; sa pinakamaliit at verify-able na dulo lang gumagawa ang EACO.",
+s2_note:"Paalala: balangkas lang ang MoU. Hindi pa nakapirmi ang mga tuntunin sa market integration, komersyal na balangkas, at timetable.",
+s3_t:"Web3-friendly na lungsod sa Asya", s3_d:"Japan at Korea: lisensya muna; Russia: mahigpit at may limitasyon. A = kilos, B = bantay, X = layo.",
+s3_note:"Hindi bagay ang Russia sa hayagang token promotion: sanctions, limitadong cash-in/out, nililinis ang P2P.",
+s4_t:"Private placement at crowdfunding",
+s4_d:"Kahit saan sa Asya, lisensyadong gawain ang paglikom ng pondo sa token, hindi hobby ng komunidad. Facts at hangganan lang ang nasa pahinang ito, walang hakbang.",
+s4_note:"Limang hakbang: ① itakda ang issuer at hurisdiksyon → ② legal na opinyon → ③ lisensyadong kanal lang → ④ sa qualified investors lang → ⑤ ihiwalay at i-audit ang pondo. Kulang ang isa, huwag ituloy.",
+s5_t:"Tatlong antas ng market cap sa Asya", s5_d:"10 bilyong CNH ≈ 1.5 bilyong USD halos lahat ng sektor; 100 bilyon ≈ 15 bilyon natitira ang long tail; 1 trilyon ≈ 150 bilyon ang tunay na filter.",
+s6_t:"Tingin sa pera", s6_d:"I-convert ang 764 bilyong USD sa pera mo para makita ang laki ng negosyo at gaano kaliit ang bahagi ng EACO.",
+cur_note:"Reference rate noong 30-11-2026, hindi live; panukat lang ng laki ang converted amounts.",
+foot:"Buod ng pampublikong impormasyon; hindi legal, pinansyal, o investment advice. Ang pag-issue at pagbenta ng token ay dapat sa lisensyadong entity, lisensyadong hurisdiksyon, at may review ng lokal na abogado."}
+};
+
+D.ar = {
+nav1:"نبذة", nav2:"الطاقة الخضراء", nav3:"المدن", nav4:"الامتثال", nav5:"القطاعات", nav6:"العملة",
+nav7:"الشرق الأوسط",
+hero_t:"واحد <em>$e</em>، أرض واحدة، تُبنى مع آسيا",
+hero_s:"EACO رمز بيئي على Solana: توثيق أصول خضراء حقيقية وطاقة شمسية، تعاون وكلاء الذكاء الاصطناعي، ومجتمع مفتوح. لا وعود بثراء سريع، ولا قرار استثماري بدلاً عنك.",
+hero_n:"مرجع فقط · ليس نصيحة استثمارية",
+s1_t:"ما هو EACO", s1_d:"رمز واحد، شبكة واحدة، وأناس ينقلون الأصول الخضراء الحقيقية إلى السلسلة.",
+c1:"سرد بيئي، لا سباق ثراء", c2:"أصلي على Solana وقابل للتحقق", c3:"AI + RWA بعمل حقيقي",
+s2_t:"الأصول الخضراء وشبكة آسيان",
+s2_d:"في 15 نوفمبر 2026 أكملت 11 دولة في آسيان توقيع مذكرة التفاهم المعززة. تجارة الكهرباء العابرة للحدود تحتاج تريليونات؛ وEACO يعمل فقط في الطرف الأصغر القابل للتحقق.",
+s2_note:"تنبيه: المذكرة إطار عام؛ قواعد دمج السوق والإطار التجاري والجدول الزمني للبناء لم تُحدَّد بعد.",
+s3_t:"مدن صديقة للويب 3 في آسيا", s3_d:"اليابان وكوريا: الترخيص أولاً؛ روسيا: تنظيم صارم وقيود. A = اعمل، B = راقب، X = ابتعد.",
+s3_note:"روسيا غير مناسبة للترويج العلني للرموز: عقوبات، وقيود على الإيداع والسحب، وقنوات P2P قيد التنظيف.",
+me_t:"غرب آسيا (الشرق الأوسط): النصف الآخر من آسيا",
+me_d:"نعم. معظم دول الشرق الأوسط في جنوب غرب آسيا: إيران والعراق وسوريا ولبنان والأردن وإسرائيل وفلسطين والسعودية والإمارات وقطر والكويت والبحرين وعُمان واليمن، مع تركيا العابرة للقارات = 15. الاستثناءات ثلاثة: مصر أفريقية (سيناء فقط في آسيا)، تركيا نحو 97% في آسيا، قبرص جغرافياً آسيا وسياسياً الاتحاد الأوروبي.",
+me_note:"باختصار: الخليج أكثف ممر للرموز في آسيا، لكنه ممر بخمس جهات تنظيمية متوازية في الإمارات وحدها؛ ترخيص واحد لا يعني ترخيصاً شاملاً.",
+s4_t:"الطرح الخاص والتمويل الجماعي",
+s4_d:"في أي سوق آسيوي، جمع المال بالرموز نشاط مرخّص، لا مبادرة مجتمعية. تعرض هذه الصفحة الوقائع والحدود فقط، بلا خطوات تنفيذية.",
+s4_note:"خمس خطوات: ① تحديد المُصدر والولاية → ② رأي قانوني → ③ قناة مرخّصة فقط → ④ إفصاح للمستثمرين المؤهلين فقط → ⑤ فصل الأموال والرموز مع قابلية التدقيق. إن غاب شرط، لا تنفّذ.",
+s5_t:"ثلاث طبقات لقيمة القطاعات الآسيوية", s5_d:"10 مليارات CNH ≈ 1.5 مليار دولار تشمل كل القطاعات تقريباً؛ 100 مليار ≈ 15 مليار تبقى الذيل الطويل؛ 1 تريليون ≈ 150 مليار هو المرشّح الحقيقي.",
+s6_t:"منظور العملة", s6_d:"حوّل 764 مليار دولار إلى عملتك لترى حجم هذا القطاع، وحجم الجزء الصغير الذي تلمسه EACO.",
+cur_note:"أسعار مرجعية مأخوذة في 30-11-2026 وليست أسعاراً حية؛ المبالغ المحوّلة مؤشر حجم فقط.",
+foot:"هذه الصفحة تجميع لمعلومات عامة، وليست نصيحة قانونية أو مالية أو استثمارية. إصدار الرموز وبيعها يجب أن تنفذه جهات مرخّصة، في ولايات مرخّصة، بعد مراجعة محامٍ محلي."
+};
+
+const EXT = {
+zh:{nav7:"中东", me_t:"西亚（中东）：亚洲的另一半", me_note:"一句话：海湾是亚洲资本最密集的加密走廊，但它是“五套监管并行”的走廊——阿联酋一国就有 VARA、ADGM、DIFC、联邦 CMA、央行五个口子，拿一个不等于拿全部。"},
+en:{nav7:"Middle East", me_t:"West Asia (the Middle East): the other half of Asia", me_note:"In short: the Gulf is Asia's densest crypto corridor, but it is a corridor of five parallel regimes — the UAE alone runs VARA, ADGM, DIFC, the federal CMA and the central bank. One licence is not all licences."},
+hi:{nav7:"मध्य पूर्व", me_t:"पश्चिम एशिया (मध्य पूर्व): एशिया का दूसरा आधा", me_note:"संक्षेप में: खाड़ी एशिया का सघनतम क्रिप्टो कॉरिडोर है, पर वहाँ पाँच समानांतर नियामक हैं; एक लाइसेंस सभी लाइसेंस नहीं है।"},
+bn:{nav7:"মধ্যপ্রাচ্য", me_t:"পশ্চিম এশিয়া (মধ্যপ্রাচ্য): এশিয়ার অন্য অর্ধেক", me_note:"সংক্ষেপে: উপসাগর এশিয়ার সবচেয়ে ঘন ক্রিপ্টো করিডোর, তবে সেখানে পাঁচটি সমান্তরাল নিয়ন্ত্রক; একটি লাইসেন্স মানে সব নয়।"},
+ja:{nav7:"中東", me_t:"西アジア（中東）：アジアのもう半分", me_note:"要するに、湾岸はアジアで最も密度の高い暗号資産回廊だが、五つの規制当局が並走する回廊でもある。一つの免許は全部の免許ではない。"},
+ko:{nav7:"중동", me_t:"서아시아(중동): 아시아의 나머지 절반", me_note:"요약하면, 걸프는 아시아에서 가장 조밀한 암호자산 회랑이지만 다섯 개 규제기관이 병렬로 운영됩니다. 하나의 라이선스는 전부가 아닙니다."},
+vi:{nav7:"Trung Đông", me_t:"Tây Á (Trung Đông): nửa còn lại của châu Á", me_note:"Tóm lại: vịnh là hành lang crypto dày đặc nhất châu Á, nhưng có năm cơ quan quản lý song song; một giấy phép không phải tất cả."},
+th:{nav7:"ตะวันออกกลาง", me_t:"เอเชียตะวันตก (ตะวันออกกลาง): อีกครึ่งของเอเชีย", me_note:"สรุป: อ่าวคือระเบียงคริปโตที่หนาแน่นที่สุดของเอเชีย แต่มีหน่วยกำกับห้าแห่งทำงานคู่ขนาน ใบอนุญาตใบเดียวไม่ใช่ทั้งหมด"},
+id:{nav7:"Timur Tengah", me_t:"Asia Barat (Timur Tengah): separuh Asia lainnya", me_note:"Ringkasnya: Teluk adalah koridor kripto terpadat di Asia, tetapi ada lima regulator paralel; satu lisensi bukan semuanya."},
+fil:{nav7:"Gitnang Silangan", me_t:"Kanlurang Asya (Gitnang Silangan): ang kabilang kalahati ng Asya", me_note:"Sa maikli: ang Gulpo ang pinakasiksik na crypto corridor sa Asya, ngunit may limang magkakatulad na regulator; isang lisensya ay hindi lahat."},
+ar:{}
+};
+Object.keys(EXT).forEach(c=>{ if(D[c]) Object.assign(D[c], EXT[c]); });
+
+const MED = {
+zh:"算。中东绝大多数国家属于西南亚：伊朗、伊拉克、叙利亚、黎巴嫩、约旦、以色列、巴勒斯坦、沙特、阿联酋、卡塔尔、科威特、巴林、阿曼、也门，加上跨欧亚的土耳其，共 15 个。例外只有三个：埃及属非洲（仅西奈半岛在亚洲）、土耳其约 97% 领土在亚洲、塞浦路斯地理属亚洲但政治属欧盟。",
+en:"Yes. Most Middle East states sit in West Asia: Iran, Iraq, Syria, Lebanon, Jordan, Israel, Palestine, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman and Yemen, plus transcontinental Turkey — 15 in all. Only three exceptions: Egypt is African (only Sinai is in Asia), Turkey is ~97% in Asia, and Cyprus is geographically Asian but politically EU.",
+hi:"हाँ। मध्य पूर्व के अधिकांश देश पश्चिम एशिया में हैं: ईरान, इराक, सीरिया, लेबनान, जॉर्डन, इज़राइल, फ़िलिस्तीन, सऊदी अरब, संयुक्त अरब अमीरात, कतर, कुवैत, बहरीन, ओमान, यमन और महाद्वीप-पार Turkey — कुल 15। केवल तीन अपवाद: मिस्र अफ्रीकी है (केवल सिनाई एशिया में), Turkey लगभग 97% एशिया में, साइप्रस भौगोलिक रूप से एशिया पर राजनीतिक रूप से EU।",
+bn:"হ্যাঁ। মধ্যপ্রাচ্যের অধিকাংশ দেশ পশ্চিম এশিয়ায়: ইরান, ইরাক, সিরিয়া, লেবানন, জর্ডান, ইসরায়েল, ফিলিস্তিন, সৌদি আরব, আমিরাত, কাতার, কুয়েত, বাহরাইন, ওমান, ইয়েমেন এবং Turkey — মোট ১৫। তিনটি ব্যতিক্রম: মিশর আফ্রিকান (শুধু সিনাই এশিয়ায়), Turkey প্রায় ৯৭% এশিয়ায়, সাইপ্রাস ভৌগোলিকভাবে এশিয়া কিন্তু রাজনৈতিকভাবে EU।",
+ja:"はい。中東の大半は西アジアです。イラン、イラク、シリア、レバノン、ヨルダン、イスラエル、パレスチナ、サウジアラビア、UAE、カタール、クウェート、バーレーン、オマーン、イエメン、そして跨大陸のトルコで計15。例外は三つ：エジプトはアフリカ（シナイ半島のみアジア）、トルコは約97%がアジア、キプロスは地理的にはアジアだが政治的にはEU。",
+ko:"네. 중동 대부분은 서아시아에 속합니다. 이란·이라크·시리아·레바논·요르단·이스라엘·팔레스타인·사우디·UAE·카타르·쿠웨이트·바레인·오만·예멘, 그리고 대륙에 걸친 튀르키예까지 15개국. 예외는 셋: 이집트는 아프리카(시나이만 아시아), 튀르키예는 약 97%가 아시아, 키프로스는 지리적으로 아시아지만 정치적으로 EU.",
+vi:"Có. Phần lớn Trung Đông thuộc Tây Á: Iran, Iraq, Syria, Liban, Jordan, Israel, Palestine, Ả Rập Xê Út, UAE, Qatar, Kuwait, Bahrain, Oman, Yemen và Thổ Nhĩ Kỳ xuyên lục địa — tổng 15. Chỉ ba ngoại lệ: Ai Cập thuộc châu Phi (chỉ Sinai ở châu Á), Thổ Nhĩ Kỳ ~97% ở châu Á, Cyprus về địa lý thuộc châu Á nhưng về chính trị thuộc EU.",
+th:"ใช่ ประเทศส่วนใหญ่ในตะวันออกกลางอยู่ในเอเชียตะวันตก: อิหร่าน อิรัก ซีเรีย เลบานอน จอร์แดน อิสราเอล ปาเลสไตน์ ซาอุดีอาระเบีย สหรัฐอาหรับเอมิเรตส์ กาตาร์ คูเวต บาห์เรน โอมาน เยเมน และตุรกีที่พาดสองทวีป รวม 15 ประเทศ ยกเว้นสาม: อียิปต์เป็นแอฟริกา (เฉพาะซีนายอยู่ในเอเชีย) ตุรกีราว 97% อยู่ในเอเชีย ไซปรัสอยู่ในเอเชียทางภูมิศาสตร์แต่เป็น EU ทางการเมือง",
+id:"Ya. Sebagian besar negara Timur Tengah berada di Asia Barat: Iran, Irak, Suriah, Lebanon, Yordania, Israel, Palestina, Arab Saudi, UEA, Qatar, Kuwait, Bahrain, Oman, Yaman, plus Turki lintas benua — total 15. Hanya tiga pengecualian: Mesir adalah Afrika (hanya Sinai di Asia), Turki ~97% di Asia, Siprus secara geografis Asia tetapi politis Uni Eropa.",
+fil:"Oo. Karamihan ng bansa sa Gitnang Silangan ay nasa Kanlurang Asya: Iran, Iraq, Syria, Lebanon, Jordan, Israel, Palestine, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Yemen, at ang Turkey na tumatawid sa dalawang kontinente — 15 lahat. Tatlo lang ang eksepsiyon: Egypt ay Aprika (Sinai lang ang sa Asya), Turkey ~97% sa Asya, Cyprus heograpiyang Asya pero pulitikal na EU."
+};
+Object.keys(MED).forEach(c=>{ if(D[c]) D[c].me_d = MED[c]; });
+
+const HU = {
+zh:{nav8:"华人", hu_t:"华人分布：EACO 的地球村基本盘", hu_d:"华人不是均匀分布。26 国合计约 5,670 万，亚洲约 4,017 万（约 71%）；印尼、泰国、马来西亚三国就占 2,821 万，几乎等于亚洲华人的七成。所以打法不是“全球铺开”，而是“三国深耕 + 走廊串联”。", hu_note:"数据口径：图为“26 国公开资料参考排序”，各国对华人/华裔/华侨的统计口径不同（血统、国籍、居留权混用），泰国、印尼、缅甸等数字偏宽，只能看量级不能当人口普查。"},
+en:{nav8:"Diaspora", hu_t:"Where the Chinese diaspora actually lives", hu_d:"Not evenly spread: about 56.7m across 26 countries, roughly 40.2m in Asia (71%). Indonesia, Thailand and Malaysia alone hold 28.2m — 70% of Asia. So the play is three-country depth plus corridor links, not a global spray.", hu_note:"Method note: the ranking is compiled from public sources with mixed definitions (descent, nationality, residency). Numbers for Thailand, Indonesia and Myanmar are broad — treat them as orders of magnitude, not a census."},
+hi:{nav8:"प्रवासी", hu_t:"चीनी प्रवासी कहाँ रहते हैं", hu_d:"समान वितरण नहीं: 26 देशों में लगभग 5.67 करोड़, एशिया में लगभग 4.02 करोड़ (71%)। इंडोनेशिया, थाईलैंड और मलेशिया में ही 2.82 करोड़ — एशिया का 70%। इसलिए रणनीति तीन देशों में गहराई और कॉरिडोर है।", hu_note:"नोट: रैंकिंग सार्वजनिक स्रोतों से, परिभाषाएँ मिश्रित (वंश, नागरिकता, निवास)। संख्याएँ केवल परिमाण के लिए।"},
+bn:{nav8:"প্রবাসী", hu_t:"চীনা প্রবাসীরা আসলে কোথায় থাকেন", hu_d:"সমান নয়: ২৬ দেশে প্রায় ৫.৬৭ কোটি, এশিয়ায় ৪.০২ কোটি (৭১%)। ইন্দোনেশিয়া, থাইল্যান্ড ও মালয়েশিয়াতেই ২.৮২ কোটি — এশিয়ার ৭০%। তাই কৌশল তিন দেশে গভীরতা ও করিডোর।", hu_note:"নোট: র‍্যাঙ্কিং প্রকাশ্য সূত্র থেকে, সংজ্ঞা মিশ্র (বংশ, নাগরিকত্ব, বসবাস)। সংখ্যা কেবল মাত্রা বোঝাতে।"},
+ja:{nav8:"華人", hu_t:"華人はどこに住んでいるか", hu_d:"均等ではありません。26か国で約5,670万人、アジアは約4,017万人（71%）。インドネシア・タイ・マレーシアだけで2,821万人、アジアの7割。だから「全世界に薄く」ではなく「三国を深く＋回廊でつなぐ」。", hu_note:"注：公開資料による参考順位で、血統・国籍・居住の定義が混在。タイ・インドネシア・ミャンマーの数字は広めで、桁感として扱う。"},
+ko:{nav8:"화교", hu_t:"화교는 실제로 어디에 사는가", hu_d:"고르지 않습니다. 26개국 약 5,670만 명, 아시아 약 4,017만 명(71%). 인도네시아·태국·말레이시아만 2,821만 명으로 아시아의 70%. 그래서 전략은 '세 나라 심화 + 회랑 연결'입니다.", hu_note:"참고: 공개 자료 기반 순위이며 혈통·국적·체류 기준이 혼재합니다. 수치는 규모 파악용."},
+vi:{nav8:"Hoa kiều", hu_t:"Người Hoa thực sự sống ở đâu", hu_d:"Không phân bố đều: khoảng 56,7 triệu ở 26 quốc gia, châu Á khoảng 40,2 triệu (71%). Riêng Indonesia, Thái Lan, Malaysia đã 28,2 triệu — 70% châu Á. Vì vậy chiến lược là ba nước chiều sâu cộng hành lang kết nối.", hu_note:"Lưu ý: bảng xếp hạng từ nguồn công khai, định nghĩa trộn lẫn (huyết thống, quốc tịch, cư trú). Con số chỉ để hình dung độ lớn."},
+th:{nav8:"ชาวจีนโพ้นทะเล", hu_t:"ชาวจีนโพ้นทะเลอยู่ที่ไหนจริง ๆ", hu_d:"ไม่ได้กระจายเท่ากัน: ราว 56.7 ล้านใน 26 ประเทศ เอเชียราว 40.2 ล้าน (71%) อินโดนีเซีย ไทย มาเลเซียเพียงสามประเทศมี 28.2 ล้าน = 70% ของเอเชีย ดังนั้นกลยุทธ์คือเจาะสามประเทศ + เชื่อมระเบียง", hu_note:"หมายเหตุ: อันดับจากแหล่งสาธารณะ นิยามปนกัน (เชื้อสาย สัญชาติ ถิ่นพำนัก) ตัวเลขใช้ดูขนาดเท่านั้น"},
+id:{nav8:"Tionghoa", hu_t:"Di mana diaspora Tionghoa sebenarnya tinggal", hu_d:"Tidak merata: sekitar 56,7 juta di 26 negara, Asia sekitar 40,2 juta (71%). Indonesia, Thailand, Malaysia saja 28,2 juta — 70% Asia. Jadi strateginya kedalaman tiga negara plus koridor.", hu_note:"Catatan: peringkat dari sumber publik dengan definisi campuran (keturunan, kewarganegaraan, domisili). Angka hanya indikator skala."},
+fil:{nav8:"Diaspora", hu_t:"Saan talaga nakatira ang Chinese diaspora", hu_d:"Hindi pantay: mga 56.7 milyon sa 26 bansa, Asya mga 40.2 milyon (71%). Indonesia, Thailand, Malaysia pa lang 28.2 milyon — 70% ng Asya. Kaya ang diskarte ay tatlong bansa na may lalim at mga corridor.", hu_note:"Paalala: ranggo mula sa public sources, halo ang depinisyon (lahi, nasyonalidad, tirahan). Ang numero ay sukat ng laki lamang."},
+ar:{nav8:"المهاجرون", hu_t:"أين يعيش الصينيون في المهجر فعلاً", hu_d:"التوزيع غير متساوٍ: نحو 56.7 مليون في 26 دولة، وفي آسيا نحو 40.2 مليون (71%). إندونيسيا وتايلاند وماليزيا وحدها 28.2 مليون — 70% من آسيا. لذا الاستراتيجية: عمق ثلاثة بلدان مع ممرات ربط.", hu_note:"ملاحظة: الترتيب من مصادر عامة بتعريفات مختلطة (أصل، جنسية، إقامة)؛ الأرقام لمستوى الحجم فقط."}
+};
+Object.keys(HU).forEach(c=>{ if(D[c]) Object.assign(D[c], HU[c]); });
+
+let lang = "zh", cur = "CNH";
+
+function trimNum(n){
+  const s = n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2);
+  return s.replace(/\.0+$/,"").replace(/(\.\d*?)0+$/,"$1");
+}
+function compact(v, l){
+  if (l === "zh" || l === "ja" || l === "ko"){
+    const u = l === "zh" ? ["万亿","亿","万"] : l === "ja" ? ["兆","億","万"] : ["조","억","만"];
+    if (v >= 1e12) return trimNum(v/1e12) + u[0];
+    if (v >= 1e8)  return trimNum(v/1e8)  + u[1];
+    if (v >= 1e4)  return trimNum(v/1e4)  + u[2];
+    return trimNum(v);
+  }
+  try {
+    const loc = (LANGS.find(x=>x.c===l)||{loc:"en-US"}).loc;
+    return new Intl.NumberFormat(loc, {notation:"compact", maximumFractionDigits:1}).format(v);
+  } catch(e){
+    if (v >= 1e12) return trimNum(v/1e12)+"T";
+    if (v >= 1e9) return trimNum(v/1e9)+"B";
+    if (v >= 1e6) return trimNum(v/1e6)+"M";
+    return trimNum(v);
+  }
+}
+function money(usd){
+  const v = usd * RATE[cur];
+  const sym = cur === "USD" ? "$" : cur === "CNH" ? "¥" : cur === "JPY" ? "¥" :
+              cur === "KRW" ? "₩" : cur === "INR" ? "₹" : cur === "THB" ? "฿" :
+              cur === "PHP" ? "₱" : cur === "VND" ? "₫" : cur === "IDR" ? "Rp " :
+              cur === "MYR" ? "RM " : cur === "SGD" ? "S$" : cur === "HKD" ? "HK$" :
+              cur === "TWD" ? "NT$" : cur === "AED" ? "AED " : cur === "SAR" ? "SAR " :
+              cur === "QAR" ? "QAR " : cur === "KWD" ? "KWD " : cur === "BHD" ? "BD " :
+              cur === "ILS" ? "₪" : cur === "TRY" ? "₺" : "";
+  return sym + compact(v, lang);
+}
+function renderFx(){
+  document.querySelectorAll(".fx").forEach(el=>{
+    el.textContent = money(parseFloat(el.dataset.usd));
+  });
+  const grid = document.getElementById("fxgrid");
+  if (grid){
+    grid.innerHTML = CURS.map(([code,label])=>{
+      const v = 764e9 * RATE[code];
+      return '<div class="fxcell'+(code===cur?' cur':'')+'"><div class="c">'+label+
+             '</div><div class="a">'+compact(v,lang)+'</div></div>';
+    }).join("");
+  }
+}
+function applyLang(c){
+  lang = c;
+  const d = D[c] || D.en;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.dataset.i18n;
+    if (!d[k]) return;
+    if (k === "hero_t") el.innerHTML = d[k];
+    else el.textContent = d[k];
+  });
+  document.documentElement.lang = c;
+  document.body.dir = (c === "ar") ? "rtl" : "ltr";
+  document.title = "EACO · " + (c === "zh" ? "亚洲绿色实体指南" : "Asia Field Guide");
+  document.getElementById("lang").value = c;
+  renderFx();
+}
+function init(){
+  const s1 = document.getElementById("lang");
+  LANGS.forEach(l=>{ const o=document.createElement("option"); o.value=l.c; o.textContent=l.n; s1.appendChild(o); });
+  s1.value = "zh"; s1.onchange = e => applyLang(e.target.value);
+
+  const s2 = document.getElementById("cur");
+  const s3 = document.getElementById("cur2");
+  CURS.forEach(([code,label])=>{
+    [s2,s3].forEach(sel=>{ if(!sel) return; const o=document.createElement("option"); o.value=code; o.textContent=label; sel.appendChild(o); });
+  });
+  s2.value = "CNH"; s3.value = "CNH";
+  s2.onchange = e => { cur = e.target.value; s3.value = cur; renderFx(); };
+  s3.onchange = e => { cur = e.target.value; s2.value = cur; renderFx(); };
+
+  document.querySelectorAll(".tbtn").forEach(b=>{
+    b.onclick = () => {
+      document.body.dataset.theme = b.dataset.t;
+      document.querySelectorAll(".tbtn").forEach(x=>x.classList.toggle("on", x===b));
+    };
+  });
+
+  applyLang("zh");
+}
+init();
+</script>
+</body>
+</html>
