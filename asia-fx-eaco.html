@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亚洲货币汇率参考 · EACO 地球村汇率板2026</title>
+<meta name="description" content="亚洲与全球主要货币对离岸人民币 CNH 参考汇率，每60分钟自动更新，支持离线缓存查看。">
+<style>
+  :root{
+    --green-900:#2b3a26;
+    --green-700:#3a5a40;
+    --green-500:#588148;
+    --green-300:#a3b18a;
+    --green-100:#dad7cd;
+    --bg:#f4f6f0;
+    --card:#ffffff;
+    --ink:#1f2a1c;
+    --muted:#6b7566;
+    --line:#e3e7dc;
+    --warn:#b7791f;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 18px 48px}
+
+  /* 顶部 */
+  header.top{
+    background:linear-gradient(135deg,var(--green-700),var(--green-500));
+    color:#fff;border-radius:var(--radius);padding:28px 26px;margin-bottom:22px;
+  }
+  header.top h1{font-size:26px;letter-spacing:.5px;margin-bottom:6px}
+  header.top p{opacity:.92;font-size:14px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+  .chip{
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;padding:5px 13px;font-size:13px;
+  }
+  .chip b{font-weight:600}
+  .btn{
+    background:#fff;color:var(--green-700);border:none;border-radius:999px;
+    padding:8px 18px;font-size:14px;font-weight:600;cursor:pointer;
+  }
+  .btn:hover{background:var(--green-100)}
+
+  /* 数据源切换 */
+  .src-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+  .src-btn{
+    background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;transition:all .15s;
+  }
+  .src-btn:hover{background:rgba(255,255,255,.22)}
+  .src-btn.active{background:#fff;color:var(--green-700);font-weight:600;border-color:#fff}
+  .src-btn:disabled{opacity:.4;cursor:not-allowed}
+  .src-key{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;
+    border-radius:10px;padding:7px 12px;font-size:12.5px;min-width:180px;
+  }
+  .src-key::placeholder{color:rgba(255,255,255,.55)}
+  .src-key-label{font-size:12px;opacity:.85}
+
+  /* 状态条 */
+  .status-bar{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
+    align-items:center;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:13.5px;color:var(--muted);
+  }
+  .status{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+  .dot.on{background:var(--green-500)}
+  .dot.cache{background:var(--warn)}
+  .dot.off{background:#999}
+
+  /* 表格卡片 */
+  .group{margin-bottom:26px}
+  .group-title{font-size:16px;font-weight:700;color:var(--green-700);margin:0 0 12px 2px;display:flex;align-items:center;gap:8px}
+  .group-title::before{content:"";width:4px;height:16px;background:var(--green-300);border-radius:3px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .coin-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 18px 16px;transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .coin-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(58,90,64,.12)}
+  .coin-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .flag{font-size:26px}
+  .coin-code{font-size:18px;font-weight:700}
+  .coin-name{font-size:13px;color:var(--muted)}
+  .rate{font-size:24px;font-weight:700;color:var(--green-700)}
+  .rate small{font-size:13px;font-weight:400;color:var(--muted)}
+  .rate-sub{margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+  /* 说明 */
+  .notice{
+    background:#fff8ec;border:1px solid #f0d9a8;border-radius:12px;
+    padding:14px 16px;margin:22px 0;font-size:13px;color:#7a5a17;
+  }
+  .notice ul{padding-left:18px;margin-top:6px}
+  .notice li{margin:4px 0}
+
+  /* EACO 底部 */
+  section.eaco{
+    margin-top:30px;background:var(--green-900);color:#eef2e8;border-radius:var(--radius);
+    padding:28px 26px;
+  }
+  section.eaco h2{font-size:21px;margin-bottom:4px}
+  section.eaco .sub{font-size:13.5px;color:var(--green-300);margin-bottom:18px}
+  .eaco-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .eaco-block h3{font-size:13px;color:var(--green-300);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+  .eaco-block p{font-size:13.5px}
+  .ca-box{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+    border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:12.5px;word-break:break-all;
+  }
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .links a{
+    color:#fff;text-decoration:none;font-size:13px;border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;padding:7px 14px;transition:background .15s;
+  }
+  .links a:hover{background:rgba(255,255,255,.12)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .tags span{font-size:12px;background:rgba(163,177,138,.18);border-radius:8px;padding:4px 10px}
+  footer.foot{margin-top:22px;font-size:12px;color:#9aa893;text-align:center}
+
+  @media (max-width:560px){
+    header.top h1{font-size:21px}
+    .rate{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>🌏 亚洲货币汇率参考板</h1>
+    <p>东亚 · 东南亚 · 南亚 · 中东西亚 · 中亚主要货币 ｜ 面向亚洲及海外网友，以离岸人民币 CNH 为计价基准，每 60 分钟自动更新，支持离线缓存查看。</p>
+    <div class="meta-row">
+      <span class="chip">基准：<b>CNH 离岸人民币</b></span>
+      <button class="btn" id="refreshBtn">立即刷新</button>
+    </div>
+    <div class="src-row" id="srcRow">
+      <button class="src-btn active" data-src="auto">✨ 自动优选</button>
+      <button class="src-btn" data-src="frankfurter">Frankfurter 央行参考</button>
+      <button class="src-btn" data-src="currencyapi">Currency-api 综合</button>
+      <button class="src-btn" data-src="freecurrency" id="btnFreecurrency">FreeCurrencyAPI</button>
+      <input class="src-key" id="apiKeyInput" type="text" placeholder="FreeCurrencyAPI Key（可选，留空则禁用）" autocomplete="off">
+    </div>
+  </header>
+
+  <div class="status-bar">
+    <span class="status"><span class="dot" id="statusDot"></span><span id="statusText">加载中…</span></span>
+    <span id="timeText">—</span>
+  </div>
+
+  <div class="grid" id="coinGrid"></div>
+
+  <div class="notice">
+    <b>使用说明与风险提示</b>
+    <ul>
+      <li>页面为离岸 CNH 参考中间价，非可成交牌价，不含央行盘中实时报价，仅作估算参考。</li>
+      <li>页面集成 3 个免费行情源（Frankfurter 央行参考、Currency-api 综合、FreeCurrencyAPI 可选 Key），可在顶部手动切换；「自动优选」会按顺序尝试可用源，单一源失败时自动降级。</li>
+      <li>公开免费行情多为日间/每日更新，存在延迟与点差；若需跨境结算、兑付或对冲，请使用持牌机构的商用行情与银行可成交报价。</li>
+      <li>离线状态下自动读取本地最近一次缓存；无缓存时展示内置 2026-12-05 静态参考值，仅供估算，不用于交割。</li>
+    </ul>
+  </div>
+
+  <!-- ===== EACO 信息与常用链接 ===== -->
+  <section class="eaco">
+    <h2>🌱 EACO · Earth's Best Coin</h2>
+    <p class="sub">正能量 × 积极态度 × 全球协作 × 持续优化 ｜ AI + RWA + Web3 共识生态</p>
+    <div class="eaco-grid">
+      <div class="eaco-block">
+        <h3>项目简介</h3>
+        <p>EACO（简称 E）是部署在 Solana 链上的 AI + RWA + Web3 代币。核心目标：提升个体认知、提升组织效率、推进社会文明、促进地球可持续发展、融合 100 种认知模型。</p>
+        <div class="tags" style="margin-top:10px">
+          <span>正能量</span><span>全球协作</span><span>RWA</span><span>AI Agent</span><span>地球村共建</span>
+        </div>
+      </div>
+      <div class="eaco-block">
+        <h3>合约信息（Solana）</h3>
+        <div class="ca-box" id="caBox">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</div>
+        <p style="margin-top:8px;font-size:13px">总供应量：13.5 亿枚 ｜ 10% LP 永久锁定</p>
+      </div>
+      <div class="eaco-block">
+        <h3>常用链接</h3>
+        <div class="links">
+          <a href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener">EACO 官网</a>
+          <a href="https://explorer.solana.com/address/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noopener">Solana 浏览器</a>
+          <a href="https://explorer.solana.com/" target="_blank" rel="noopener">Solana Explorer 首页</a>
+        </div>
+        <p style="margin-top:10px;font-size:12px;color:var(--green-300)">提示：代币价格与行情波动剧烈，页面信息仅为生态记录，不构成任何投资建议。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    © EACO 地球村汇率板 · 参考价仅供学习与估算 · 离线可用 · 每 60 分钟自动刷新
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== 币种元数据（按区域分组） ===== */
+  var GROUPS = [
+    {key:"ea",   title:"东亚 East Asia"},
+    {key:"sea",  title:"东南亚 Southeast Asia"},
+    {key:"sa",   title:"南亚 South Asia"},
+    {key:"mena", title:"中东西亚 Middle East & West Asia"},
+    {key:"ca",   title:"中亚 Central Asia"},
+    {key:"ref",  title:"全球参考 Global Reference"}
+  ];
+  var COINS = [
+    {code:"HKD", name:"港元",           flag:"🇭🇰", group:"ea"},
+    {code:"JPY", name:"日元",           flag:"🇯🇵", group:"ea"},
+    {code:"KRW", name:"韩元",           flag:"🇰🇷", group:"ea"},
+
+    {code:"SGD", name:"新加坡元",       flag:"🇸🇬", group:"sea"},
+    {code:"MYR", name:"马来西亚林吉特", flag:"🇲🇾", group:"sea"},
+    {code:"THB", name:"泰铢",           flag:"🇹🇭", group:"sea"},
+
+    {code:"INR", name:"印度卢比",       flag:"🇮🇳", group:"sa"},
+    {code:"PKR", name:"巴基斯坦卢比",   flag:"🇵🇰", group:"sa"},
+    {code:"BDT", name:"孟加拉塔卡",     flag:"🇧🇩", group:"sa"},
+
+    {code:"AED", name:"阿联酋迪拉姆",   flag:"🇦🇪", group:"mena"},
+    {code:"SAR", name:"沙特里亚尔",     flag:"🇸🇦", group:"mena"},
+    {code:"TRY", name:"土耳其里拉",     flag:"🇹🇷", group:"mena"},
+
+    {code:"KZT", name:"哈萨克斯坦坚戈", flag:"🇰🇿", group:"ca"},
+    {code:"UZS", name:"乌兹别克斯坦苏姆", flag:"🇺🇿", group:"ca"},
+    {code:"KGS", name:"吉尔吉斯斯坦索姆", flag:"🇰🇬", group:"ca"},
+
+    {code:"USD", name:"美元(参考)",     flag:"🇺🇸", group:"ref"},
+    {code:"EUR", name:"欧元(参考)",     flag:"🇪🇺", group:"ref"}
+  ];
+
+  /* 内置兜底静态参考（2026-12-05，base=CNY，1 CNY = 外币） */
+  var FALLBACK = {
+    date:"2026-12-05",
+    rates:{
+      HKD:1.1774, JPY:24.154, KRW:198.38,
+      SGD:0.19447, MYR:0.62727, THB:5.0999,
+      INR:13.9377, PKR:41.577, BDT:18.7851,
+      AED:0.55157, SAR:0.56321, TRY:7.65,
+      KZT:68.746, UZS:1810.31, KGS:13.1595,
+      USD:0.15019, EUR:0.13873
+    }
+  };
+
+  var QUOTES = "HKD,JPY,KRW,SGD,MYR,THB,INR,PKR,BDT,AED,SAR,TRY,KZT,UZS,KGS,USD,EUR";
+  var CACHE_KEY = "eaco_fx_cache_v4";
+  var KEY_CACHE = "eaco_fx_apikey";
+  var REFRESH_MS = 60 * 60 * 1000; // 60 分钟
+  var lastData = null;
+  var timerId = null;
+  var nextUpdateAt = 0;
+  var selectedSource = "auto";   // auto | frankfurter | currencyapi | freecurrency
+  var activeSourceName = "";
+
+  var grid      = document.getElementById("coinGrid");
+  var statusDot = document.getElementById("statusDot");
+  var statusText= document.getElementById("statusText");
+  var timeText  = document.getElementById("timeText");
+  var refreshBtn= document.getElementById("refreshBtn");
+  var apiKeyInput = document.getElementById("apiKeyInput");
+
+  /* ===== 三大免费数据源适配器（统一输出 {date, rates:{CODE: 1 CNY = 外币}}） ===== */
+  var SOURCES = {
+    frankfurter: {
+      label: "Frankfurter 央行参考",
+      url: function(){ return "https://api.frankfurter.dev/v2/rates?base=CNY&quotes=" + QUOTES; },
+      parse: function(json){
+        var rates = {}, date = "";
+        (json || []).forEach(function(it){ rates[it.quote] = it.rate; date = it.date || date; });
+        return {date:date, rates:rates};
+      }
+    },
+    currencyapi: {
+      label: "Currency-api 综合行情",
+      url: function(){ return "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cny.json"; },
+      parse: function(json){
+        var cny = (json && json.cny) || {};
+        var rates = {};
+        COINS.forEach(function(c){
+          var v = cny[c.code.toLowerCase()];
+          if(v != null) rates[c.code] = v;
+        });
+        return {date: json.date || "", rates:rates};
+      }
+    },
+    freecurrency: {
+      label: "FreeCurrencyAPI",
+      needKey: true,
+      url: function(key){
+        return "https://api.freecurrencyapi.com/v1/latest?apikey=" + encodeURIComponent(key) +
+               "&currencies=" + QUOTES + ",CNY";
+      },
+      parse: function(json){
+        var d = (json && json.data) || {};
+        var baseCny = d.CNY;
+        var rates = {};
+        if(baseCny){
+          COINS.forEach(function(c){
+            if(d[c.code] != null) rates[c.code] = d[c.code] / baseCny; // 1 CNY = 外币
+          });
+        }
+        var date = (json.meta && json.meta.last_updated_at) || "";
+        return {date:date, rates:rates};
+      }
+    }
+  };
+
+  function getApiKey(){
+    try{ return (localStorage.getItem(KEY_CACHE) || "").trim(); }catch(e){ return ""; }
+  }
+  function sourceAvailable(key){
+    if(!SOURCES[key].needKey) return true;
+    return !!getApiKey();
+  }
+
+  /* 读取本地缓存 */
+  function readCache(){
+    try{
+      var raw = localStorage.getItem(CACHE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    }catch(e){ return null; }
+  }
+  function writeCache(data){
+    try{ localStorage.setItem(CACHE_KEY, JSON.stringify(data)); }catch(e){}
+  }
+
+  /* 格式化：1 单位外币 = x 人民币 */
+  function toCNY(ratePerCNY){ return ratePerCNY ? (1 / ratePerCNY) : null; }
+
+  function fmtCNY(v){
+    if(v == null) return "—";
+    if(v >= 100)  return v.toFixed(2);
+    if(v >= 1)    return v.toFixed(4);
+    return v.toFixed(5);
+  }
+
+  function cardHTML(c, data){
+    var r = data.rates[c.code];
+    var cny = toCNY(r);
+    return ''+
+      '<div class="coin-card">'+
+        '<div class="coin-head">'+
+          '<span class="flag">'+c.flag+'</span>'+
+          '<div><div class="coin-code">'+c.code+'</div>'+
+          '<div class="coin-name">'+c.name+'</div></div>'+
+        '</div>'+
+        '<div class="rate">'+fmtCNY(cny)+' <small>CNH</small></div>'+
+        '<div class="rate-sub">1 '+c.code+' ≈ '+fmtCNY(cny)+' 离岸人民币 ｜ 1 CNH ≈ '+(r ? r.toFixed(4) : "—")+' '+c.code+'</div>'+
+      '</div>';
+  }
+
+  function render(data, mode){
+    /* mode: online / cache / fallback */
+    grid.innerHTML = "";
+    GROUPS.forEach(function(g){
+      var coins = COINS.filter(function(c){ return c.group === g.key; });
+      if(!coins.length) return;
+      var groupEl = document.createElement("div");
+      groupEl.className = "group";
+      var title = document.createElement("div");
+      title.className = "group-title";
+      title.textContent = g.title;
+      var sub = document.createElement("div");
+      sub.className = "grid";
+      coins.forEach(function(c){ sub.insertAdjacentHTML("beforeend", cardHTML(c, data)); });
+      groupEl.appendChild(title);
+      groupEl.appendChild(sub);
+      grid.appendChild(groupEl);
+    });
+
+    var label = {online:"在线 · 最新参考价", cache:"离线 · 本地缓存", fallback:"离线 · 内置静态参考"}[mode];
+    if(activeSourceName && mode === "online") label += " · " + activeSourceName;
+    statusDot.className = "dot " + ({online:"on", cache:"cache", fallback:"off"}[mode]);
+    statusText.textContent = label;
+
+    var t = data.date ? ("行情日期：" + data.date) : "";
+    if(mode === "cache") t += "（本地缓存，非实时）";
+    if(mode === "fallback") t += "（内置兜底值，非实时）";
+    timeText.textContent = t;
+  }
+
+  function scheduleNext(){
+    if(timerId) clearTimeout(timerId);
+    nextUpdateAt = Date.now() + REFRESH_MS;
+    timerId = setTimeout(fetchRates, REFRESH_MS);
+    // 倒计时显示
+    setInterval(function(){
+      var left = nextUpdateAt - Date.now();
+      if(left <= 0) return;
+      var m = Math.floor(left / 60000);
+      var s = Math.floor((left % 60000) / 1000);
+      timeText.setAttribute("title", "下次更新：" + m + " 分 " + s + " 秒");
+    }, 1000);
+  }
+
+  /* 拉取单个数据源，成功返回归一化数据，失败抛错 */
+  function fetchSource(key){
+    var src = SOURCES[key];
+    var url = src.needKey ? src.url(getApiKey()) : src.url();
+    return fetch(url, {cache:"no-store"})
+      .then(function(res){
+        if(!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function(json){
+        var data = src.parse(json);
+        if(!data.rates || Object.keys(data.rates).length === 0) throw new Error("empty rates");
+        return data;
+      });
+  }
+
+  function candidateList(){
+    if(selectedSource === "auto"){
+      return ["frankfurter", "currencyapi", "freecurrency"].filter(sourceAvailable);
+    }
+    return sourceAvailable(selectedSource) ? [selectedSource] : [];
+  }
+
+  function fetchRates(){
+    var list = candidateList();
+    statusText.textContent = "刷新中…";
+    var chain = Promise.reject();
+
+    list.forEach(function(key){
+      chain = chain.catch(function(){ return fetchSource(key).then(function(data){
+        activeSourceName = SOURCES[key].label;
+        lastData = data;
+        writeCache(data);
+        render(data, "online");
+      }); });
+    });
+
+    chain.catch(function(){
+      var cache = readCache();
+      if(cache && cache.rates && Object.keys(cache.rates).length){
+        activeSourceName = "";
+        lastData = cache;
+        render(cache, "cache");
+      }else{
+        activeSourceName = "";
+        lastData = FALLBACK;
+        render(FALLBACK, "fallback");
+      }
+    }).then(function(){ scheduleNext(); });
+  }
+
+  /* ===== 数据源切换 UI ===== */
+  var srcButtons = Array.prototype.slice.call(document.querySelectorAll(".src-btn"));
+
+  function refreshSourceUI(){
+    srcButtons.forEach(function(btn){
+      var k = btn.getAttribute("data-src");
+      btn.classList.toggle("active", k === selectedSource);
+      if(k === "freecurrency") btn.disabled = !sourceAvailable(k);
+    });
+  }
+
+  srcButtons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var k = btn.getAttribute("data-src");
+      if(k === "freecurrency" && !sourceAvailable(k)) return;
+      selectedSource = k;
+      refreshSourceUI();
+      fetchRates();
+    });
+  });
+
+  apiKeyInput.value = getApiKey();
+  apiKeyInput.addEventListener("input", function(){
+    try{ localStorage.setItem(KEY_CACHE, apiKeyInput.value.trim()); }catch(e){}
+    refreshSourceUI();
+  });
+  apiKeyInput.addEventListener("keydown", function(e){
+    if(e.key === "Enter") fetchRates();
+  });
+
+  refreshBtn.addEventListener("click", function(){ fetchRates(); });
+
+  /* 首屏：先用缓存/兜底快速渲染，再联网更新 */
+  var cache0 = readCache();
+  if(cache0 && cache0.rates && Object.keys(cache0.rates).length){
+    render(cache0, "cache");
+  }else{
+    render(FALLBACK, "fallback");
+  }
+  refreshSourceUI();
+  fetchRates();
+})();
+</script>
+</body>
+</html>
