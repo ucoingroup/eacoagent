@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地球村 · EACO 智能体金融 | Global Village Agent Finance</title>
+<meta name="description" content="EACO + Solana Web3 结合商业智能体，连接六大洲 30 个 Web3 友好国家与城市。支持多语言、货币换算与文本翻译。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* ============ 基础 ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:var(--font-body);background:var(--bg);color:var(--text);transition:background .5s,color .5s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+img{max-width:100%}
+
+/* ============ 三套设计风格 ============ */
+/* 风格一：星际矩阵 */
+body.theme-cosmic{
+  --bg:#060a18; --surface:rgba(18,26,54,.72); --surface2:rgba(26,36,72,.65);
+  --text:#e9edff; --muted:#98a5d2; --accent:#54e3ff; --accent2:#a274ff; --accent3:#ff6fd8;
+  --border:rgba(130,160,255,.20); --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.45);
+  --font-heading:'Space Grotesk','Noto Sans SC',sans-serif; --font-body:'Space Grotesk','Noto Sans SC',sans-serif;
+  --grid:rgba(120,160,255,.055);
+}
+body.theme-cosmic .bg-decor{background:
+  radial-gradient(900px 500px at 12% -10%,rgba(84,227,255,.16),transparent 60%),
+  radial-gradient(800px 500px at 88% 5%,rgba(162,116,255,.18),transparent 60%),
+  linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px}
+body.theme-cosmic .card{backdrop-filter:blur(14px)}
+body.theme-cosmic .hero-title{background:linear-gradient(100deg,#7ff0ff,#a274ff 55%,#ff6fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-cosmic .btn-primary{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#050814;box-shadow:0 8px 30px rgba(84,227,255,.28)}
+
+/* 风格二：地球村花园 */
+body.theme-village{
+  --bg:#f3f7f0; --surface:#ffffff; --surface2:#eaf3e8;
+  --text:#1c3528; --muted:#61766a; --accent:#2f9e70; --accent2:#d99a35; --accent3:#3a8fb7;
+  --border:#d7e6d9; --radius:28px; --shadow:0 14px 36px rgba(38,86,58,.10);
+  --font-heading:'Noto Serif SC','Noto Sans SC',serif; --font-body:'Noto Sans SC',sans-serif;
+}
+body.theme-village .bg-decor{background:
+  radial-gradient(700px 500px at -5% 8%,rgba(47,158,112,.14),transparent 62%),
+  radial-gradient(700px 520px at 105% 18%,rgba(217,154,53,.14),transparent 62%),
+  radial-gradient(600px 500px at 50% 110%,rgba(58,143,183,.10),transparent 60%)}
+body.theme-village .hero-title{background:linear-gradient(100deg,#1f7a55,#2f9e70 50%,#d99a35);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-village .btn-primary{background:linear-gradient(100deg,#2f9e70,#57b98a);color:#fff;box-shadow:0 10px 26px rgba(47,158,112,.25)}
+
+/* 风格三：黄金典藏 */
+body.theme-gold{
+  --bg:#fbf9f4; --surface:#ffffff; --surface2:#f5f0e5;
+  --text:#1b1a17; --muted:#736d5f; --accent:#a77f38; --accent2:#2b2a26; --accent3:#8a6a3a;
+  --border:#e5ddcb; --radius:4px; --shadow:0 10px 26px rgba(40,32,16,.08);
+  --font-heading:'Noto Serif SC','Noto Sans SC',serif; --font-body:'Noto Sans SC',sans-serif;
+}
+body.theme-gold .bg-decor{background:
+  radial-gradient(800px 420px at 100% 0%,rgba(167,127,56,.09),transparent 60%),
+  repeating-linear-gradient(90deg,transparent 0 79px,rgba(167,127,56,.045) 79px 80px)}
+body.theme-gold .hero-title{background:linear-gradient(100deg,#8a6a3a,#c9a45c 50%,#8a6a3a);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-gold .btn-primary{background:linear-gradient(100deg,#8a6a3a,#c9a45c);color:#fff;box-shadow:none;border:1px solid #7d5f2d}
+
+/* ============ 背景层 ============ */
+.bg-decor{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:background .5s}
+
+/* ============ 容器 ============ */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+section{padding:88px 0 30px}
+.sec-head{margin-bottom:34px}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
+h2.sec-title{font-family:var(--font-heading);font-size:clamp(26px,4vw,42px);line-height:1.2;margin:0 0 12px;font-weight:900}
+.sec-sub{color:var(--muted);max-width:680px;line-height:1.8;margin:0;font-size:15px}
+
+/* ============ 导航 ============ */
+header{position:sticky;top:0;z-index:50;background:var(--surface);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--font-heading);font-weight:900;font-size:19px;white-space:nowrap}
+.logo-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--bg);font-weight:900;font-size:17px;flex:none}
+body.theme-gold .logo-mark{border-radius:3px}
+.nav-links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{padding:8px 13px;border-radius:999px;color:var(--muted);font-size:14px;font-weight:500;transition:.2s}
+.nav-links a:hover{color:var(--text);background:var(--surface2)}
+.nav-ctrl{display:flex;align-items:center;gap:10px}
+.themes{display:flex;gap:4px;padding:4px;border:1px solid var(--border);border-radius:999px;background:var(--surface2)}
+.themes button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s}
+.themes button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.dot.c1{background:linear-gradient(135deg,#54e3ff,#a274ff)}
+.dot.c2{background:linear-gradient(135deg,#2f9e70,#d99a35)}
+.dot.c3{background:linear-gradient(135deg,#8a6a3a,#c9a45c)}
+select.langsel{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer;outline:none}
+
+/* ============ Hero ============ */
+#hero{padding-top:74px;padding-bottom:40px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}
+h1.hero-title{font-family:var(--font-heading);font-size:clamp(38px,6vw,70px);line-height:1.08;margin:0 0 20px;font-weight:900;letter-spacing:-.02em}
+.hero-desc{color:var(--muted);font-size:17px;line-height:1.9;max-width:620px;margin:0 0 28px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:var(--radius);font-weight:700;font-size:14px;cursor:pointer;transition:.25s;border:1px solid var(--border)}
+.btn-primary{border-color:transparent}
+.btn-ghost{background:transparent;color:var(--text)}
+.btn-ghost:hover{background:var(--surface2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+.stat{padding:18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.stat b{display:block;font-family:var(--font-heading);font-size:30px;color:var(--accent);line-height:1}
+.stat span{font-size:12px;color:var(--muted);display:block;margin-top:8px}
+.globe{position:relative;aspect-ratio:1;width:100%;max-width:400px;margin:auto;border-radius:50%;border:1px solid var(--border);background:
+  radial-gradient(circle at 35% 30%,rgba(255,255,255,.10),transparent 40%),var(--surface2);overflow:hidden;box-shadow:var(--shadow)}
+.globe::before,.globe::after{content:"";position:absolute;inset:0;border:1px solid var(--border);border-radius:50%}
+.globe::before{transform:scaleX(.45)}
+.globe::after{transform:scaleY(.45)}
+.globe-ring{position:absolute;left:50%;top:50%;width:78%;height:32%;border:1px solid var(--accent);border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);opacity:.55}
+.globe-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);transform:translate(-50%,-50%)}
+.globe-dot:nth-of-type(2){background:var(--accent2);box-shadow:0 0 14px var(--accent2)}
+.globe-dot:nth-of-type(3){background:var(--accent3);box-shadow:0 0 14px var(--accent3)}
+.globe-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--font-heading);font-weight:900;font-size:clamp(40px,7vw,74px);color:var(--text);opacity:.9;text-shadow:0 4px 24px rgba(0,0,0,.2)}
+
+/* ============ 卡片通用 ============ */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.pad{padding:24px}
+.card-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--border);color:var(--accent);font-family:var(--font-heading);font-weight:900;font-size:17px;margin-bottom:16px}
+.card h3{font-family:var(--font-heading);font-size:17px;margin:0 0 9px}
+.card p{color:var(--muted);font-size:14px;line-height:1.75;margin:0}
+.notice{margin-top:20px;padding:14px 18px;border:1px dashed var(--accent);border-radius:var(--radius);color:var(--accent);font-size:13px;background:var(--surface2)}
+
+/* ============ 六大洲 ============ */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-size:14px;font-weight:600;transition:.2s}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--bg);border-color:transparent}
+body.theme-gold .tab[aria-selected="true"]{color:#fff}
+.cards-5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.entry{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:250px;transition:transform .25s,border-color .25s}
+.entry:hover{transform:translateY(-4px);border-color:var(--accent)}
+.entry-top{display:flex;align-items:center;gap:11px}
+.flag{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-heading);font-weight:900;font-size:12px;color:#fff;flex:none;letter-spacing:.02em}
+.entry-name{font-family:var(--font-heading);font-size:16px;font-weight:800;line-height:1.25}
+.entry-city{font-size:12px;color:var(--accent);margin-top:3px}
+.kv{font-size:12.5px;line-height:1.6}
+.kv b{display:block;color:var(--muted);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.tagline{margin-top:auto;font-size:11px;color:var(--muted);border-top:1px solid var(--border);padding-top:10px}
+
+/* ============ 工具 ============ */
+.tool{padding:26px}
+.tool h3{font-family:var(--font-heading);font-size:20px;margin:0 0 6px}
+.tool .hint{color:var(--muted);font-size:12.5px;margin:0 0 20px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:calc(var(--radius) * .6);padding:12px 14px;color:var(--text);outline:none;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field textarea{resize:vertical;min-height:110px;line-height:1.6}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{padding:16px;border-radius:calc(var(--radius) * .6);background:var(--surface2);border:1px solid var(--border);min-height:62px;line-height:1.6}
+.result .big{font-family:var(--font-heading);font-size:24px;font-weight:900;color:var(--accent);display:block}
+.result .small{font-size:11.5px;color:var(--muted);margin-top:6px;display:block}
+.status{font-size:11px;padding:5px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);display:inline-flex;align-items:center;gap:6px;margin-top:12px}
+.status.live{color:var(--accent);border-color:var(--accent)}
+.tip{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:14px;border-left:2px solid var(--accent);padding-left:12px}
+
+/* ============ EACO ============ */
+.eaco-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.eaco-main{padding:30px}
+.idcard{padding:30px;background:linear-gradient(145deg,var(--surface),var(--surface2));display:flex;flex-direction:column;gap:14px}
+.eaco-name{font-family:var(--font-heading);font-size:26px;font-weight:900;margin:0}
+.eaco-pos{color:var(--accent);font-weight:700;font-size:14px;line-height:1.7;margin:8px 0 0}
+.ca-box{display:flex;align-items:center;gap:8px;padding:13px 14px;border:1px solid var(--accent);border-radius:calc(var(--radius) * .6);background:var(--surface2);flex-wrap:wrap}
+.ca-box code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;word-break:break-all;flex:1;min-width:220px;color:var(--text)}
+.warn{color:var(--accent2);font-weight:700;font-size:12.5px}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.four>div{padding:14px;border:1px solid var(--border);border-radius:calc(var(--radius) * .6);font-size:12.5px;line-height:1.7}
+.goals{counter-reset:g;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.goals li{counter-increment:g;position:relative;padding-left:34px;font-size:13.5px;line-height:1.6}
+.goals li::before{content:counter(g);position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-size:11px;font-weight:900}
+body.theme-gold .goals li::before{color:#fff}
+.linkrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.linkrow a{color:var(--accent);font-weight:700;border-bottom:1px solid var(--accent)}
+
+/* ============ FAQ ============ */
+.faq-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.faq-group-title{font-family:var(--font-heading);font-size:15px;margin:26px 0 12px;color:var(--accent)}
+.faq-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:9px;background:var(--surface);overflow:hidden;transition:border-color .2s}
+.faq-item:hover{border-color:var(--accent)}
+.faq-item summary{padding:15px 18px;cursor:pointer;display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;list-style:none;line-height:1.5}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-num{font-family:var(--font-heading);font-size:11px;color:var(--accent);border:1px solid var(--border);border-radius:6px;padding:3px 7px;flex:none}
+.faq-item summary::after{content:'+';margin-left:auto;font-size:20px;color:var(--accent);font-family:var(--font-heading);transition:transform .2s;flex:none}
+.faq-item[open] summary::after{content:'−'}
+.faq-a{padding:0 18px 16px 18px;color:var(--muted);font-size:13px;line-height:1.85;border-top:1px solid var(--border);margin-top:0;padding-top:12px}
+.faq-count{font-size:11px;color:var(--muted);margin-left:6px}
+
+/* ============ 页脚 ============ */
+footer{border-top:1px solid var(--border);margin-top:70px;padding:38px 0 46px;background:var(--surface2)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
+.disc h4{font-family:var(--font-heading);margin:0 0 10px;font-size:15px;color:var(--accent2)}
+.disc p{font-size:12px;color:var(--muted);line-height:1.85;margin:0}
+.foot-links h4{font-family:var(--font-heading);margin:0 0 10px;font-size:15px}
+.foot-links a{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px}
+.foot-links a:hover{color:var(--accent)}
+/* 捐赠支持 */
+.donate{margin-top:30px;padding:24px;border:1px solid var(--accent);border-radius:var(--radius);background:linear-gradient(135deg,var(--surface),var(--surface2));text-align:center}
+.donate h4{font-family:var(--font-heading);font-size:17px;margin:0 0 8px;color:var(--accent)}
+.donate p{color:var(--muted);font-size:12.5px;line-height:1.7;margin:0 0 16px}
+.donate-box{display:flex;align-items:center;gap:8px;padding:12px 14px;border:1px solid var(--border);border-radius:calc(var(--radius) * .6);background:var(--surface);flex-wrap:wrap;justify-content:center}
+.donate-box code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;flex:1;min-width:240px;color:var(--text)}
+.donate-warn{color:var(--accent2);font-size:11.5px;font-weight:700;margin-top:12px}
+.copyright{text-align:center;font-size:11px;color:var(--muted);margin-top:28px;border-top:1px solid var(--border);padding-top:18px}
+
+/* ============ 提示条 ============ */
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:11px 20px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:100;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 动画 ============ */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 响应式 ============ */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr}.globe{max-width:300px}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .cards-5{grid-template-columns:repeat(2,1fr)}
+  .eaco-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .nav-links{order:3;width:100%;margin-left:0;overflow-x:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid-4,.grid-2,.cards-5,.four{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  section{padding:64px 0 20px}
+}
+</style>
+</head>
+<body class="theme-cosmic">
+<div class="bg-decor"></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="logo-mark">E</span><span>地球村 · EACO Agent Finance</span></div>
+    <nav class="nav-links">
+      <a href="#agent" data-i18n="nav_agent">智能体金融</a>
+      <a href="#continents" data-i18n="nav_cont">六大洲</a>
+      <a href="#tools" data-i18n="nav_tools">工具箱</a>
+      <a href="#eaco" data-i18n="nav_eaco">EACO 信息</a>
+    </nav>
+    <div class="nav-ctrl">
+      <div class="themes" role="group" aria-label="design style">
+        <button data-theme="cosmic" aria-pressed="true"><span class="dot c1"></span>星际</button>
+        <button data-theme="village" aria-pressed="false"><span class="dot c2"></span>地球村</button>
+        <button data-theme="gold" aria-pressed="false"><span class="dot c3"></span>鎏金</button>
+      </div>
+      <select class="langsel" id="langSel" aria-label="language"></select>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <span class="eyebrow" data-i18n="hero_eyebrow">EACO + SOLANA WEB3 × AGENT FINANCE</span>
+      <h1 class="hero-title" data-i18n="hero_title">地球村 · 智能体金融</h1>
+      <p class="hero-desc" data-i18n="hero_desc">让 AI 代理在合规账户内，参与 EACO + Solana Web3 生态的商业协作。连接六大洲 30 个 Web3 友好国家与城市，支持本地语言与货币。</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#continents" data-i18n="hero_btn1">探索六大洲</a>
+        <a class="btn btn-ghost" href="#eaco" data-i18n="hero_btn2">查看 EACO 信息</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>6</b><span data-i18n="stat1">大洲</span></div>
+        <div class="stat"><b>30</b><span data-i18n="stat2">国家 / 城市</span></div>
+        <div class="stat"><b>15</b><span data-i18n="stat3">界面语言</span></div>
+        <div class="stat"><b>AI</b><span data-i18n="stat4">AI 代理账户（概念）</span></div>
+      </div>
+    </div>
+    <div class="reveal in">
+      <div class="globe" aria-hidden="true">
+        <div class="globe-ring"></div>
+        <div class="globe-dot" style="left:26%;top:34%"></div>
+        <div class="globe-dot" style="left:70%;top:28%"></div>
+        <div class="globe-dot" style="left:58%;top:70%"></div>
+        <div class="globe-dot" style="left:35%;top:62%"></div>
+        <div class="globe-core">E</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENT FINANCE -->
+<section id="agent">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">AGENT FINANCE / CONCEPT</span>
+      <h2 class="sec-title" data-i18n="agent_title">智能体金融：AI 代理如何参与</h2>
+      <p class="sec-sub" data-i18n="agent_desc">面向智能体金融公司的概念架构。以下为设计构想，非真实金融服务。</p>
+    </div>
+    <div class="grid-4">
+      <div class="card pad reveal"><div class="card-ico">01</div><h3 data-i18n="a1t">智能体账户</h3><p data-i18n="a1d">为 AI 代理分配受权限约束的账户，限定资产范围、操作时段与可调用合约。</p></div>
+      <div class="card pad reveal"><div class="card-ico">02</div><h3 data-i18n="a2t">借贷引擎</h3><p data-i18n="a2d">在链上借贷协议中，由代理按预设策略执行存取与还款，全程可回溯。</p></div>
+      <div class="card pad reveal"><div class="card-ico">03</div><h3 data-i18n="a3t">风险控制</h3><p data-i18n="a3d">设置抵押率阈值、止损与人工接管开关，代理触及红线即自动暂停。</p></div>
+      <div class="card pad reveal"><div class="card-ico">04</div><h3 data-i18n="a4t">审计与合规</h3><p data-i18n="a4d">留存完整操作日志，按辖区要求做身份与交易合规校验。</p></div>
+    </div>
+    <div class="notice reveal" data-i18n="agent_note">概念演示 · 非真实金融服务 · 不构成投资建议或收益承诺</div>
+  </div>
+</section>
+
+<!-- CONTINENTS -->
+<section id="continents">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">SIX CONTINENTS / 30 MARKETS</span>
+      <h2 class="sec-title" data-i18n="cont_title">六大洲 Web3 友好版图</h2>
+      <p class="sec-sub" data-i18n="cont_desc">每洲精选 5 个国家与城市，持续更新完善。点击切换。</p>
+    </div>
+    <div class="tabs reveal" id="contTabs" role="tablist"></div>
+    <div class="cards-5" id="contCards"></div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">LOCALIZATION TOOLBOX</span>
+      <h2 class="sec-title" data-i18n="tool_title">本地化工具箱</h2>
+      <p class="sec-sub" data-i18n="tool_desc">语言与货币，是地球村的基础设施。</p>
+    </div>
+    <div class="grid-2">
+      <div class="card tool reveal">
+        <h3 data-i18n="cv_title">货币换算</h3>
+        <p class="hint" id="cvHint">USD-based rates</p>
+        <div class="field"><label data-i18n="cv_amount">金额</label><input id="cvAmount" type="number" value="100" min="0" step="any"></div>
+        <div class="row2">
+          <div class="field"><label data-i18n="cv_from">从</label><select id="cvFrom"></select></div>
+          <div class="field"><label data-i18n="cv_to">到</label><select id="cvTo"></select></div>
+        </div>
+        <button class="btn btn-primary" id="cvSwap" style="width:100%" data-i18n="cv_swap">互换</button>
+        <div class="result" style="margin-top:14px"><span class="big" id="cvResult">—</span><span class="small" id="cvRate"></span></div>
+        <div class="status" id="cvStatus">…</div>
+        <p class="tip" data-i18n="cv_note">加密资产（EACO / SOL）兑换请在合规渠道进行；本站不提供报价，避免误导。</p>
+      </div>
+      <div class="card tool reveal">
+        <h3 data-i18n="tr_title">文本翻译</h3>
+        <p class="hint">15 languages · MyMemory engine</p>
+        <div class="row2">
+          <div class="field"><label data-i18n="tr_from">源语言</label><select id="trFrom"></select></div>
+          <div class="field"><label data-i18n="tr_to">目标语言</label><select id="trTo"></select></div>
+        </div>
+        <div class="field"><label data-i18n="tr_ph">输入需要翻译的文本…</label><textarea id="trInput" placeholder="Hello, Global Village!"></textarea></div>
+        <button class="btn btn-primary" id="trGo" style="width:100%" data-i18n="tr_go">翻译</button>
+        <div class="result" style="margin-top:14px"><span id="trResult" data-i18n="tr_result">翻译结果</span></div>
+        <div class="status" id="trStatus">…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EACO -->
+<section id="eaco">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">OFFICIAL EACO INFORMATION</span>
+      <h2 class="sec-title" data-i18n="eaco_title">EACO 权威信息</h2>
+      <p class="sec-sub" data-i18n="eaco_desc">以下信息以官方口径为准，逐字保留。</p>
+    </div>
+    <div class="eaco-grid">
+      <div class="card eaco-main reveal">
+        <p class="eyebrow">01 / IDENTITY</p>
+        <h3 class="eaco-name">EACO = Earth's Best Coin = E ｜ 地球最好币</h3>
+        <p class="eaco-pos" data-i18n="e_pos">定位：Solana 链上「地球最好的 AI + RWA + Web3 代币」</p>
+        <div style="height:18px"></div>
+        <p class="eyebrow">02 / CONTRACT</p>
+        <div class="ca-box">
+          <code id="caText">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</code>
+          <button class="btn btn-ghost" id="copyCA" style="padding:8px 14px" data-i18n="e_copy">复制</button>
+        </div>
+        <p class="warn" style="margin-top:10px">※ <span data-i18n="e_warn">认准合约地址，谨防假币</span></p>
+        <div style="height:18px"></div>
+        <p class="eyebrow">03 / SUPPLY & LP</p>
+        <p style="font-size:14px;line-height:1.9;margin:0"><b data-i18n="e_supply">总供应量</b>：13.5 亿枚（1.35 billion）<br><b data-i18n="e_lp">LP</b>：10% 永久锁定</p>
+        <div style="height:18px"></div>
+        <p class="eyebrow">04 / OFFICIAL LINK</p>
+        <div class="linkrow"><a href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener">https://ucoingroup.github.io/earths-best-coin/</a></div>
+      </div>
+      <div class="card eaco-main reveal">
+        <p class="eyebrow">05 / FOUR ELEMENTS</p>
+        <div class="four">
+          <div><b data-i18n="e_four">四要素（英文）</b><br>EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization</div>
+          <div><b data-i18n="e_fourcn">四要素（中文）</b><br>EACO = 正能量 × 积极态度 × 全球协作 × 持续优化</div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);line-height:1.7;margin-top:12px"><b data-i18n="e_alt">等价早期表述</b>：Energy × Attitude × Cooperation × Optimization（缩写同为 EACO，互为解释，不可当作两个不同概念）。</p>
+        <div style="height:18px"></div>
+        <p class="eyebrow">06 / CORE GOALS</p>
+        <ol class="goals">
+          <li>提升个体认知</li><li>提升组织效率</li><li>推动社会文明进步</li><li>促进地球可持续发展</li><li>融合 100 个认知模型</li>
+        </ol>
+        <div style="height:18px"></div>
+        <p class="eyebrow">07 / HIGHEST PRINCIPLE</p>
+        <p style="font-size:14px;line-height:1.8;margin:0">一切文明为人类文明服务，包括 EACO。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">FAQ / 60 QUESTIONS</span>
+      <h2 class="sec-title" data-i18n="faq_title">六大洲 60 个常见问答</h2>
+      <p class="sec-sub" data-i18n="faq_desc">围绕 EACO + Solana Web3 与商业智能体，按洲整理 60 个常见问题，点击展开查看。持续更新完善。</p>
+    </div>
+    <div class="faq-tabs reveal" id="faqTabs" role="tablist"></div>
+    <div id="faqBody"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="disc">
+        <h4 data-i18n="disc_title">免责声明</h4>
+        <p data-i18n="disc_body">本站为概念展示与信息聚合，不构成投资建议、金融邀约或收益承诺。加密资产波动剧烈，数字资产借贷存在重大风险。请自行核实合约地址，并遵守所在地法律法规。</p>
+      </div>
+      <div class="foot-links">
+        <h4>Links</h4>
+        <a href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener">EACO 官方网站 ↗</a>
+        <a href="#continents">六大洲 Web3 版图</a>
+        <a href="#tools">语言 / 货币工具箱</a>
+        <a href="#eaco">合约地址与权威信息</a>
+        <a href="https://ucoingroup.github.io/e/eaco-christmas.html" target="_blank" rel="noopener">EACO 圣诞特辑 ↗</a>
+      </div>
+    </div>
+    <div class="donate">
+      <h4 data-i18n="donate_title">赞助本项目发展，欢迎众筹捐赠支持</h4>
+      <p data-i18n="donate_desc">（Sol 链及 wBTC、wETH、wBNB、USDT 等 Sol 链上资产都可以，感谢感恩，谢谢）</p>
+      <div class="ca-box">
+        <code id="donateAddr">eacoy8wvx6F6fpfgyQa96j2GsFdevtQkndWjcWqd9JT</code>
+        <button class="btn btn-primary" id="copyDonate" style="padding:9px 16px" data-i18n="e_copy">复制</button>
+      </div>
+      <div class="warn" style="margin-top:12px" data-i18n="donate_warn">※ 请核对地址，认准官方渠道，谨防假冒地址，感谢感恩。</div>
+    </div>
+    <div class="copyright">Global Village · EACO Agent Finance — Concept Demo · 持续更新完善</div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ================= 常量 ================= */
+const CA = 'DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH';
+const SITE = 'https://ucoingroup.github.io/earths-best-coin/';
+
+const LANGS = [
+  {code:'zh',name:'中文'},{code:'en',name:'English'},{code:'ja',name:'日本語'},{code:'ko',name:'한국어'},
+  {code:'es',name:'Español'},{code:'pt',name:'Português'},{code:'fr',name:'Français'},{code:'de',name:'Deutsch'},
+  {code:'ar',name:'العربية'},{code:'ru',name:'Русский'},{code:'th',name:'ไทย'},{code:'vi',name:'Tiếng Việt'},
+  {code:'id',name:'Bahasa Indonesia'},{code:'sw',name:'Kiswahili'},{code:'hi',name:'हिन्दी'}
+];
+
+/* ================= 六大洲数据 ================= */
+const CONTINENTS = [
+  {id:'asia',zh:'亚洲',en:'Asia',entries:[
+    {zh:'新加坡',en:'Singapore',cityZh:'新加坡',cityEn:'Singapore',c2:'SG',langZh:'英语 / 华语 / 马来语 / 泰米尔语',langEn:'English / Mandarin / Malay / Tamil',cur:'SGD',curZh:'新加坡元',curEn:'Singapore Dollar',noteZh:'数字资产监管清晰，支付创新活跃',noteEn:'Clear digital-asset regulation, active fintech'},
+    {zh:'日本',en:'Japan',cityZh:'东京',cityEn:'Tokyo',c2:'JP',langZh:'日语',langEn:'Japanese',cur:'JPY',curZh:'日元',curEn:'Japanese Yen',noteZh:'Web3 政策逐步开放，合规交易所成熟',noteEn:'Progressive Web3 policy, mature exchanges'},
+    {zh:'韩国',en:'South Korea',cityZh:'首尔',cityEn:'Seoul',c2:'KR',langZh:'韩语',langEn:'Korean',cur:'KRW',curZh:'韩元',curEn:'South Korean Won',noteZh:'区块链与游戏产业融合度高',noteEn:'Strong blockchain-gaming integration'},
+    {zh:'阿联酋',en:'United Arab Emirates',cityZh:'迪拜',cityEn:'Dubai',c2:'AE',langZh:'阿拉伯语 / 英语',langEn:'Arabic / English',cur:'AED',curZh:'阿联酋迪拉姆',curEn:'UAE Dirham',noteZh:'VARA 牌照体系，加密友好特区',noteEn:'VARA licensing, crypto-friendly zones'},
+    {zh:'泰国',en:'Thailand',cityZh:'曼谷',cityEn:'Bangkok',c2:'TH',langZh:'泰语',langEn:'Thai',cur:'THB',curZh:'泰铢',curEn:'Thai Baht',noteZh:'旅游与数字支付结合紧密',noteEn:'Tourism + digital payments'},
+  ]},
+  {id:'europe',zh:'欧洲',en:'Europe',entries:[
+    {zh:'瑞士',en:'Switzerland',cityZh:'楚格',cityEn:'Zug',c2:'CH',langZh:'德语 / 法语 / 意大利语',langEn:'German / French / Italian',cur:'CHF',curZh:'瑞士法郎',curEn:'Swiss Franc',noteZh:'Crypto Valley 集聚，监管明确',noteEn:'Crypto Valley cluster, clear rules'},
+    {zh:'葡萄牙',en:'Portugal',cityZh:'里斯本',cityEn:'Lisbon',c2:'PT',langZh:'葡萄牙语',langEn:'Portuguese',cur:'EUR',curZh:'欧元',curEn:'Euro',noteZh:'数字游民与 Web3 社区活跃',noteEn:'Digital nomad & Web3 community'},
+    {zh:'德国',en:'Germany',cityZh:'柏林',cityEn:'Berlin',c2:'DE',langZh:'德语',langEn:'German',cur:'EUR',curZh:'欧元',curEn:'Euro',noteZh:'欧洲最大加密市场之一',noteEn:'One of Europe’s largest crypto markets'},
+    {zh:'英国',en:'United Kingdom',cityZh:'伦敦',cityEn:'London',c2:'GB',langZh:'英语',langEn:'English',cur:'GBP',curZh:'英镑',curEn:'Pound Sterling',noteZh:'金融科技中心，监管框架完善',noteEn:'FinTech hub with structured regulation'},
+    {zh:'爱沙尼亚',en:'Estonia',cityZh:'塔林',cityEn:'Tallinn',c2:'EE',langZh:'爱沙尼亚语 / 英语',langEn:'Estonian / English',cur:'EUR',curZh:'欧元',curEn:'Euro',noteZh:'数字政务与电子居民计划领先',noteEn:'E-governance & e-Residency leader'},
+  ]},
+  {id:'na',zh:'北美洲',en:'North America',entries:[
+    {zh:'美国',en:'United States',cityZh:'迈阿密',cityEn:'Miami',c2:'US',langZh:'英语',langEn:'English',cur:'USD',curZh:'美元',curEn:'US Dollar',noteZh:'Web3 资本与人才密集',noteEn:'Dense Web3 capital and talent'},
+    {zh:'加拿大',en:'Canada',cityZh:'多伦多',cityEn:'Toronto',c2:'CA',langZh:'英语 / 法语',langEn:'English / French',cur:'CAD',curZh:'加元',curEn:'Canadian Dollar',noteZh:'加密 ETF 与合规框架成熟',noteEn:'Mature crypto ETF framework'},
+    {zh:'墨西哥',en:'Mexico',cityZh:'墨西哥城',cityEn:'Mexico City',c2:'MX',langZh:'西班牙语',langEn:'Spanish',cur:'MXN',curZh:'墨西哥比索',curEn:'Mexican Peso',noteZh:'汇款与数字钱包需求旺盛',noteEn:'Strong remittance & wallet demand'},
+    {zh:'萨尔瓦多',en:'El Salvador',cityZh:'圣萨尔瓦多',cityEn:'San Salvador',c2:'SV',langZh:'西班牙语',langEn:'Spanish',cur:'USD',curZh:'美元',curEn:'US Dollar',noteZh:'全球首个将比特币列为法币的国家',noteEn:'First country to adopt Bitcoin as legal tender'},
+    {zh:'巴拿马',en:'Panama',cityZh:'巴拿马城',cityEn:'Panama City',c2:'PA',langZh:'西班牙语',langEn:'Spanish',cur:'PAB',curZh:'巴波亚',curEn:'Panamanian Balboa',noteZh:'美元化经济体，跨境结算便利',noteEn:'Dollarized economy, easy cross-border settlement'},
+  ]},
+  {id:'sa',zh:'南美洲',en:'South America',entries:[
+    {zh:'巴西',en:'Brazil',cityZh:'圣保罗',cityEn:'São Paulo',c2:'BR',langZh:'葡萄牙语',langEn:'Portuguese',cur:'BRL',curZh:'巴西雷亚尔',curEn:'Brazilian Real',noteZh:'拉美最大 Web3 市场',noteEn:'Largest Web3 market in Latin America'},
+    {zh:'阿根廷',en:'Argentina',cityZh:'布宜诺斯艾利斯',cityEn:'Buenos Aires',c2:'AR',langZh:'西班牙语',langEn:'Spanish',cur:'ARS',curZh:'阿根廷比索',curEn:'Argentine Peso',noteZh:'稳定币采用率居全球前列',noteEn:'High stablecoin adoption'},
+    {zh:'哥伦比亚',en:'Colombia',cityZh:'波哥大',cityEn:'Bogotá',c2:'CO',langZh:'西班牙语',langEn:'Spanish',cur:'COP',curZh:'哥伦比亚比索',curEn:'Colombian Peso',noteZh:'区块链试点与数字身份推进',noteEn:'Blockchain pilots & digital ID'},
+    {zh:'智利',en:'Chile',cityZh:'圣地亚哥',cityEn:'Santiago',c2:'CL',langZh:'西班牙语',langEn:'Spanish',cur:'CLP',curZh:'智利比索',curEn:'Chilean Peso',noteZh:'资本市场开放度较高',noteEn:'Relatively open capital markets'},
+    {zh:'乌拉圭',en:'Uruguay',cityZh:'蒙得维的亚',cityEn:'Montevideo',c2:'UY',langZh:'西班牙语',langEn:'Spanish',cur:'UYU',curZh:'乌拉圭比索',curEn:'Uruguayan Peso',noteZh:'数字政府与加密监管试点',noteEn:'Digital government & crypto pilots'},
+  ]},
+  {id:'africa',zh:'非洲',en:'Africa',entries:[
+    {zh:'尼日利亚',en:'Nigeria',cityZh:'拉各斯',cityEn:'Lagos',c2:'NG',langZh:'英语',langEn:'English',cur:'NGN',curZh:'奈拉',curEn:'Nigerian Naira',noteZh:'非洲最大加密采用市场之一',noteEn:'One of Africa’s largest crypto markets'},
+    {zh:'肯尼亚',en:'Kenya',cityZh:'内罗毕',cityEn:'Nairobi',c2:'KE',langZh:'斯瓦希里语 / 英语',langEn:'Swahili / English',cur:'KES',curZh:'肯尼亚先令',curEn:'Kenyan Shilling',noteZh:'移动支付（M-Pesa）生态成熟',noteEn:'Mature mobile money ecosystem'},
+    {zh:'南非',en:'South Africa',cityZh:'约翰内斯堡',cityEn:'Johannesburg',c2:'ZA',langZh:'英语 / 南非荷兰语',langEn:'English / Afrikaans',cur:'ZAR',curZh:'南非兰特',curEn:'South African Rand',noteZh:'加密资产监管框架领先非洲',noteEn:'Leading crypto regulation in Africa'},
+    {zh:'埃及',en:'Egypt',cityZh:'开罗',cityEn:'Cairo',c2:'EG',langZh:'阿拉伯语',langEn:'Arabic',cur:'EGP',curZh:'埃及镑',curEn:'Egyptian Pound',noteZh:'年轻人口推动数字金融增长',noteEn:'Youth-driven digital finance growth'},
+    {zh:'加纳',en:'Ghana',cityZh:'阿克拉',cityEn:'Accra',c2:'GH',langZh:'英语',langEn:'English',cur:'GHS',curZh:'加纳塞地',curEn:'Ghanaian Cedi',noteZh:'跨境汇款与加密支付探索',noteEn:'Remittance & crypto payment exploration'},
+  ]},
+  {id:'oceania',zh:'大洋洲',en:'Oceania',entries:[
+    {zh:'澳大利亚',en:'Australia',cityZh:'悉尼',cityEn:'Sydney',c2:'AU',langZh:'英语',langEn:'English',cur:'AUD',curZh:'澳元',curEn:'Australian Dollar',noteZh:'数字资产监管逐步完善',noteEn:'Evolving digital-asset regulation'},
+    {zh:'新西兰',en:'New Zealand',cityZh:'奥克兰',cityEn:'Auckland',c2:'NZ',langZh:'英语 / 毛利语',langEn:'English / Māori',cur:'NZD',curZh:'新西兰元',curEn:'New Zealand Dollar',noteZh:'创新友好、监管透明',noteEn:'Innovation-friendly, transparent'},
+    {zh:'瓦努阿图',en:'Vanuatu',cityZh:'维拉港',cityEn:'Port Vila',c2:'VU',langZh:'比斯拉马语 / 英语 / 法语',langEn:'Bislama / English / French',cur:'VUV',curZh:'瓦图',curEn:'Vanuatu Vatu',noteZh:'数字居留与离岸创新试验',noteEn:'Digital residency & offshore innovation'},
+    {zh:'斐济',en:'Fiji',cityZh:'苏瓦',cityEn:'Suva',c2:'FJ',langZh:'英语 / 斐济语',langEn:'English / Fijian',cur:'FJD',curZh:'斐济元',curEn:'Fijian Dollar',noteZh:'岛国数字普惠金融机会',noteEn:'Island digital inclusion opportunity'},
+    {zh:'帕劳',en:'Palau',cityZh:'科罗尔',cityEn:'Koror',c2:'PW',langZh:'帕劳语 / 英语',langEn:'Palauan / English',cur:'USD',curZh:'美元',curEn:'US Dollar',noteZh:'数字身份证明创新试点',noteEn:'Digital identity innovations'},
+  ]}
+];
+
+/* ================= UI 词典 ================= */
+const UI_ZH = {
+  nav_agent:'智能体金融',nav_cont:'六大洲',nav_tools:'工具箱',nav_eaco:'EACO 信息',
+  hero_eyebrow:'EACO + SOLANA WEB3 × AGENT FINANCE',hero_title:'地球村 · 智能体金融',
+  hero_desc:'让 AI 代理在合规账户内，参与 EACO + Solana Web3 生态的商业协作。连接六大洲 30 个 Web3 友好国家与城市，支持本地语言与货币。',
+  hero_btn1:'探索六大洲',hero_btn2:'查看 EACO 信息',
+  stat1:'大洲',stat2:'国家 / 城市',stat3:'界面语言',stat4:'AI 代理账户（概念）',
+  agent_title:'智能体金融：AI 代理如何参与',agent_desc:'面向智能体金融公司的概念架构。以下为设计构想，非真实金融服务。',
+  a1t:'智能体账户',a1d:'为 AI 代理分配受权限约束的账户，限定资产范围、操作时段与可调用合约。',
+  a2t:'借贷引擎',a2d:'在链上借贷协议中，由代理按预设策略执行存取与还款，全程可回溯。',
+  a3t:'风险控制',a3d:'设置抵押率阈值、止损与人工接管开关，代理触及红线即自动暂停。',
+  a4t:'审计与合规',a4d:'留存完整操作日志，按辖区要求做身份与交易合规校验。',
+  agent_note:'概念演示 · 非真实金融服务 · 不构成投资建议或收益承诺',
+  cont_title:'六大洲 Web3 友好版图',cont_desc:'每洲精选 5 个国家与城市，持续更新完善。点击切换。',
+  c_country:'国家',c_city:'代表城市',c_lang:'语言',c_cur:'货币',c_tag:'Web3 友好',
+  tool_title:'本地化工具箱',tool_desc:'语言与货币，是地球村的基础设施。',
+  cv_title:'货币换算',cv_amount:'金额',cv_from:'从',cv_to:'到',cv_swap:'互换',cv_calc:'换算结果',
+  cv_rate:'参考汇率',cv_live:'实时汇率',cv_demo:'离线示例汇率（非实时，仅供参考）',
+  cv_note:'加密资产（EACO / SOL）兑换请在合规渠道进行；本站不提供报价，避免误导。',
+  tr_title:'文本翻译',tr_ph:'输入需要翻译的文本…',tr_from:'源语言',tr_to:'目标语言',tr_go:'翻译',tr_result:'翻译结果',
+  faq_title:'六大洲 60 个常见问答',faq_desc:'围绕 EACO + Solana Web3 与商业智能体，按洲整理 60 个常见问题，点击展开查看。持续更新完善。',
+  donate_title:'赞助本项目发展，欢迎众筹捐赠支持',donate_desc:'（Sol 链及 wBTC、wETH、wBNB、USDT 等 Sol 链上资产都可以，感谢感恩，谢谢）',donate_warn:'※ 请核对地址，认准官方渠道，谨防假冒地址，感谢感恩。',
+  eaco_title:'EACO 权威信息',eaco_desc:'以下信息以官方口径为准，逐字保留。',
+  e_name:'名称',e_pos:'定位：Solana 链上「地球最好的 AI + RWA + Web3 代币」',
+  e_ca:'合约地址 (Solana Mint)',e_copy:'复制',e_copied:'已复制',
+  e_warn:'认准合约地址，谨防假币',e_supply:'总供应量',e_lp:'LP',
+  e_four:'四要素（英文）',e_fourcn:'四要素（中文）',e_alt:'等价早期表述',
+  e_goals:'核心目标（五条）',e_principle:'最高原则',e_site:'官方网站',
+  disc_title:'免责声明',disc_body:'本站为概念展示与信息聚合，不构成投资建议、金融邀约或收益承诺。加密资产波动剧烈，数字资产借贷存在重大风险。请自行核实合约地址，并遵守所在地法律法规。'
+};
+const UI_EN = {
+  nav_agent:'Agent Finance',nav_cont:'Six Continents',nav_tools:'Toolbox',nav_eaco:'EACO Info',
+  hero_eyebrow:'EACO + SOLANA WEB3 × AGENT FINANCE',hero_title:'Global Village · Agent Finance',
+  hero_desc:'Let AI agents participate in the EACO + Solana Web3 ecosystem within permissioned accounts. Connecting 30 Web3-friendly countries and cities across six continents, with local languages and currencies.',
+  hero_btn1:'Explore Six Continents',hero_btn2:'View EACO Info',
+  stat1:'Continents',stat2:'Countries / Cities',stat3:'UI Languages',stat4:'AI Agent Accounts (concept)',
+  agent_title:'Agent Finance: How AI Agents Participate',agent_desc:'A conceptual architecture for agent-finance companies. Design proposal only, not a real financial service.',
+  a1t:'Agent Accounts',a1d:'Assign permission-scoped accounts to AI agents, limiting asset scope, operating windows, and callable contracts.',
+  a2t:'Lending Engine',a2d:'Agents execute deposits, borrowing, and repayments on-chain under predefined strategies, fully traceable.',
+  a3t:'Risk Controls',a3d:'Set collateral thresholds, stop-loss, and manual override; agents pause automatically at red lines.',
+  a4t:'Audit & Compliance',a4d:'Keep complete operation logs and perform identity and transaction compliance checks by jurisdiction.',
+  agent_note:'Concept demo · Not a real financial service · No investment advice or return promises',
+  cont_title:'Web3-Friendly Map of Six Continents',cont_desc:'Five countries and cities per continent, continuously updated. Click to switch.',
+  c_country:'Country',c_city:'Representative City',c_lang:'Languages',c_cur:'Currency',c_tag:'Web3 Friendly',
+  tool_title:'Localization Toolbox',tool_desc:'Language and currency are the infrastructure of the global village.',
+  cv_title:'Currency Converter',cv_amount:'Amount',cv_from:'From',cv_to:'To',cv_swap:'Swap',cv_calc:'Result',
+  cv_rate:'Reference rate',cv_live:'Live rate',cv_demo:'Offline sample rate (not live, for reference only)',
+  cv_note:'Exchange of crypto assets (EACO / SOL) should be done on compliant platforms; this site quotes no prices to avoid misleading.',
+  tr_title:'Text Translation',tr_ph:'Enter text to translate…',tr_from:'From',tr_to:'To',tr_go:'Translate',tr_result:'Translation',
+  faq_title:'60 FAQs Across Six Continents',faq_desc:'60 common questions on EACO + Solana Web3 and business agents, organized by continent. Click to expand. Continuously updated.',
+  donate_title:'Support This Project — Crowdfunding & Donations Welcome',donate_desc:'(Solana-chain assets including wBTC, wETH, wBNB, USDT and other SPL tokens are all welcome. Thank you.)',donate_warn:'※ Please verify the address and use official channels. Beware of counterfeit addresses. Thank you.',
+  eaco_title:'EACO Official Information',eaco_desc:'The following follows official wording, kept verbatim.',
+  e_name:'Name',e_pos:'Positioning: The best AI + RWA + Web3 token on Solana',
+  e_ca:'Contract (Solana Mint)',e_copy:'Copy',e_copied:'Copied',
+  e_warn:'Verify the contract address. Beware of counterfeit tokens.',e_supply:'Total Supply',e_lp:'LP',
+  e_four:'Four Elements (EN)',e_fourcn:'Four Elements (ZH)',e_alt:'Equivalent Early Wording',
+  e_goals:'Core Goals (5)',e_principle:'Highest Principle',e_site:'Official Website',
+  disc_title:'Disclaimer',disc_body:'This site is a concept showcase and information aggregator. It is not investment advice, a financial offer, or a return promise. Crypto assets are highly volatile and digital-asset lending carries significant risk. Verify the contract address yourself and comply with local laws.'
+};
+
+/* ================= FAQ 数据：6 洲 × 10 问 ================= */
+const FAQ_DATA = {
+  asia:[
+    {q:'亚洲为什么是 EACO + Solana Web3 商业智能体的重点市场？',a:'亚洲拥有活跃的加密社区、成熟的制造业与跨境贸易场景。新加坡、日本、韩国、阿联酋与泰国在监管与创新上较为开放，适合智能体金融的合规试点。',qe:'Why is Asia a key market for EACO + Solana Web3 business agents?',ae:'Asia combines active crypto communities, mature manufacturing and cross-border trade. Singapore, Japan, Korea, the UAE and Thailand are relatively open in regulation, making them suitable for compliant agent-finance pilots.'},
+    {q:'在新加坡开展 Web3 智能体业务需要注意什么？',a:'新加坡监管清晰，数字资产服务受支付服务法约束。智能体操作账户应落实身份识别、权限边界与操作留痕。',qe:'What should I note when running Web3 agent business in Singapore?',ae:'Singapore has clear regulation and digital-asset services fall under the Payment Services Act. Agent-operated accounts should implement KYC, permission boundaries and audit trails.'},
+    {q:'日本市场对 EACO 生态的意义是什么？',a:'日本合规交易所体系成熟，用户对数字资产认知较高。EACO 以 AI + RWA + Web3 定位，可与本地合规框架形成互补。',qe:'What is the significance of Japan for the EACO ecosystem?',ae:'Japan has a mature licensed-exchange system and high user awareness. EACO, positioned as AI + RWA + Web3, can complement the local compliance framework.'},
+    {q:'韩国首尔的 Web3 社区有哪些特点？',a:'首尔在区块链游戏与数字文化方面活跃。商业智能体可结合本地内容生态，探索自动化协作与社区运营。',qe:'What are the features of Seoul Web3 communities?',ae:'Seoul is active in blockchain gaming and digital culture. Business agents can tap local content ecosystems for automated collaboration and community operations.'},
+    {q:'阿联酋迪拜为何对 Web3 项目友好？',a:'迪拜设立专门的数字资产监管机构并提供牌照框架，对创新相对包容，是中东 Web3 商业的门户。',qe:'Why is Dubai friendly to Web3 projects?',ae:'Dubai has a dedicated digital-asset regulator and licensing framework, is relatively inclusive to innovation, and serves as a gateway for Middle East Web3 business.'},
+    {q:'泰国在 Web3 支付方面有什么机会？',a:'泰国旅游与数字支付结合紧密，本地钱包普及率高，适合探索合规的数字资产结算与跨境支付场景。',qe:'What opportunities does Thailand offer in Web3 payments?',ae:'Thailand links tourism with digital payments and has high wallet adoption, suitable for compliant digital-asset settlement and cross-border payment scenarios.'},
+    {q:'亚洲多语言环境如何支持 EACO 传播？',a:'亚洲语言多样，本站提供中文、日文、韩文等 15 种界面语言，并支持文本翻译，帮助信息在本地语境中准确传达。',qe:'How does Asias multilingual environment support EACO outreach?',ae:'Asia is linguistically diverse. This site offers 15 UI languages including Chinese, Japanese and Korean, plus text translation to convey information accurately in local contexts.'},
+    {q:'亚洲的货币兑换在本地化中如何体现？',a:'本站货币工具支持新加坡元、日元、韩元、泰铢等多币种换算，并标注汇率状态，方便用户理解本地计价。',qe:'How is currency exchange reflected in Asian localization?',ae:'The currency tool supports SGD, JPY, KRW, THB and more, with rate status labels to help users understand local pricing.'},
+    {q:'智能体在亚洲开展借贷金融的边界在哪里？',a:'借贷属于概念演示，不构成金融服务。任何实际操作须在持牌机构与当地法规框架内进行，本站不提供报价或收益承诺。',qe:'What are the boundaries for agents doing lending finance in Asia?',ae:'Lending here is a concept demo, not a financial service. Any real operation must occur within licensed institutions and local laws; this site quotes no prices or returns.'},
+    {q:'如何核验 EACO 官方信息以防假币？',a:'认准 Solana 合约地址 DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH，逐字核对，勿信搜索广告或非官方链接。',qe:'How to verify official EACO information and avoid counterfeits?',ae:'Verify the Solana mint DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH character by character; avoid search ads or unofficial links.'}
+  ],
+  europe:[
+    {q:'欧洲哪些国家适合 EACO + Web3 智能体发展？',a:'瑞士、葡萄牙、德国、英国与爱沙尼亚在监管清晰度与 Web3 社区活跃度上表现突出，适合智能体金融的合规探索。',qe:'Which European countries suit EACO + Web3 agent development?',ae:'Switzerland, Portugal, Germany, the UK and Estonia stand out in regulatory clarity and Web3 community activity, suitable for compliant agent-finance exploration.'},
+    {q:'瑞士楚格"加密谷"为何重要？',a:'楚格聚集了大量区块链企业与基金会，监管框架明确，是欧洲 Web3 机构与合规实践的重要枢纽。',qe:'Why is Crypto Valley in Zug important?',ae:'Zug hosts many blockchain firms and foundations with a clear regulatory framework, making it a key European hub for Web3 institutions and compliance practice.'},
+    {q:'欧盟 MiCA 框架对智能体金融有何影响？',a:'MiCA 为加密资产服务提供统一规则，提升跨境合规确定性。智能体相关业务需关注牌照、披露与稳定币要求。',qe:'How does the EU MiCA framework affect agent finance?',ae:'MiCA provides uniform rules for crypto-asset services and cross-border certainty. Agent-related business should watch licensing, disclosure and stablecoin requirements.'},
+    {q:'葡萄牙里斯本的数字游民生态有什么价值？',a:'里斯本聚集大量开发者与远程工作者，Web3 社区活跃，适合智能体产品的测试与社区共建。',qe:'What is the value of Lisbons digital-nomad ecosystem?',ae:'Lisbon gathers many developers and remote workers with an active Web3 community, suitable for testing agent products and co-building communities.'},
+    {q:'德国柏林的 Web3 市场特点是什么？',a:'柏林创业氛围浓厚、开发者众多，是欧洲重要的加密市场之一，适合技术创新与协议层实验。',qe:'What are the features of Berlins Web3 market?',ae:'Berlin has a strong startup atmosphere and many developers; it is one of Europes major crypto markets, suited to technical innovation and protocol experiments.'},
+    {q:'爱沙尼亚的数字政务对 Web3 有何借鉴？',a:'爱沙尼亚电子居民与数字身份体系成熟，为智能体身份与合规留痕提供了可参考的治理范式。',qe:'What can Estonian e-governance teach Web3?',ae:'Estonias e-Residency and digital-ID systems are mature, offering a governance model for agent identity and compliance trails.'},
+    {q:'欧洲多语言如何支持翻译功能？',a:'本站支持英语、法语、德语、葡萄牙语等界面语言，并通过翻译工具处理文本，服务欧洲多语环境。',qe:'How does Europe benefit from translation features?',ae:'This site supports English, French, German, Portuguese and more UI languages, with a translation tool for text to serve European multilingual settings.'},
+    {q:'欧元区国家在货币换算中如何处理？',a:'欧洲多国使用欧元 EUR，货币工具支持欧元与人民币 CNH、美元 USD 等币种互换，状态标注清晰。',qe:'How are eurozone countries handled in currency conversion?',ae:'Many European countries use EUR; the tool supports EUR against CNH, USD and others with clear rate-status labels.'},
+    {q:'EACO 定位与欧洲 RWA 趋势如何结合？',a:'EACO 定位为 AI + RWA + Web3 代币，欧洲在 RWA 合规探索上活跃，两者在理念层面具备结合空间，但不涉及任何收益承诺。',qe:'How does EACO positioning align with European RWA trends?',ae:'EACO is positioned as an AI + RWA + Web3 token; Europe is active in compliant RWA exploration, so the two align conceptually, with no return promises involved.'},
+    {q:'在欧洲使用智能体账户应注意哪些合规点？',a:'应关注数据保护、反洗钱与操作审计要求，限定智能体权限并保留完整日志，遵守所在地法规。',qe:'What compliance points matter for agent accounts in Europe?',ae:'Pay attention to data protection, AML and audit requirements; limit agent permissions, keep full logs and comply with local laws.'}
+  ],
+  na:[
+    {q:'北美为什么是 Web3 商业智能体的重要市场？',a:'北美资本与人才密集，美国、加拿大、墨西哥、萨尔瓦多与巴拿马在 Web3 采用上各有特色，适合商业智能体落地。',qe:'Why is North America an important market for Web3 business agents?',ae:'North America concentrates capital and talent; the US, Canada, Mexico, El Salvador and Panama each have distinct Web3 adoption traits suitable for agent deployment.'},
+    {q:'美国迈阿密的 Web3 生态有何优势？',a:'迈阿密加密活动频繁、政策相对友好，聚集了大量 Web3 企业与社区，是北美重要的创新节点。',qe:'What advantages does Miamis Web3 ecosystem offer?',ae:'Miami hosts frequent crypto events, relatively friendly policies, and many Web3 firms and communities, making it a key North American innovation node.'},
+    {q:'萨尔瓦多将比特币列为法币意味着什么？',a:'萨尔瓦多是全球首个将比特币列为法定货币的国家，为数字资产在主权层面的应用提供了独特案例。',qe:'What does El Salvadors Bitcoin legal-tender status mean?',ae:'El Salvador was the first country to adopt Bitcoin as legal tender, offering a unique case of digital assets at the sovereign level.'},
+    {q:'加拿大的加密 ETF 框架对智能体有何意义？',a:'加拿大合规框架成熟，加密 ETF 与托管规则完善，为智能体在受监管环境中操作提供参照。',qe:'What does Canadas crypto ETF framework mean for agents?',ae:'Canada has a mature framework with crypto ETFs and custody rules, offering a reference for agents operating in regulated settings.'},
+    {q:'墨西哥的汇款与数字钱包机会如何？',a:'墨西哥跨境汇款需求旺盛，数字钱包普及，智能体可在合规前提下探索自动化结算与普惠金融场景。',qe:'What remittance and wallet opportunities exist in Mexico?',ae:'Mexico has strong remittance demand and wallet adoption; agents can explore automated settlement and inclusive finance under compliance.'},
+    {q:'北美多语言如何支持西语与英语用户？',a:'本站提供英语与西班牙语界面，并支持文本翻译，服务北美英语与拉丁美洲西语用户群体。',qe:'How does the site support Spanish and English users in North America?',ae:'The site offers English and Spanish interfaces plus text translation to serve both English-speaking and Latin American Spanish-speaking users.'},
+    {q:'北美货币换算支持哪些币种？',a:'支持美元 USD、加元 CAD、墨西哥比索 MXN 等北美主要货币，并可与人民币 CNH 互换。',qe:'Which currencies are supported for North America?',ae:'It supports USD, CAD, MXN and other major North American currencies, exchangeable with CNH.'},
+    {q:'智能体在北美开展借贷金融的合规边界？',a:'借贷仅为概念演示，不构成金融服务。实际操作须在持牌机构与监管框架内进行，本站不提供报价或收益承诺。',qe:'What are the compliance boundaries for agent lending in North America?',ae:'Lending is a concept demo only, not a financial service. Real operations must be within licensed institutions and regulatory frameworks; no prices or returns are quoted.'},
+    {q:'EACO 信息与官网链接在哪里查看？',a:'页面设有 EACO 权威信息专区， Show 名称、定位、合约地址、总量、LP、四要素与官网链接，并附免责声明。',qe:'Where can I view EACO information and the official link?',ae:'The page has an EACO official-information section showing name, positioning, contract, supply, LP, four elements and the official site link, with a disclaimer.'},
+    {q:'如何识别 EACO 假币风险？',a:'认准 Solana 合约地址 DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH，逐字核对，谨防仿冒。',qe:'How to identify counterfeit EACO risk?',ae:'Verify the Solana mint DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH character by character and beware of imitations.'}
+  ],
+  sa:[
+    {q:'南美为什么值得关注 Web3 智能体机会？',a:'南美数字资产采用率高，巴西、阿根廷、哥伦比亚、智利与乌拉圭在支付、稳定币与数字身份上需求旺盛。',qe:'Why is South America worth watching for Web3 agents?',ae:'South America has high digital-asset adoption; Brazil, Argentina, Colombia, Chile and Uruguay show strong demand in payments, stablecoins and digital identity.'},
+    {q:'巴西圣保罗为何是拉美最大 Web3 市场？',a:'巴西人口与市场体量大、加密采用广泛，圣保罗是金融与科技中心，适合智能体金融场景探索。',qe:'Why is Sao Paulo the largest Web3 market in Latin America?',ae:'Brazil has a large population and market with broad crypto adoption; Sao Paulo is a finance and tech hub suitable for agent-finance scenarios.'},
+    {q:'阿根廷的稳定币采用为何突出？',a:'阿根廷通胀环境下，用户对企业稳定币需求较高，稳定币在日常与跨境支付中被广泛使用。',qe:'Why is stablecoin adoption prominent in Argentina?',ae:'Under inflation, demand for stablecoins is high; stablecoins are widely used in daily and cross-border payments.'},
+    {q:'哥伦比亚在区块链试点方面有哪些进展？',a:'哥伦比亚在数字身份、土地登记与供应链领域推进区块链试点，为智能体协作提供了应用场景。',qe:'What progress has Colombia made in blockchain pilots?',ae:'Colombia is advancing blockchain pilots in digital identity, land registry and supply chain, offering scenarios for agent collaboration.'},
+    {q:'智利资本市场开放度对 Web3 有何意义？',a:'智利资本市场相对开放，监管透明度较高，有利于合规的 Web3 创新与智能体试点。',qe:'What does Chinas open capital market mean for Web3?',ae:'Chiles relatively open capital market and regulatory transparency favor compliant Web3 innovation and agent pilots.'},
+    {q:'乌拉圭数字政府实践对智能体有何启发？',a:'乌拉圭数字化程度高，政府服务线上化成熟，为智能体身份与合规留痕提供了参考范例。',qe:'What can Uruguays digital government inspire for agents?',ae:'Uruguay has strong digitalization and mature online public services, offering a reference for agent identity and compliance trails.'},
+    {q:'南美西语与葡语用户如何被支持？',a:'本站提供西班牙语与葡萄牙语界面，并通过翻译工具覆盖南美主要语言环境。',qe:'How are Spanish- and Portuguese-speaking users supported?',ae:'The site offers Spanish and Portuguese interfaces and a translation tool covering major South American language settings.'},
+    {q:'南美货币换算支持哪些币种？',a:'支持巴西雷亚尔 BRL、阿根廷比索 ARS、哥伦比亚比索 COP、智利比索 CLP 等币种与人民币 CNH 换算。',qe:'Which South American currencies are supported?',ae:'It supports BRL, ARS, COP, CLP and others converted against CNH.'},
+    {q:'EACO 四要素的核心含义是什么？',a:'EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization，中文为 正能量 × 积极态度 × 全球协作 × 持续优化。',qe:'What is the core meaning of the EACO four elements?',ae:'EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization.'},
+    {q:'在南美使用智能体账户应注意什么？',a:'应关注当地法规、身份核验与操作留痕，限定智能体权限，遵守所在地法律，本站仅作概念演示。',qe:'What should I note when using agent accounts in South America?',ae:'Watch local laws, identity checks and audit trails; limit agent permissions and comply with local regulations. This site is a concept demo only.'}
+  ],
+  africa:[
+    {q:'非洲为什么是 Web3 增长的重要区域？',a:'非洲年轻人口多、移动支付普及，尼日利亚、肯尼亚、南非、埃及与加纳在数字金融与加密采用上增长迅速。',qe:'Why is Africa an important region for Web3 growth?',ae:'Africa has a young population and widespread mobile payments; Nigeria, Kenya, South Africa, Egypt and Ghana grow fast in digital finance and crypto adoption.'},
+    {q:'尼日利亚为何是非洲最大加密市场之一？',a:'尼日利亚用户基数大、点对点交易活跃，数字资产在汇款与保值需求中扮演重要角色。',qe:'Why is Nigeria one of Africas largest crypto markets?',ae:'Nigeria has a large user base and active peer-to-peer trading; digital assets play a key role in remittance and store-of-value demand.'},
+    {q:'肯尼亚 M-Pesa 生态对 Web3 有何借鉴？',a:'肯尼亚移动支付普及率高，为数字资产与智能体在普惠金融场景的结合提供了成熟基础。',qe:'What can Kenyas M-Pesa ecosystem teach Web3?',ae:'Kenyas high mobile-money penetration provides a mature base for combining digital assets and agents in inclusive finance.'},
+    {q:'南非的加密监管框架有何特点？',a:'南非在加密资产监管上较为领先，框架清晰，为智能体合规操作提供了相对明确的环境。',qe:'What are the features of South Africas crypto regulation?',ae:'South Africa is relatively advanced in crypto-asset regulation with a clear framework, offering a defined environment for compliant agent operations.'},
+    {q:'埃及年轻人口与数字金融的关系？',a:'埃及年轻用户比例高，数字金融需求增长，为 Web3 教育与智能体应用提供了潜在市场。',qe:'How does Egypts youth relate to digital finance?',ae:'Egypt has a high share of young users and growing digital-finance demand, offering a potential market for Web3 education and agent applications.'},
+    {q:'加纳的跨境汇款机会如何？',a:'加纳跨境汇款需求稳定，智能体可在合规框架下探索自动化结算与低成本汇款场景。',qe:'What cross-border remittance opportunities exist in Ghana?',ae:'Ghana has steady remittance demand; agents can explore automated settlement and low-cost remittance under compliant frameworks.'},
+    {q:'非洲语言多样性如何被支持？',a:'本站提供英语、法语等界面语言，并支持斯瓦希里语相关环境的翻译，服务非洲多语用户。',qe:'How is Africas linguistic diversity supported?',ae:'The site offers English, French and other UI languages plus translation for Swahili-related settings to serve multilingual African users.'},
+    {q:'非洲货币换算支持哪些币种？',a:'支持奈拉 NGN、肯尼亚先令 KES、南非兰特 ZAR、埃及镑 EGP、加纳塞地 GHS 等币种换算。',qe:'Which African currencies are supported?',ae:'It supports NGN, KES, ZAR, EGP, GHS and other currencies.'},
+    {q:'EACO 五大目标与非洲发展如何呼应？',a:'EACO 目标包括提升个体认知、提升组织效率、推动社会文明进步、促进地球可持续发展、融合 100 个认知模型，与非洲数字普惠方向相呼应。',qe:'How do EACOs five goals align with African development?',ae:'EACOs goals include raising individual awareness, improving organizational efficiency, advancing social civilization, promoting sustainable development and integrating 100 cognitive models, aligning with African digital inclusion.'},
+    {q:'在非洲开展智能体业务的合规要点？',a:'应关注当地监管差异、身份核验与数据合规，限定权限并保留日志，遵守所在地法律。',qe:'What are the compliance points for agent business in Africa?',ae:'Watch varying local regulations, identity checks and data compliance; limit permissions, keep logs and follow local laws.'}
+  ],
+  oceania:[
+    {q:'大洋洲为什么适合 Web3 智能体探索？',a:'大洋洲监管相对透明、创新氛围友好，澳大利亚、新西兰、瓦努阿图、斐济与帕劳在数字身份与离岸创新上各有特点。',qe:'Why is Oceania suitable for Web3 agent exploration?',ae:'Oceania has relatively transparent regulation and a friendly innovation climate; Australia, New Zealand, Vanuatu, Fiji and Palau each have traits in digital identity and offshore innovation.'},
+    {q:'澳大利亚的加密监管进展如何？',a:'澳大利亚正完善数字资产监管框架，市场对合规 Web3 服务需求增长，适合智能体金融的规范试点。',qe:'How is Australias crypto regulation evolving?',ae:'Australia is refining its digital-asset framework and market demand for compliant Web3 services grows, suitable for regulated agent-finance pilots.'},
+    {q:'新西兰的创新友好环境有何优势？',a:'新西兰监管透明、创业氛围良好，对 Web3 与智能体创新相对包容，适合产品测试。',qe:'What advantages does New Zealands innovation-friendly environment offer?',ae:'New Zealand has transparent regulation and a healthy startup climate, relatively inclusive to Web3 and agent innovation, suitable for product testing.'},
+    {q:'瓦努阿图数字居留计划的意义？',a:'瓦努阿图推出数字居留与离岸创新安排，为智能体身份与跨境数字业务提供了新的试验场景。',qe:'What is the significance of Vanuatus digital residency?',ae:'Vanuatu offers digital residency and offshore innovation arrangements, providing new test scenarios for agent identity and cross-border digital business.'},
+    {q:'斐济的数字普惠金融机会？',a:'斐济作为岛国，数字普惠与跨境支付需求明显，智能体可在合规前提下探索自动化服务。',qe:'What inclusive-finance opportunities exist in Fiji?',ae:'As an island nation, Fiji has clear needs in digital inclusion and cross-border payments; agents can explore automated services under compliance.'},
+    {q:'帕劳的数字身份创新有何特点？',a:'帕劳在数字身份证明方面进行创新试点，为智能体身份核验与合规留痕提供参考。',qe:'What are the features of Palaus digital identity innovation?',ae:'Palau is piloting digital-identity innovations, offering a reference for agent identity verification and compliance trails.'},
+    {q:'大洋洲的货币换算支持哪些币种？',a:'支持澳元 AUD、新西兰元 NZD、瓦图 VUV、斐济元 FJD 等币种与人民币 CNH 换算。',qe:'Which Oceania currencies are supported?',ae:'It supports AUD, NZD, VUV, FJD and others converted against CNH.'},
+    {q:'EACO 最高原则如何体现？',a:'EACO 最高原则为"一切文明为人类文明服务，包括 EACO"，强调技术服务于人类文明的价值导向。',qe:'How is EACOs highest principle expressed?',ae:'EACOs highest principle is that all civilization serves human civilization, including EACO, emphasizing a value orientation where technology serves humanity.'},
+    {q:'智能体在大洋洲使用账户的注意点？',a:'应遵守当地法规、限定权限并保留操作日志，本站账户内容为概念演示，不构成金融服务或收益承诺。',qe:'What should I note when using agent accounts in Oceania?',ae:'Follow local laws, limit permissions and keep audit logs. Account content here is a concept demo, not a financial service or return promise.'},
+    {q:'如何持续获取 EACO 最新信息？',a:'请访问 EACO 官方网站 ucoingroup.github.io/earths-best-coin/，并以 Solana 合约地址为准，谨防假币。',qe:'How to get the latest EACO information?',ae:'Visit the official site ucoingroup.github.io/earths-best-coin/ and rely on the Solana mint address; beware of counterfeits.'}
+  ]
+};
+
+/* ================= 状态 ================= */
+const state = { lang:'zh', theme:'cosmic', continent:'asia' };
+let UI = UI_ZH;
+const LANG_CACHE = {};
+const T_CACHE = {};
+
+/* ================= 工具函数 ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2200); }
+function mmCode(c){ return c==='zh' ? 'zh-CN' : c; }
+
+function flagColor(code){
+  let h=0; for(const ch of code) h=(h*31+ch.charCodeAt(0))%360;
+  return `linear-gradient(135deg,hsl(${h},62%,48%),hsl(${(h+48)%360},58%,38%))`;
+}
+
+/* 批量翻译：from -> lang，带缓存与分块 */
+async function translateStrings(arr, lang, from){
+  const out = arr.slice();
+  const need = [];
+  arr.forEach((t,i)=>{ const k=`${from}|${lang}|${t}`; if(T_CACHE[k]) out[i]=T_CACHE[k]; else need.push(i); });
+  if(!need.length) return out;
+  const chunks=[]; let cur=[], len=0;
+  for(const i of need){ const t=arr[i]; if(len+t.length>320 && cur.length){ chunks.push(cur); cur=[]; len=0; } cur.push(i); len+=t.length+5; }
+  if(cur.length) chunks.push(cur);
+  await Promise.all(chunks.map(async idxs=>{
+    const q = idxs.map(i=>arr[i]).join(' ||| ');
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${mmCode(from)}|${mmCode(lang)}`;
+    try{
+      const r = await fetch(url); const j = await r.json();
+      const txt = j && j.responseData && j.responseData.translatedText;
+      if(txt){
+        const parts = String(txt).split(' ||| ');
+        if(parts.length===idxs.length){
+          idxs.forEach((idx,n)=>{ out[idx]=parts[n]; T_CACHE[`${from}|${lang}|${arr[idx]}`]=parts[n]; });
+        }
+      }
+    }catch(e){ /* 离线时保留原文 / 英文回退 */ }
+  }));
+  return out;
+}
+
+/* ================= 渲染 ================= */
+let faqTab = 'asia';
+function renderFaqTabs(){
+  const box=$('#faqTabs');
+  box.innerHTML = CONTINENTS.map(c=>{
+    const name = state.lang.startsWith('zh') ? c.zh : c.en;
+    return `<button class="tab" role="tab" data-id="${c.id}" aria-selected="${c.id===faqTab}">${name} <span class="faq-count">${FAQ_DATA[c.id].length}</span></button>`;
+  }).join('');
+  box.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{ faqTab=b.dataset.id; renderFaqTabs(); renderFaqBody(); }));
+}
+function renderFaqBody(){
+  const list = FAQ_DATA[faqTab];
+  const en = !state.lang.startsWith('zh');
+  const title = CONTINENTS.find(c=>c.id===faqTab);
+  const tName = en ? title.en : title.zh;
+  let html = `<div class="faq-group-title">${tName} · ${list.length} ${en?'FAQs':'常见问答'}</div>`;
+  list.forEach((x,i)=>{
+    const q = en ? x.qe : x.q, a = en ? x.ae : x.a;
+    html += `<details class="faq-item"><summary><span class="faq-num">${String(i+1).padStart(2,'0')}</span><span>${q}</span></summary><div class="faq-a">${a}</div></details>`;
+  });
+  $('#faqBody').innerHTML = html;
+}
+function applyUI(){
+  $$('[data-i18n]').forEach(el=>{ const v=UI[el.dataset.i18n]; if(v!=null) el.textContent=v; });
+  $('#trInput').placeholder = UI.tr_ph;
+  renderTabs(); renderContinent(); renderFaqTabs(); renderFaqBody();
+}
+
+function renderTabs(){
+  const box=$('#contTabs');
+  box.innerHTML = CONTINENTS.map(c=>{
+    const name = state.lang.startsWith('zh') ? c.zh : (state.lang==='en' ? c.en : (LANG_CACHE[c.id]||c.en));
+    return `<button class="tab" role="tab" data-id="${c.id}" aria-selected="${c.id===state.continent}">${name}</button>`;
+  }).join('');
+  box.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{ state.continent=b.dataset.id; renderTabs(); renderContinent(); }));
+  if(!state.lang.startsWith('zh') && state.lang!=='en'){
+    translateStrings(CONTINENTS.map(c=>c.zh),state.lang,'zh').then(res=>{
+      res.forEach((v,i)=>LANG_CACHE[CONTINENTS[i].id]=v); renderTabs();
+    });
+  }
+}
+
+function renderContinent(){
+  const c = CONTINENTS.find(x=>x.id===state.continent);
+  const zh = state.lang.startsWith('zh');
+  const cards = c.entries.map(e=>{
+    const name = zh?e.zh:e.en, city = zh?e.cityZh:e.cityEn, lang = zh?e.langZh:e.langEn;
+    const curName = zh?e.curZh:e.curEn, note = zh?e.noteZh:e.noteEn;
+    return `<article class="card entry reveal in">
+      <div class="entry-top"><span class="flag" style="background:${flagColor(e.c2)}">${e.c2}</span>
+        <div><div class="entry-name">${name}</div><div class="entry-city">${UI.c_city}: ${city}</div></div></div>
+      <div class="kv"><b>${UI.c_lang}</b><span>${lang}</span></div>
+      <div class="kv"><b>${UI.c_cur}</b><span>${e.cur} · ${curName}</span></div>
+      <div class="tagline">${UI.c_tag} · ${note}</div>
+    </article>`;
+  }).join('');
+  $('#contCards').innerHTML = cards;
+}
+
+/* ================= 语言切换 ================= */
+async function setLang(lang){
+  state.lang = lang;
+  document.documentElement.lang = lang;
+  try{ localStorage.setItem('gv_lang',lang); }catch(e){}
+  if(lang==='zh'){ UI=UI_ZH; applyUI(); return; }
+  if(lang==='en'){ UI=UI_EN; applyUI(); return; }
+  toast('Loading language pack…');
+  const keys = Object.keys(UI_EN);
+  const vals = await translateStrings(keys.map(k=>UI_EN[k]), lang, 'en');
+  UI = Object.fromEntries(keys.map((k,i)=>[k, vals[i]]));
+  applyUI();
+  toast(LANGS.find(l=>l.code===lang)?.name + ' ✓');
+}
+
+/* ================= 主题切换 ================= */
+function setTheme(t){
+  state.theme=t;
+  document.body.className='theme-'+t;
+  $$('.themes button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.theme===t)));
+  try{ localStorage.setItem('gv_theme',t); }catch(e){}
+}
+$$('.themes button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.theme)));
+
+/* ================= 货币换算 ================= */
+const CUR_NAMES = {
+  CNH:'人民币',JPY:'日元',KRW:'韩元',AED:'迪拉姆',THB:'泰铢',CHF:'瑞郎',EUR:'欧元',GBP:'英镑',
+  CAD:'加元',USD:'美元',MXN:'墨西哥比索',PAB:'巴波亚',BRL:'雷亚尔',ARS:'阿根廷比索',COP:'哥伦比亚比索',
+  CLP:'智利比索',UYU:'乌拉圭比索',NGN:'奈拉',KES:'先令',ZAR:'兰特',EGP:'埃及镑',GHS:'塞地',
+  AUD:'澳元',NZD:'新西兰元',VUV:'瓦图',FJD:'斐济元',HKD:'港元',SGD:'新元'
+};
+const CURS = Object.keys(CUR_NAMES);
+const FALLBACK_RATES = {
+  USD:1,CNH:7.25,JPY:151,KRW:1360,AED:3.6725,THB:35.2,CHF:0.89,EUR:0.92,GBP:0.79,
+  CAD:1.36,MXN:17.2,PAB:1,BRL:5.05,ARS:880,COP:4100,CLP:960,UYU:40,NGN:1480,
+  KES:129,ZAR:18.6,EGP:48.5,GHS:15.2,AUD:1.52,NZD:1.66,VUV:118,FJD:2.24,HKD:7.81,SGD:1.34
+};
+let RATES = Object.assign({},FALLBACK_RATES), rateMode='demo';
+
+function fillCurrencySelects(){
+  const opts = CURS.map(c=>`<option value="${c}">${c} · ${CUR_NAMES[c]}</option>`).join('');
+  $('#cvFrom').innerHTML=opts; $('#cvTo').innerHTML=opts;
+  $('#cvFrom').value='USD'; $('#cvTo').value='CNH';
+}
+function calc(){
+  const amt = parseFloat($('#cvAmount').value)||0;
+  const f=$('#cvFrom').value, t=$('#cvTo').value;
+  const usd = amt/(RATES[f]||1), res = usd*(RATES[t]||1);
+  $('#cvResult').textContent = res.toLocaleString(undefined,{maximumFractionDigits:4})+' '+t;
+  const one = (1/(RATES[f]||1))*(RATES[t]||1);
+  $('#cvRate').textContent = `${UI.cv_rate}: 1 ${f} = ${one.toLocaleString(undefined,{maximumFractionDigits:6})} ${t}`;
+  const st=$('#cvStatus');
+  st.textContent = rateMode==='live' ? UI.cv_live : UI.cv_demo;
+  st.classList.toggle('live', rateMode==='live');
+}
+async function loadRates(){
+  try{
+    const r = await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});
+    const j = await r.json();
+    if(j && j.rates && j.rates.USD){
+      RATES=Object.assign({},FALLBACK_RATES,j.rates);
+      if(!RATES.CNH && RATES.CNY) RATES.CNH=RATES.CNY; // 接口返回在岸 CNY，映射为离岸 CNH 口径
+      rateMode='live';
+    }
+  }catch(e){ rateMode='demo'; }
+  calc();
+}
+$('#cvSwap').addEventListener('click',()=>{ const f=$('#cvFrom').value; $('#cvFrom').value=$('#cvTo').value; $('#cvTo').value=f; calc(); });
+$('#cvAmount').addEventListener('input',calc);
+$('#cvFrom').addEventListener('change',calc);
+$('#cvTo').addEventListener('change',calc);
+
+/* ================= 翻译 ================= */
+function fillLangSelects(){
+  const opts = LANGS.map(l=>`<option value="${l.code}">${l.name}</option>`).join('');
+  $('#trFrom').innerHTML=opts; $('#trTo').innerHTML=opts;
+  $('#trFrom').value='en'; $('#trTo').value='zh';
+  const uiopts = LANGS.map(l=>`<option value="${l.code}">${l.name}</option>`).join('');
+  $('#langSel').innerHTML=uiopts; $('#langSel').value='zh';
+}
+$('#langSel').addEventListener('change',e=>setLang(e.target.value));
+
+const PHRASES = {
+  'hello':{zh:'你好',es:'hola',fr:'bonjour',de:'hallo',ja:'こんにちは',ko:'안녕하세요'},
+  'global village':{zh:'地球村',es:'aldea global',fr:'village global',de:'globales Dorf'},
+  'good':{zh:'好',es:'bueno',fr:'bien',de:'gut'}
+};
+async function doTranslate(){
+  const text=$('#trInput').value.trim();
+  const from=$('#trFrom').value, to=$('#trTo').value;
+  if(!text){ toast(UI.tr_ph); return; }
+  const st=$('#trStatus'); st.textContent='…'; st.classList.remove('live');
+  const key=text.toLowerCase();
+  if(PHRASES[key] && PHRASES[key][to]){
+    $('#trResult').textContent=PHRASES[key][to]; st.textContent='offline dictionary'; return;
+  }
+  const url=`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${mmCode(from)}|${mmCode(to)}`;
+  try{
+    const r=await fetch(url); const j=await r.json();
+    const out=j && j.responseData && j.responseData.translatedText;
+    if(out){ $('#trResult').textContent=out; st.textContent='MyMemory · online'; st.classList.add('live'); }
+    else throw new Error('empty');
+  }catch(e){
+    $('#trResult').textContent=text;
+    st.textContent='offline · original text returned';
+  }
+}
+$('#trGo').addEventListener('click',doTranslate);
+
+/* ================= 复制 CA ================= */
+$('#copyCA').addEventListener('click',async()=>{
+  try{ await navigator.clipboard.writeText(CA); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=CA; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  const b=$('#copyCA'); const old=b.textContent; b.textContent=UI.e_copied; toast(UI.e_copied+' ✓');
+  setTimeout(()=>b.textContent=old,1800);
+});
+
+/* ================= 复制捐赠地址 ================= */
+$('#copyDonate').addEventListener('click',async()=>{
+  const addr=$('#donateAddr').textContent.trim();
+  try{ await navigator.clipboard.writeText(addr); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=addr; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  const b=$('#copyDonate'); const old=b.textContent; b.textContent=UI.e_copied; toast(UI.e_copied+' ✓');
+  setTimeout(()=>b.textContent=old,1800);
+});
+
+/* ================= 滚动动画 ================= */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.08});
+function observe(){ $$('.reveal:not(.in)').forEach(el=>io.observe(el)); }
+
+/* ================= 初始化 ================= */
+(function init(){
+  let savedTheme='cosmic', savedLang='zh';
+  try{ savedTheme=localStorage.getItem('gv_theme')||'cosmic'; savedLang=localStorage.getItem('gv_lang')||'zh'; }catch(e){}
+  setTheme(['cosmic','village','gold'].includes(savedTheme)?savedTheme:'cosmic');
+  fillLangSelects(); fillCurrencySelects();
+  $('#langSel').value = LANGS.some(l=>l.code===savedLang)?savedLang:'zh';
+  renderTabs(); renderContinent();
+  if(savedLang!=='zh') setLang(savedLang); else applyUI();
+  loadRates(); observe();
+})();
+</script>
+</body>
+</html>
