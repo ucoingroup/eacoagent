@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EACO × 100 全球智能体计划 | Global Agent 100</title>
+<meta name="description" content="全球100个Web3友好国家与城市、100个行业、100个EACO Agent机器人与技能，以及落地路线愿景。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:var(--font-body);background:var(--bg);color:var(--text);transition:background .5s,color .5s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+body.theme-cosmic{--bg:#060a18;--surface:rgba(18,26,54,.72);--surface2:rgba(26,36,72,.65);--text:#e9edff;--muted:#98a5d2;--accent:#54e3ff;--accent2:#a274ff;--border:rgba(130,160,255,.20);--radius:18px;--shadow:0 18px 50px rgba(0,0,0,.45);--grid:rgba(120,160,255,.055);--font-heading:'Space Grotesk','Noto Sans SC',sans-serif;--font-body:'Space Grotesk','Noto Sans SC',sans-serif}
+body.theme-cosmic .bg-decor{background:radial-gradient(900px 500px at 12% -10%,rgba(84,227,255,.16),transparent 60%),radial-gradient(800px 500px at 88% 5%,rgba(162,116,255,.18),transparent 60%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px}
+body.theme-cosmic .hero-title,body.theme-cosmic .big100{background:linear-gradient(100deg,#7ff0ff,#a274ff 55%,#ff6fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-cosmic .btn-primary{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#050814;border-color:transparent;box-shadow:0 8px 30px rgba(84,227,255,.28)}
+body.theme-village{--bg:#f3f7f0;--surface:#fff;--surface2:#eaf3e8;--text:#1c3528;--muted:#61766a;--accent:#2f9e70;--accent2:#d99a35;--border:#d7e6d9;--radius:28px;--shadow:0 14px 36px rgba(38,86,58,.10);--font-heading:'Noto Serif SC','Noto Sans SC',serif;--font-body:'Noto Sans SC',sans-serif}
+body.theme-village .bg-decor{background:radial-gradient(700px 500px at -5% 8%,rgba(47,158,112,.14),transparent 62%),radial-gradient(700px 520px at 105% 18%,rgba(217,154,53,.14),transparent 62%),radial-gradient(600px 500px at 50% 110%,rgba(58,143,183,.10),transparent 60%)}
+body.theme-village .hero-title,body.theme-village .big100{background:linear-gradient(100deg,#1f7a55,#2f9e70 50%,#d99a35);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-village .btn-primary{background:linear-gradient(100deg,#2f9e70,#57b98a);color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(47,158,112,.25)}
+body.theme-gold{--bg:#fbf9f4;--surface:#fff;--surface2:#f5f0e5;--text:#1b1a17;--muted:#736d5f;--accent:#a77f38;--accent2:#2b2a26;--border:#e5ddcb;--radius:4px;--shadow:0 10px 26px rgba(40,32,16,.08);--font-heading:'Noto Serif SC','Noto Sans SC',serif;--font-body:'Noto Sans SC',sans-serif}
+body.theme-gold .bg-decor{background:radial-gradient(800px 420px at 100% 0%,rgba(167,127,56,.09),transparent 60%),repeating-linear-gradient(90deg,transparent 0 79px,rgba(167,127,56,.045) 79px 80px)}
+body.theme-gold .hero-title,body.theme-gold .big100{background:linear-gradient(100deg,#8a6a3a,#c9a45c 50%,#8a6a3a);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-gold .btn-primary{background:linear-gradient(100deg,#8a6a3a,#c9a45c);color:#fff;border-color:#7d5f2d}
+.bg-decor{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:background .5s}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:50;background:var(--surface);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:18px;min-height:66px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--font-heading);font-weight:900;font-size:18px}
+.logo-mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--bg);font-weight:900}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.nav-links a{padding:7px 12px;border-radius:999px;color:var(--muted);font-size:13px;font-weight:600}
+.nav-links a:hover{color:var(--text);background:var(--surface2)}
+.themes{display:flex;gap:4px;padding:4px;border:1px solid var(--border);border-radius:999px;background:var(--surface2)}
+.themes button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.themes button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}.dot.c1{background:linear-gradient(135deg,#54e3ff,#a274ff)}.dot.c2{background:linear-gradient(135deg,#2f9e70,#d99a35)}.dot.c3{background:linear-gradient(135deg,#8a6a3a,#c9a45c)}
+select.langsel{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer}
+section{padding:76px 0 12px}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
+.hero-title{font-family:var(--font-heading);font-size:clamp(36px,6vw,64px);line-height:1.08;margin:0 0 18px;font-weight:900;letter-spacing:-.02em}
+.hero-sub{color:var(--muted);font-size:17px;line-height:1.9;max-width:720px;margin:0 0 26px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:var(--radius);font-weight:700;font-size:14px;cursor:pointer;transition:.25s;border:1px solid var(--border)}
+.btn-ghost{background:transparent;color:var(--text)}.btn-ghost:hover{background:var(--surface2)}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
+.big3 .stat{padding:22px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);text-align:center}
+.big100{font-family:var(--font-heading);font-size:52px;font-weight:900;line-height:1}
+.big3 .stat span{font-size:12px;color:var(--muted);display:block;margin-top:8px}
+.sec-title{font-family:var(--font-heading);font-size:clamp(24px,4vw,36px);margin:0 0 12px;font-weight:900}
+.sec-sub{color:var(--muted);max-width:760px;line-height:1.8;margin:0 0 24px;font-size:14.5px}
+.sec-head{margin-bottom:28px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.notice{padding:13px 17px;border:1px dashed var(--accent);border-radius:var(--radius);color:var(--muted);font-size:12px;line-height:1.7;background:var(--surface2);margin-bottom:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:9px 15px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-size:13px;font-weight:600;transition:.2s}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--bg);border-color:transparent}
+body.theme-gold .tab[aria-selected="true"]{color:#fff}
+.grid-list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cell{padding:13px 14px;border:1px solid var(--border);border-radius:calc(var(--radius)*.7);background:var(--surface);transition:.2s;min-height:78px}
+.cell:hover{border-color:var(--accent);transform:translateY(-2px)}
+.cell .no{font-family:var(--font-heading);font-size:10px;color:var(--accent);font-weight:700}
+.cell .nm{font-size:14px;font-weight:800;margin:4px 0 2px;line-height:1.3}
+.cell .ct{font-size:11.5px;color:var(--muted);line-height:1.5}
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cat-card{padding:22px}
+.cat-card h3{margin:0 0 4px;font-family:var(--font-heading);font-size:17px}
+.cat-card .cat-en{font-size:11px;color:var(--accent);letter-spacing:.06em;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:5px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);font-size:11.5px;color:var(--text)}
+.robot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.robot{padding:16px}
+.robot .rno{font-family:var(--font-heading);font-size:11px;color:var(--muted)}
+.robot .rname{font-size:15px;font-weight:900;margin:4px 0 2px}
+.robot .ren{font-size:10.5px;color:var(--accent);letter-spacing:.04em}
+.robot .rskill{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px;border-top:1px solid var(--border);padding-top:9px}
+.robot .rcat{display:inline-block;font-size:10px;padding:2px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);margin-top:9px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{padding:22px;position:relative}
+.step .phase{font-family:var(--font-heading);font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.08em}
+.step h3{font-size:17px;margin:8px 0 12px}
+.step ul{margin:0;padding-left:18px}.step li{font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:5px}
+.methods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+.method{padding:18px;display:flex;gap:12px;align-items:flex-start}
+.method .mi{width:34px;height:34px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);display:grid;place-items:center;color:var(--accent);font-family:var(--font-heading);font-weight:900;flex:none}
+.method h4{margin:0 0 5px;font-size:14px}.method p{margin:0;font-size:12px;color:var(--muted);line-height:1.7}
+.vision{padding:30px;margin-top:8px}
+.vision p{font-size:14px;line-height:1.9;color:var(--muted);margin:0 0 10px}
+.vision .lead{font-size:17px;color:var(--text);font-weight:700}
+.eaco-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.info{padding:26px}.info h4{color:var(--accent);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:20px 0 8px}.info h4:first-child{margin-top:0}
+.info p,.info li{font-size:13px;line-height:1.8;color:var(--muted);margin:0}.info b{color:var(--text)}
+.info ul{margin:0;padding-left:18px}
+.info .ca{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;word-break:break-all;color:var(--text)}
+.ca-box{display:flex;align-items:center;gap:8px;padding:11px;border:1px solid var(--accent);border-radius:calc(var(--radius)*.6);background:var(--surface2);flex-wrap:wrap}
+.ca-box code{font-family:ui-monospace,monospace;font-size:11.5px;word-break:break-all;flex:1;min-width:200px;color:var(--text)}
+.doc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.doc{padding:15px;display:flex;flex-direction:column;gap:5px;min-height:104px}
+.doc .dno{font-family:var(--font-heading);font-size:10.5px;color:var(--accent);font-weight:700;letter-spacing:.05em}
+.doc .dname{font-size:14px;font-weight:800;line-height:1.35}
+.doc .den{font-size:10.5px;color:var(--muted);line-height:1.4}
+.doc .dfmt{display:inline-block;align-self:flex-start;font-size:10px;padding:2px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--accent);margin-top:5px}
+.doc-count{font-size:12px;color:var(--muted);margin:0 0 14px}
+.warn{color:var(--accent2);font-weight:700;font-size:12.5px;margin-top:10px}
+.links{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.links a{color:var(--accent);font-weight:700;border-bottom:1px solid var(--accent);align-self:flex-start;font-size:13px}
+.four{display:grid;gap:10px}.four>div{padding:13px;border:1px solid var(--border);border-radius:calc(var(--radius)*.6);font-size:12.5px;line-height:1.7}
+footer{border-top:1px solid var(--border);margin-top:66px;padding:32px 0 42px;background:var(--surface2)}
+footer h4{font-size:14px;color:var(--accent2);margin:0 0 8px}footer p{font-size:11.5px;color:var(--muted);line-height:1.85;margin:0}
+.foot-note{text-align:center;font-size:11px;color:var(--muted);margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+@media(max-width:1000px){.grid-list{grid-template-columns:repeat(3,1fr)}.robot-grid,.doc-grid{grid-template-columns:repeat(2,1fr)}.steps,.big3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.nav-links{order:3;width:100%;margin-left:0;overflow-x:auto}.grid-list{grid-template-columns:repeat(2,1fr)}.cat-grid,.robot-grid,.doc-grid,.steps,.big3,.methods,.eaco-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="theme-cosmic">
+<div class="bg-decor"></div>
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="logo-mark">E</span><span>EACO Global Agent 100</span></div>
+    <nav class="nav-links">
+      <a href="#countries" data-i18n="n_countries">100 国城</a>
+      <a href="#industries" data-i18n="n_ind">100 行业</a>
+      <a href="#robots" data-i18n="n_robots">100 机器人</a>
+      <a href="#landing" data-i18n="n_land">落地路线</a>
+      <a href="#docs" data-i18n="n_docs">100 文档</a>
+      <a href="#eaco" data-i18n="n_eaco">EACO 信息</a>
+    </nav>
+    <div class="themes" role="group" aria-label="design style">
+      <button data-theme="cosmic" aria-pressed="true"><span class="dot c1"></span>星际</button>
+      <button data-theme="village" aria-pressed="false"><span class="dot c2"></span>地球村</button>
+      <button data-theme="gold" aria-pressed="false"><span class="dot c3"></span>鎏金</button>
+    </div>
+    <select class="langsel" id="langSel" aria-label="language"></select>
+  </div>
+</header>
+
+<main>
+<section id="top">
+  <div class="wrap">
+    <span class="eyebrow">EACO × AGENT × GLOBAL 100</span>
+    <h1 class="hero-title" data-i18n="hero_title">EACO 全球智能体计划</h1>
+    <p class="hero-sub" data-i18n="hero_sub">以 EACO 为协作纽带，连接全球 100 个 Web3 友好国家与城市、100 个行业、100 个 Agent 机器人与技能，探索 AI 智能体在地球村乃至宇宙文明中的协作愿景。</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#countries" data-i18n="hero_b1">探索三大清单</a>
+      <a class="btn btn-ghost" href="#landing" data-i18n="hero_b2">落地方法</a>
+    </div>
+    <div class="big3">
+      <div class="stat"><div class="big100">100</div><span data-i18n="s1">Web3 友好国家与城市</span></div>
+      <div class="stat"><div class="big100">100</div><span data-i18n="s2">重点行业</span></div>
+      <div class="stat"><div class="big100">100</div><span data-i18n="s3">Agent 机器人与技能</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="countries">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">PART 01 / GLOBAL MAP</span>
+      <h2 class="sec-title" data-i18n="c_title">全球 100 个 Web3 友好国家与城市</h2>
+      <p class="sec-sub" data-i18n="c_sub">按六大洲整理的参考梳理，每洲选取代表性国家与城市。友好度为定性观察，非权威排名，持续更新完善。</p>
+    </div>
+    <div class="notice" data-i18n="c_note">说明：以下为基于公开生态与产业观察的参考清单，用于规划与展示，不代表任何官方评级或投资建议。</div>
+    <div class="tabs reveal" id="cTabs" role="tablist"></div>
+    <div class="grid-list" id="cList"></div>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">PART 02 / INDUSTRIES</span>
+      <h2 class="sec-title" data-i18n="i_title">100 个重点行业</h2>
+      <p class="sec-sub" data-i18n="i_sub">10 大产业门类 × 10 个细分行业，构成 Agent 智能体的服务场景地图。</p>
+    </div>
+    <div class="notice" data-i18n="i_note">说明：行业分类为规划性梳理，用于匹配 Agent 场景，非官方统计口径。</div>
+    <div class="cat-grid" id="iGrid"></div>
+  </div>
+</section>
+
+<section id="robots">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">PART 03 / AGENT ROBOTS</span>
+      <h2 class="sec-title" data-i18n="r_title">100 个 EACO Agent 机器人与技能</h2>
+      <p class="sec-sub" data-i18n="r_sub">每个机器人对应一个行业场景，承载一项具体技能。这是概念规划清单，用于说明 Agent 生态的可能形态。</p>
+    </div>
+    <div class="notice" data-i18n="r_note">说明：机器人与技能为概念设计，尚未实际部署，不构成任何产品承诺或收益保证。</div>
+    <div class="tabs reveal" id="rTabs" role="tablist"></div>
+    <div class="robot-grid" id="rGrid"></div>
+  </div>
+</section>
+
+<section id="landing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">PART 04 / GO-TO-MARKET</span>
+      <h2 class="sec-title" data-i18n="l_title">尽快落地的四条路径</h2>
+      <p class="sec-sub" data-i18n="l_sub">从概念验证到全球化协作的分阶段路线，配以八项可立即启动的行动方式。</p>
+    </div>
+    <div class="steps" id="lSteps"></div>
+    <div class="methods" id="lMethods"></div>
+    <div class="card vision reveal">
+      <p class="lead" data-i18n="v_lead">愿景：让 EACO 流通到全球及宇宙文明中的 AI Agent 智能体系统</p>
+      <p data-i18n="v_p1">设想中，EACO 可作为 AI Agent 之间协作与价值交换的开放媒介： Agent 通过可验证的身份与技能注册，在合规框架内完成任务协作与微结算。地球村是起点，宇宙文明是长期想象。</p>
+      <p data-i18n="v_p2">这是概念性愿景框架，不是已实现的功能，也不涉及任何价格预测、收益承诺或金融产品发行。任何实际落地都需遵守各地法律法规并完成合规审查。</p>
+    </div>
+  </div>
+</section>
+
+<section id="eaco">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">OFFICIAL EACO INFORMATION</span>
+      <h2 class="sec-title" data-i18n="e_title">EACO 权威信息</h2>
+      <p class="sec-sub" data-i18n="e_sub">以下信息以官方口径为准，逐字保留。</p>
+    </div>
+    <div class="eaco-grid">
+      <div class="card info reveal">
+        <h4>01 / Identity</h4>
+        <p><b>EACO = Earth's Best Coin = E ｜ 地球最好币</b></p>
+        <p style="margin-top:8px" data-i18n="e_pos">定位：Solana 链上「地球最好的 AI + RWA + Web3 代币」</p>
+        <h4>02 / Contract (Solana Mint)</h4>
+        <div class="ca-box"><code>DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</code></div>
+        <p class="warn">※ <span data-i18n="e_warn">认准合约地址，谨防假币</span></p>
+        <h4>03 / Supply & LP</h4>
+        <p data-i18n="e_supply">总供应量：13.5 亿枚（1.35 billion）｜ LP：10% 永久锁定</p>
+        <h4>04 / Official Links</h4>
+        <div class="links">
+          <a href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener">EACO 官方网站 ↗</a>
+          <a href="https://ucoingroup.github.io/e/eaco-christmas.html" target="_blank" rel="noopener">EACO 圣诞特辑 ↗</a>
+        </div>
+      </div>
+      <div class="card info reveal">
+        <h4>05 / Four Elements</h4>
+        <div class="four">
+          <div>EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization</div>
+          <div>EACO = 正能量 × 积极态度 × 全球协作 × 持续优化</div>
+        </div>
+        <p style="font-size:12px;margin-top:10px" data-i18n="e_alt">等价早期表述：Energy × Attitude × Cooperation × Optimization（缩写同为 EACO，互为解释，不可当作两个不同概念）。</p>
+        <h4>06 / Core Goals</h4>
+        <ul>
+          <li data-i18n="g1">提升个体认知</li><li data-i18n="g2">提升组织效率</li>
+          <li data-i18n="g3">推动社会文明进步</li><li data-i18n="g4">促进地球可持续发展</li>
+          <li data-i18n="g5">融合 100 个认知模型</li>
+        </ul>
+        <h4>07 / Highest Principle</h4>
+        <p data-i18n="e_principle">一切文明为人类文明服务，包括 EACO。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">COMMON DOCUMENTATION · 100</span>
+      <h2 class="sec-title" data-i18n="docs_title">常见的 100 个文档</h2>
+      <p class="sec-sub" data-i18n="docs_sub">从概念、技术、开发到合规、社区与愿景，10 大类共 100 份文档索引，与 100 国城、100 行业、100 机器人技能共同构成完整闭环。</p>
+    </div>
+    <div class="notice" data-i18n="docs_note">说明：以下为规划性文档索引，多数为拟建设或持续完善的内容，非已发布的官方文件，不构成投资建议或产品承诺。</div>
+    <div class="tabs" id="dTabs"></div>
+    <p class="doc-count" id="dCount"></p>
+    <div class="doc-grid" id="dGrid"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h4 data-i18n="d_title">免责声明</h4>
+    <p data-i18n="d_body">本页面为概念展示与规划梳理，不构成投资建议、金融邀约或收益承诺。清单与机器人技能为参考性、概念性内容，非官方评级、非已部署产品。加密资产波动剧烈，请自行核实合约地址并遵守所在地法律法规。EACO 流通与宇宙文明 Agent 系统均为愿景框架，不含价格预测或收益承诺。</p>
+    <div class="foot-note">EACO Global Agent 100 — Concept Demo · <span data-i18n="d_update">持续更新完善</span></div>
+  </div>
+</footer>
+
+<script>
+/* ============ 双语 UI ============ */
+const I18N = {
+  zh:{
+    n_countries:'100 国城',n_ind:'100 行业',n_robots:'100 机器人',n_land:'落地路线',n_docs:'100 文档',n_eaco:'EACO 信息',
+    hero_title:'EACO 全球智能体计划',hero_sub:'以 EACO 为协作纽带，连接全球 100 个 Web3 友好国家与城市、100 个行业、100 个 Agent 机器人与技能，探索 AI 智能体在地球村乃至宇宙文明中的协作愿景。',hero_b1:'探索三大清单',hero_b2:'落地方法',
+    s1:'Web3 友好国家与城市',s2:'重点行业',s3:'Agent 机器人与技能',
+    c_title:'全球 100 个 Web3 友好国家与城市',c_sub:'按六大洲整理的参考梳理，每洲选取代表性国家与城市。友好度为定性观察，非权威排名，持续更新完善。',c_note:'说明：以下为基于公开生态与产业观察的参考清单，用于规划与展示，不代表任何官方评级或投资建议。',
+    i_title:'100 个重点行业',i_sub:'10 大产业门类 × 10 个细分行业，构成 Agent 智能体的服务场景地图。',i_note:'说明：行业分类为规划性梳理，用于匹配 Agent 场景，非官方统计口径。',
+    r_title:'100 个 EACO Agent 机器人与技能',r_sub:'每个机器人对应一个行业场景，承载一项具体技能。这是概念规划清单，用于说明 Agent 生态的可能形态。',r_note:'说明：机器人与技能为概念设计，尚未实际部署，不构成任何产品承诺或收益保证。',
+    l_title:'尽快落地的四条路径',l_sub:'从概念验证到全球化协作的分阶段路线，配以八项可立即启动的行动方式。',
+    docs_title:'常见的 100 个文档',docs_sub:'从概念、技术、开发到合规、社区与愿景，10 大类共 100 份文档索引，与 100 国城、100 行业、100 机器人技能共同构成完整闭环。',docs_note:'说明：以下为规划性文档索引，多数为拟建设或持续完善的内容，非已发布的官方文件，不构成投资建议或产品承诺。',docs_count_tpl:'共 100 份文档 · 10 大类别 · 当前显示：{cat}（{n} 份）',
+    v_lead:'愿景：让 EACO 流通到全球及宇宙文明中的 AI Agent 智能体系统',
+    v_p1:'设想中，EACO 可作为 AI Agent 之间协作与价值交换的开放媒介：Agent 通过可验证的身份与技能注册，在合规框架内完成任务协作与微结算。地球村是起点，宇宙文明是长期想象。',
+    v_p2:'这是概念性愿景框架，不是已实现的功能，也不涉及任何价格预测、收益承诺或金融产品发行。任何实际落地都需遵守各地法律法规并完成合规审查。',
+    e_title:'EACO 权威信息',e_sub:'以下信息以官方口径为准，逐字保留。',e_pos:'定位：Solana 链上「地球最好的 AI + RWA + Web3 代币」',e_warn:'认准合约地址，谨防假币',
+    e_supply:'总供应量：13.5 亿枚（1.35 billion）｜ LP：10% 永久锁定',
+    e_alt:'等价早期表述：Energy × Attitude × Cooperation × Optimization（缩写同为 EACO，互为解释，不可当作两个不同概念）。',
+    g1:'提升个体认知',g2:'提升组织效率',g3:'推动社会文明进步',g4:'促进地球可持续发展',g5:'融合 100 个认知模型',
+    e_principle:'一切文明为人类文明服务，包括 EACO。',
+    d_title:'免责声明',d_body:'本页面为概念展示与规划梳理，不构成投资建议、金融邀约或收益承诺。清单与机器人技能为参考性、概念性内容，非官方评级、非已部署产品。加密资产波动剧烈，请自行核实合约地址并遵守所在地法律法规。EACO 流通与宇宙文明 Agent 系统均为愿景框架，不含价格预测或收益承诺。',d_update:'持续更新完善'
+  },
+  en:{
+    n_countries:'100 Countries',n_ind:'100 Industries',n_robots:'100 Agents',n_land:'Go-to-Market',n_docs:'100 Docs',n_eaco:'EACO Info',
+    hero_title:'EACO Global Agent 100',hero_sub:'With EACO as a collaboration link, connecting 100 Web3-friendly countries and cities, 100 industries, and 100 Agent robots and skills — exploring how AI agents may collaborate across the global village and, in the long run, cosmic civilization.',hero_b1:'Explore the Lists',hero_b2:'Landing Paths',
+    s1:'Web3-friendly countries & cities',s2:'Key industries',s3:'Agent robots & skills',
+    c_title:'100 Web3-Friendly Countries & Cities',c_sub:'A reference overview by continent with representative countries and cities. Friendliness is a qualitative observation, not an authoritative ranking; continuously updated.',c_note:'Note: A reference list based on public ecosystem and industry observations for planning and display only — not an official rating or investment advice.',
+    i_title:'100 Key Industries',i_sub:'10 sectors × 10 sub-industries mapping the service scenarios for Agent intelligence.',i_note:'Note: Industry categories are a planning overview for matching Agent scenarios, not official statistical standards.',
+    r_title:'100 EACO Agent Robots & Skills',r_sub:'Each robot maps to an industry scenario and carries one concrete skill. This is a conceptual planning list illustrating possible Agent ecosystem forms.',r_note:'Note: Robots and skills are conceptual designs, not deployed products, and imply no product or return commitment.',
+    l_title:'Four Paths to Land Quickly',l_sub:'A phased roadmap from proof of concept to global collaboration, plus eight immediately actionable moves.',
+    docs_title:'100 Common Documents',docs_sub:'From concept, technology and development to compliance, community and vision — 100 document indexes in 10 categories, completing the loop together with 100 countries, 100 industries and 100 agent robots.',docs_note:'Note: The following is a planning-stage document index. Most entries are proposed or continuously improved and are not published official files; they imply no investment advice or product commitment.',docs_count_tpl:'100 documents · 10 categories · Showing: {cat} ({n} documents)',
+    v_lead:'Vision: Let EACO circulate within AI Agent systems across the globe and cosmic civilization',
+    v_p1:'In this vision, EACO could serve as an open medium for collaboration and value exchange among AI Agents: agents register verifiable identities and skills, and complete task collaboration and micro-settlement within compliant frameworks. The global village is the starting point; cosmic civilization is the long-term imagination.',
+    v_p2:'This is a conceptual vision framework, not an implemented function, and involves no price prediction, return promise, or financial product issuance. Any real deployment must comply with local laws and complete compliance review.',
+    e_title:'EACO Official Information',e_sub:'The following follows official wording, kept verbatim.',e_pos:'Positioning: The best AI + RWA + Web3 token on Solana',e_warn:'Verify the contract address. Beware of counterfeit tokens.',
+    e_supply:'Total supply: 1.35 billion | LP: 10% permanently locked',
+    e_alt:'Equivalent early wording: Energy × Attitude × Cooperation × Optimization (same EACO acronym, mutually explanatory, not two different concepts).',
+    g1:'Raise individual awareness',g2:'Improve organizational efficiency',g3:'Advance social civilization',g4:'Promote sustainable development of the Earth',g5:'Integrate 100 cognitive models',
+    e_principle:'All civilization serves human civilization — including EACO.',
+    d_title:'Disclaimer',d_body:'This page is a concept showcase and planning overview. It is not investment advice, a financial offer, or a return promise. The lists and robot skills are reference and conceptual content, not official ratings or deployed products. Crypto assets are highly volatile; verify the contract address and comply with local laws. EACO circulation and the cosmic-civilization Agent system are vision frameworks with no price prediction or return commitment.',d_update:'Continuously updated'
+  }
+};
+let lang='zh';
+
+/* ============ 数据：国家城市 100 ============ */
+const CONTS=[['asia','亚洲','Asia'],['europe','欧洲','Europe'],['na','北美洲','North America'],['sa','南美洲','South America'],['africa','非洲','Africa'],['oceania','大洋洲','Oceania']];
+// [中文国家,英文国家,中文城市,英文城市,洲]
+const C100=[
+['新加坡','Singapore','新加坡','Singapore','asia'],['日本','Japan','东京','Tokyo','asia'],['韩国','South Korea','首尔','Seoul','asia'],['中国香港','Hong Kong, China','香港','Hong Kong','asia'],['阿联酋','United Arab Emirates','迪拜','Dubai','asia'],
+['泰国','Thailand','曼谷','Bangkok','asia'],['马来西亚','Malaysia','吉隆坡','Kuala Lumpur','asia'],['越南','Vietnam','胡志明市','Ho Chi Minh City','asia'],['菲律宾','Philippines','马尼拉','Manila','asia'],['印度尼西亚','Indonesia','雅加达','Jakarta','asia'],
+['印度','India','孟买','Mumbai','asia'],['巴基斯坦','Pakistan','卡拉奇','Karachi','asia'],['孟加拉国','Bangladesh','达卡','Dhaka','asia'],['斯里兰卡','Sri Lanka','科伦坡','Colombo','asia'],['尼泊尔','Nepal','加德满都','Kathmandu','asia'],
+['柬埔寨','Cambodia','金边','Phnom Penh','asia'],['老挝','Laos','万象','Vientiane','asia'],['缅甸','Myanmar','仰光','Yangon','asia'],['蒙古','Mongolia','乌兰巴托','Ulaanbaatar','asia'],['哈萨克斯坦','Kazakhstan','阿拉木图','Almaty','asia'],
+['乌兹别克斯坦','Uzbekistan','塔什干','Tashkent','asia'],['阿曼','Oman','马斯喀特','Muscat','asia'],['卡塔尔','Qatar','多哈','Doha','asia'],['巴林','Bahrain','麦纳麦','Manama','asia'],['沙特阿拉伯','Saudi Arabia','利雅得','Riyadh','asia'],
+['瑞士','Switzerland','楚格','Zug','europe'],['葡萄牙','Portugal','里斯本','Lisbon','europe'],['德国','Germany','柏林','Berlin','europe'],['英国','United Kingdom','伦敦','London','europe'],['爱沙尼亚','Estonia','塔林','Tallinn','europe'],
+['法国','France','巴黎','Paris','europe'],['荷兰','Netherlands','阿姆斯特丹','Amsterdam','europe'],['西班牙','Spain','巴塞罗那','Barcelona','europe'],['意大利','Italy','米兰','Milan','europe'],['瑞典','Sweden','斯德哥尔摩','Stockholm','europe'],
+['挪威','Norway','奥斯陆','Oslo','europe'],['丹麦','Denmark','哥本哈根','Copenhagen','europe'],['芬兰','Finland','赫尔辛基','Helsinki','europe'],['冰岛','Iceland','雷克雅未克','Reykjavik','europe'],['爱尔兰','Ireland','都柏林','Dublin','europe'],
+['波兰','Poland','华沙','Warsaw','europe'],['捷克','Czechia','布拉格','Prague','europe'],['奥地利','Austria','维也纳','Vienna','europe'],['比利时','Belgium','布鲁塞尔','Brussels','europe'],['卢森堡','Luxembourg','卢森堡','Luxembourg','europe'],
+['立陶宛','Lithuania','维尔纽斯','Vilnius','europe'],['拉脱维亚','Latvia','里加','Riga','europe'],['乌克兰','Ukraine','基辅','Kyiv','europe'],['格鲁吉亚','Georgia','第比利斯','Tbilisi','europe'],['马耳他','Malta','瓦莱塔','Valletta','europe'],
+['美国','United States','迈阿密','Miami','na'],['加拿大','Canada','多伦多','Toronto','na'],['墨西哥','Mexico','墨西哥城','Mexico City','na'],['萨尔瓦多','El Salvador','圣萨尔瓦多','San Salvador','na'],['巴拿马','Panama','巴拿马城','Panama City','na'],
+['哥斯达黎加','Costa Rica','圣何塞','San Jose','na'],['危地马拉','Guatemala','危地马拉城','Guatemala City','na'],['多米尼加','Dominican Republic','圣多明各','Santo Domingo','na'],['牙买加','Jamaica','金斯敦','Kingston','na'],['巴哈马','Bahamas','拿骚','Nassau','na'],
+['伯利兹','Belize','贝尔莫潘','Belmopan','na'],['洪都拉斯','Honduras','特古西加尔巴','Tegucigalpa','na'],['尼加拉瓜','Nicaragua','马那瓜','Managua','na'],['古巴','Cuba','哈瓦那','Havana','na'],['海地','Haiti','太子港','Port-au-Prince','na'],
+['巴西','Brazil','圣保罗','Sao Paulo','sa'],['阿根廷','Argentina','布宜诺斯艾利斯','Buenos Aires','sa'],['哥伦比亚','Colombia','波哥大','Bogota','sa'],['智利','Chile','圣地亚哥','Santiago','sa'],['乌拉圭','Uruguay','蒙得维的亚','Montevideo','sa'],
+['秘鲁','Peru','利马','Lima','sa'],['厄瓜多尔','Ecuador','基多','Quito','sa'],['玻利维亚','Bolivia','拉巴斯','La Paz','sa'],['巴拉圭','Paraguay','亚松森','Asuncion','sa'],['委内瑞拉','Venezuela','加拉加斯','Caracas','sa'],
+['圭亚那','Guyana','乔治敦','Georgetown','sa'],['苏里南','Suriname','帕拉马里博','Paramaribo','sa'],
+['尼日利亚','Nigeria','拉各斯','Lagos','africa'],['肯尼亚','Kenya','内罗毕','Nairobi','africa'],['南非','South Africa','约翰内斯堡','Johannesburg','africa'],['埃及','Egypt','开罗','Cairo','africa'],['加纳','Ghana','阿克拉','Accra','africa'],
+['坦桑尼亚','Tanzania','达累斯萨拉姆','Dar es Salaam','africa'],['乌干达','Uganda','坎帕拉','Kampala','africa'],['卢旺达','Rwanda','基加利','Kigali','africa'],['塞内加尔','Senegal','达喀尔','Dakar','africa'],['摩洛哥','Morocco','卡萨布兰卡','Casablanca','africa'],
+['埃塞俄比亚','Ethiopia','亚的斯亚贝巴','Addis Ababa','africa'],['毛里求斯','Mauritius','路易港','Port Louis','africa'],
+['澳大利亚','Australia','悉尼','Sydney','oceania'],['新西兰','New Zealand','奥克兰','Auckland','oceania'],['瓦努阿图','Vanuatu','维拉港','Port Vila','oceania'],['斐济','Fiji','苏瓦','Suva','oceania'],['帕劳','Palau','科罗尔','Koror','oceania'],
+['马绍尔群岛','Marshall Islands','马朱罗','Majuro','oceania'],['密克罗尼西亚','Micronesia','帕利基尔','Palikir','oceania'],['汤加','Tonga','努库阿洛法','Nukuʻalofa','oceania'],['萨摩亚','Samoa','阿皮亚','Apia','oceania'],['所罗门群岛','Solomon Islands','霍尼亚拉','Honiara','oceania'],
+['基里巴斯','Kiribati','塔拉瓦','Tarawa','oceania']
+];
+
+/* ============ 数据：行业分类 100 ============ */
+const CATS=[['fin','金融科技','FinTech'],['tech','科技','Technology'],['chain','区块链','Blockchain'],['re','房地产','Real Estate'],['manu','制造业','Manufacturing'],['energy','能源','Energy'],['health','医疗健康','Healthcare'],['edu','教育','Education'],['cul','文化娱乐','Culture & Entertainment'],['agri','农业食品','Agriculture & Food']];
+// [中文,英文,类]
+const I100=[
+['数字支付','Digital Payments','fin'],['跨境汇款','Cross-border Remittance','fin'],['借贷','Lending','fin'],['稳定币','Stablecoins','fin'],['资产管理','Asset Management','fin'],['保险','Insurance','fin'],['证券交易','Securities Trading','fin'],['信用评级','Credit Rating','fin'],['众筹','Crowdfunding','fin'],['税务','Taxation','fin'],
+['人工智能','Artificial Intelligence','tech'],['机器学习','Machine Learning','tech'],['云计算','Cloud Computing','tech'],['边缘计算','Edge Computing','tech'],['物联网','IoT','tech'],['半导体','Semiconductors','tech'],['量子计算','Quantum Computing','tech'],['机器人','Robotics','tech'],['虚拟现实','Virtual Reality','tech'],['增强现实','Augmented Reality','tech'],
+['公链','Layer 1 Blockchains','chain'],['Layer2 扩容','Layer 2 Scaling','chain'],['跨链桥','Cross-chain Bridges','chain'],['去中心化交易所','DEX','chain'],['钱包','Wallets','chain'],['预言机','Oracles','chain'],['去中心化存储','Decentralized Storage','chain'],['数字身份','Digital Identity','chain'],['隐私计算','Privacy Computing','chain'],['智能合约审计','Smart Contract Audit','chain'],
+['住宅地产','Residential Real Estate','re'],['商业地产','Commercial Real Estate','re'],['工业地产','Industrial Real Estate','re'],['房地产信托','REITs','re'],['物业管理','Property Management','re'],['建筑','Construction','re'],['室内设计','Interior Design','re'],['城市开发','Urban Development','re'],['智慧社区','Smart Communities','re'],['租金支付','Rent Payments','re'],
+['汽车制造','Automotive','manu'],['航空航天','Aerospace','manu'],['电子制造','Electronics Manufacturing','manu'],['纺织','Textiles','manu'],['食品加工','Food Processing','manu'],['化工','Chemicals','manu'],['机械','Machinery','manu'],['3D 打印','3D Printing','manu'],['半导体制造','Chip Fabrication','manu'],['工业物联网','Industrial IoT','manu'],
+['太阳能','Solar Energy','energy'],['风能','Wind Energy','energy'],['储能','Energy Storage','energy'],['电动汽车','Electric Vehicles','energy'],['氢能','Hydrogen','energy'],['碳交易','Carbon Trading','energy'],['智能电网','Smart Grid','energy'],['石油天然气','Oil & Gas','energy'],['核能','Nuclear Energy','energy'],['能效管理','Energy Efficiency','energy'],
+['数字医疗','Digital Health','health'],['基因测序','Genomics','health'],['药物研发','Drug Discovery','health'],['医疗器械','Medical Devices','health'],['远程医疗','Telemedicine','health'],['心理健康','Mental Health','health'],['生物科技','Biotechnology','health'],['制药','Pharmaceuticals','health'],['健康管理','Health Management','health'],['医疗数据','Health Data','health'],
+['在线教育','Online Education','edu'],['职业教育','Vocational Training','edu'],['语言学习','Language Learning','edu'],['知识付费','Knowledge Marketplace','edu'],['教育科技','EdTech','edu'],['认证考试','Certification','edu'],['终身学习','Lifelong Learning','edu'],['特殊教育','Special Education','edu'],['教务管理','Education Admin','edu'],['研学旅行','Study Tours','edu'],
+['游戏','Gaming','cul'],['音乐','Music','cul'],['影视','Film & TV','cul'],['数字艺术','Digital Art','cul'],['NFT 藏品','NFT Collectibles','cul'],['体育','Sports','cul'],['电子竞技','Esports','cul'],['出版','Publishing','cul'],['广告营销','Advertising','cul'],['创意设计','Creative Design','cul'],
+['精准农业','Precision Agriculture','agri'],['食品供应链','Food Supply Chain','agri'],['农产品溯源','Food Traceability','agri'],['垂直农业','Vertical Farming','agri'],['智慧渔业','Smart Fisheries','agri'],['畜牧管理','Livestock','agri'],['种业','Seeds','agri'],['农业金融','Agri Finance','agri'],['餐饮','Food Service','agri'],['食品研发','Food R&D','agri']
+];
+
+/* ============ 数据：机器人技能 100 ============ */
+// [中文名,英文名,技能中文,技能英文,类]
+const R100=[
+['支付通','PayFlow','多币种实时支付与结算','Multi-currency real-time payment and settlement','fin'],
+['汇款桥','RemitBridge','跨境汇款路由与合规校验','Cross-border remittance routing and compliance','fin'],
+['信贷眼','CreditEye','链上信用评估与授信','On-chain credit assessment and lending','fin'],
+['稳币舱','StableVault','稳定币储备与锚定监控','Stablecoin reserves and peg monitoring','fin'],
+['财管家','WealthSteward','资产配置与组合再平衡','Asset allocation and portfolio rebalancing','fin'],
+['保险盾','InsureShield','参数化保险与自动理赔','Parametric insurance and automated claims','fin'],
+['交易蜂','TradeBee','策略执行与风险控制','Strategy execution and risk control','fin'],
+['评级师','RatingMaster','项目风险评估与评级','Project risk assessment and rating','fin'],
+['众筹星','CrowdStar','众筹发起与资金管理','Crowdfunding launch and fund management','fin'],
+['税易通','TaxEase','多辖区税务计算与申报','Multi-jurisdiction tax calculation and filing','fin'],
+['智脑','CoreMind','通用推理与任务规划','General reasoning and task planning','tech'],
+['学智','LearnWit','模型训练与微调','Model training and fine-tuning','tech'],
+['云枢','CloudHub','云资源调度与优化','Cloud resource scheduling and optimization','tech'],
+['边缘哨','EdgeSentry','边缘节点协同','Edge node coordination','tech'],
+['物联网','IoTMesh','设备接入与管理','Device onboarding and management','tech'],
+['芯探','ChipScope','芯片设计与验证','Chip design and verification','tech'],
+['量子舟','QuantumBarque','量子算法实验','Quantum algorithm experiments','tech'],
+['机械匠','MechArtisan','机器人运动控制','Robot motion control','tech'],
+['幻境师','VRWeaver','虚拟现实内容生成','VR content generation','tech'],
+['镜界','ARMirror','增强现实交互','AR interaction','tech'],
+['链基','ChainBase','公链节点运维','Layer 1 node operations','chain'],
+['二层梭','L2Shuttle','Layer2 扩容路由','Layer 2 scaling routing','chain'],
+['跨链桥','BridgeKeeper','跨链资产安全转移','Secure cross-chain asset transfer','chain'],
+['兑坊','SwapMart','去中心化交易撮合','Decentralized trade matching','chain'],
+['钱包卫','WalletGuard','密钥管理与多重签名','Key management and multisig','chain'],
+['预言眼','OracleEye','链外数据可信喂价','Trusted off-chain data feeds','chain'],
+['存储舱','StoragePod','去中心化存储编排','Decentralized storage orchestration','chain'],
+['身份印','IDSeal','去中心化身份与凭证','Decentralized identity and credentials','chain'],
+['隐盾','PrivacyShield','隐私计算与零知识证明','Privacy computing and zero-knowledge proofs','chain'],
+['审计笔','AuditPen','智能合约安全审计','Smart contract security audit','chain'],
+['房契','DeedLink','房产代币化与产权登记','Property tokenization and title registration','re'],
+['租管家','RentSteward','租赁管理与自动收租','Lease management and rent collection','re'],
+['建匠','BuildMaster','建筑进度与预算管理','Construction progress and budget management','re'],
+['社区通','CommunityLink','智慧社区治理','Smart community governance','re'],
+['估房','HouseValue','房产数据估值','Property data valuation','re'],
+['物业眼','PropertyEye','物业运维与工单','Property operations and work orders','re'],
+['工装师','SpacePlanner','空间规划与布局','Space planning and layout','re'],
+['城更','UrbanRenew','城市更新项目管理','Urban renewal project management','re'],
+['绿建','GreenBuild','绿色建筑认证辅助','Green building certification support','re'],
+['抵押通','MortgageLink','房产抵押融资撮合','Mortgage financing matching','re'],
+['车智','AutoMind','汽车制造协同','Automotive manufacturing coordination','manu'],
+['航匠','AeroSmith','航空部件质检','Aerospace component quality inspection','manu'],
+['电厂工','ElectronicsOps','电子制造排产','Electronics production scheduling','manu'],
+['织女','WeaveMaster','纺织工艺优化','Textile process optimization','manu'],
+['食安','FoodSafe','食品加工追溯','Food processing traceability','manu'],
+['化工师','ChemMaster','化工流程控制','Chemical process control','manu'],
+['机工','MechOps','机械加工调度','Machining scheduling','manu'],
+['打印匠','PrintSmith','3D 打印建模与排产','3D printing modeling and scheduling','manu'],
+['芯厂','ChipFab','晶圆厂排程优化','Fab scheduling optimization','manu'],
+['工业眼','IndustrialEye','工业物联网监测','Industrial IoT monitoring','manu'],
+['光伏官','SolarChief','光伏电站运维','Solar plant operations','energy'],
+['风电官','WindChief','风机预测性维护','Wind turbine predictive maintenance','energy'],
+['储能官','StorageChief','储能调度与优化','Energy storage dispatch and optimization','energy'],
+['电车官','EVCar','充电网络管理','Charging network management','energy'],
+['氢能官','HydroChief','氢能生产与储运','Hydrogen production and storage','energy'],
+['碳账','CarbonLedger','碳信用核算与交易','Carbon credit accounting and trading','energy'],
+['电网官','GridChief','智能电网平衡','Smart grid balancing','energy'],
+['油气官','OilGas','油气勘探优化','Oil and gas exploration optimization','energy'],
+['核安','NuclearSafe','核设施安全监测','Nuclear facility safety monitoring','energy'],
+['能效官','Efficiency','能耗分析与优化','Energy analysis and optimization','energy'],
+['医助','MedAssist','辅助诊断与分诊','Assisted diagnosis and triage','health'],
+['基因师','GeneSmith','基因数据分析','Genomic data analysis','health'],
+['药研','DrugScout','药物研发加速','Drug discovery acceleration','health'],
+['器械官','DeviceChief','医疗器械 lifecycle 管理','Medical device lifecycle management','health'],
+['远程医','TeleDoc','远程问诊调度','Telemedicine scheduling','health'],
+['心护','MindCare','心理健康陪伴与筛查','Mental health companion and screening','health'],
+['生科','BioLab','生物实验设计','Biological experiment design','health'],
+['药厂','PharmaOps','制药排产与合规','Pharma production and compliance','health'],
+['健管','HealthSteward','个性化健康管理计划','Personalized health management','health'],
+['医数','MedData','医疗数据治理与脱敏','Health data governance and de-identification','health'],
+['师智','TeachMind','个性化教学内容生成','Personalized teaching content','edu'],
+['职导','CareerGuide','职业规划与技能匹配','Career planning and skill matching','edu'],
+['言伴','LangMate','语言学习陪练','Language learning companion','edu'],
+['知付','KnowledgePay','知识内容变现管理','Knowledge content monetization','edu'],
+['教技','EduTech','教学工具集成','Teaching tool integration','edu'],
+['考官','ExamMaster','智能测评与评分','Intelligent assessment and grading','edu'],
+['终身学','Lifelong','终身学习路径规划','Lifelong learning path planning','edu'],
+['特教','SpecialCare','特殊教育辅助','Special education assistance','edu'],
+['教管','EduAdmin','教务与排课管理','Academic affairs and scheduling','edu'],
+['研学','StudyTour','研学旅行规划','Study tour planning','edu'],
+['游匠','GameSmith','游戏内容生成与平衡','Game content generation and balancing','cul'],
+['乐作','MusicMaker','音乐创作与编曲','Music composition and arrangement','cul'],
+['影导','FilmDirector','影视制作流程辅助','Film production workflow support','cul'],
+['艺创','ArtCreator','数字艺术创作','Digital art creation','cul'],
+['藏家','Collector','NFT 藏品管理与鉴定','NFT collection management and appraisal','cul'],
+['体教','CoachPro','体育训练计划','Sports training planning','cul'],
+['电竞官','EsportsChief','电竞赛事运营','Esports event operations','cul'],
+['出版人','Publisher','内容编辑与出版','Content editing and publishing','cul'],
+['广告师','AdMaster','广告投放优化','Ad campaign optimization','cul'],
+['设计眼','DesignEye','创意设计辅助','Creative design assistance','cul'],
+['农智','AgriMind','精准农业决策','Precision agriculture decisions','agri'],
+['链食','FoodChain','食品供应链管理','Food supply chain management','agri'],
+['溯眼','TraceEye','农产品溯源核验','Agricultural traceability verification','agri'],
+['垂直农','VerticalFarm','垂直农场环境控制','Vertical farm environment control','agri'],
+['渔官','FishChief','智慧渔业监测','Smart fishery monitoring','agri'],
+['牧官','RanchChief','畜牧健康与管理','Livestock health and management','agri'],
+['种匠','SeedSmith','种业育种辅助','Seed breeding assistance','agri'],
+['农金','AgriFin','农业金融与保险','Agricultural finance and insurance','agri'],
+['餐管','DiningOps','餐饮运营与库存','Restaurant operations and inventory','agri'],
+['食研','FoodLab','食品配方研发','Food formulation R&D','agri']
+];
+
+/* ============ 落地数据 ============ */
+const STEPS=[
+  ['PHASE 01','概念验证','概念验证 · 0-3 个月','发布技能接口规范；构建 CA 权威信任锚点；开放 10 个种子技能；建立开发者文档与示例。','Concept validation · 0-3 months: publish skill interface specs, build the CA trust anchor, open 10 seed skills, and release developer docs.'],
+  ['PHASE 02','城市试点','城市试点 · 3-6 个月','在六大洲各选 1 个友好城市做试点；跑通 3-5 个高频场景；对接本地合规与支付通道。','City pilots · 3-6 months: one friendly city per continent, 3-5 high-frequency scenarios, local compliance and payment integration.'],
+  ['PHASE 03','规模扩展','规模扩展 · 6-12 个月','100 个技能开放注册；引入开发者激励；跨链互操作；建立 Agent 身份与声誉体系。','Scale-up · 6-12 months: open registration for 100 skills, developer incentives, cross-chain interoperability, agent identity and reputation.'],
+  ['PHASE 04','全球协作','全球协作 · 12 个月+','形成全球节点网络；Agent 自治协作；探索地球村之外的深空通信与协作场景预研。','Global collaboration · 12+ months: global node network, autonomous agent collaboration, and exploratory deep-space scenarios.']
+];
+const METHODS=[
+  ['01','开源技能框架','开源 Agent 技能标准与 SDK，降低开发门槛，让社区共建 100 技能。','Open-source the agent skill standard and SDK to lower barriers and co-build 100 skills with the community.'],
+  ['02','开发者激励','以任务赏金与贡献声誉激励开发者，按技能调用质量给予认可。','Incentivize developers via task bounties and contribution reputation, recognized by skill quality.'],
+  ['03','城市节点计划','在 100 个城市招募节点伙伴，落地本地语言、支付与合规。','Recruit node partners in 100 cities for local language, payment and compliance.'],
+  ['04','合规先行','按辖区完成身份、数据与金融合规审查，稳健推进。','Complete identity, data and financial compliance reviews by jurisdiction.'],
+  ['05','教育与普及','多语言教程与开发者训练营，扩大 Agent 使用者与建设者。','Multilingual tutorials and developer bootcamps to grow agents users and builders.'],
+  ['06','跨链互操作','打通主流公链与 Layer2，让技能与资产跨链调用。','Connect major chains and Layer2s so skills and assets can be called cross-chain.'],
+  ['07','Agent 协作协议','定义 Agent 间的身份、发现、协商与结算协议。','Define protocols for agent identity, discovery, negotiation and settlement.'],
+  ['08','隐私与安全','引入隐私计算与审计，保护数据与资产安全。','Introduce privacy computing and audits to protect data and assets.']
+];
+
+/* ============ 数据：常见文档 100 ============ */
+const DOC_CATS=[['basics','基础概念','Fundamentals'],['official','官方权威','Official'],['tech','技术协议','Tech & Protocols'],['dev','开发者','Developer'],['skills','智能体技能','Agent Skills'],['city','城市落地','City & Landing'],['industry','行业方案','Industry Solutions'],['legal','合规法律','Compliance & Legal'],['community','社区教育','Community & Education'],['vision','愿景未来','Vision & Future']];
+const FMT={'白皮书':'Whitepaper','指南':'Guide','规范':'Spec','手册':'Handbook','模板':'Template','清单':'Checklist','教程':'Tutorial','协议':'Protocol','FAQ':'FAQ','报告':'Report','说明':'Notes','文档':'Doc','方案':'Solution','流程':'Flow'};
+// [中文名,英文名,格式,类]
+const DOC100=[
+['EACO 白皮书','EACO Whitepaper','白皮书','basics'],['概念介绍','Concept Overview','指南','basics'],['术语表','Glossary','手册','basics'],['四要素详解','Four Elements Explained','说明','basics'],['五大目标说明','Five Core Goals','说明','basics'],['最高原则阐释','Highest Principle','说明','basics'],['代币经济概览','Tokenomics Overview','报告','basics'],['发展路线图','Roadmap','报告','basics'],['常见问题 FAQ','Common FAQ','FAQ','basics'],['认知模型融合','Cognitive Models Integration','白皮书','basics'],
+['官方简介','Official Brief','手册','official'],['合约地址验证指南','Contract Address Verification','指南','official'],['防假币安全手册','Anti-Counterfeit Safety','手册','official'],['总量与 LP 说明','Supply & LP Notes','说明','official'],['官网导览','Official Site Guide','指南','official'],['品牌使用规范','Brand Guidelines','规范','official'],['官方声明模板','Official Statement Template','模板','official'],['圣诞特辑说明','Christmas Special Notes','说明','official'],['权威信息清单','Authoritative Info Checklist','清单','official'],['社区公告规范','Community Notice Spec','规范','official'],
+['技能接口规范','Skill Interface Spec','规范','tech'],['Agent 身份协议','Agent Identity Protocol','协议','tech'],['协作协议','Collaboration Protocol','协议','tech'],['结算协议','Settlement Protocol','协议','tech'],['跨链互操作规范','Cross-chain Interop Spec','规范','tech'],['隐私计算指南','Privacy Computing Guide','指南','tech'],['零知识证明说明','ZK Proof Notes','说明','tech'],['预言机接入规范','Oracle Integration Spec','规范','tech'],['去中心化存储规范','Decentralized Storage Spec','规范','tech'],['安全审计清单','Security Audit Checklist','清单','tech'],
+['SDK 快速开始','SDK Quick Start','教程','dev'],['API 参考','API Reference','文档','dev'],['开发环境搭建','Dev Setup Guide','指南','dev'],['示例项目集','Example Projects','文档','dev'],['调试与排错','Debugging Guide','指南','dev'],['部署指南','Deployment Guide','指南','dev'],['测试网使用','Testnet Usage','指南','dev'],['Gas 优化技巧','Gas Optimization','指南','dev'],['智能合约开发','Smart Contract Dev','教程','dev'],['贡献指南','Contribution Guide','指南','dev'],
+['100 技能目录','100 Skills Catalog','清单','skills'],['技能注册规范','Skill Registration','规范','skills'],['技能调用文档','Skill Invocation','文档','skills'],['技能评分体系','Skill Rating System','说明','skills'],['技能赏金规则','Skill Bounty Rules','规范','skills'],['技能模板库','Skill Templates','模板','skills'],['技能安全审计','Skill Security Audit','指南','skills'],['技能市场规则','Skill Marketplace Rules','规范','skills'],['技能组合指南','Skill Composition','指南','skills'],['技能治理框架','Skill Governance','白皮书','skills'],
+['城市试点指南','City Pilot Guide','指南','city'],['城市节点计划','City Node Program','说明','city'],['本地合规指引','Local Compliance Guide','指南','city'],['支付接入指南','Payment Integration','指南','city'],['语言本地化指南','Language Localization','指南','city'],['城市配额说明','City Quota Notes','说明','city'],['合作伙伴手册','Partner Handbook','手册','city'],['城市案例集','City Case Studies','报告','city'],['区域路线图','Regional Roadmap','报告','city'],['100 城清单','100 Cities List','清单','city'],
+['100 行业地图','100 Industry Map','报告','industry'],['金融行业方案','Finance Solutions','方案','industry'],['科技行业方案','Tech Solutions','方案','industry'],['区块链行业方案','Blockchain Solutions','方案','industry'],['地产行业方案','Real Estate Solutions','方案','industry'],['制造行业方案','Manufacturing Solutions','方案','industry'],['能源行业方案','Energy Solutions','方案','industry'],['医疗行业方案','Healthcare Solutions','方案','industry'],['教育行业方案','Education Solutions','方案','industry'],['文化农业方案','Culture & Agri Solutions','方案','industry'],
+['免责声明模板','Disclaimer Template','模板','legal'],['KYC/AML 指南','KYC/AML Guide','指南','legal'],['数据隐私规范','Data Privacy Spec','规范','legal'],['地区合规清单','Regional Compliance Checklist','清单','legal'],['金融合规说明','Financial Compliance Notes','说明','legal'],['税务指南','Tax Guide','指南','legal'],['风险披露模板','Risk Disclosure Template','模板','legal'],['用户协议模板','User Agreement Template','模板','legal'],['隐私政策模板','Privacy Policy Template','模板','legal'],['合规审查流程','Compliance Review Flow','流程','legal'],
+['多语言教程','Multilingual Tutorials','教程','community'],['开发者训练营','Developer Bootcamp','教程','community'],['社区治理章程','Community Governance','规范','community'],['DAO 提案模板','DAO Proposal Template','模板','community'],['贡献者指南','Contributor Guide','指南','community'],['新手入门','Getting Started','指南','community'],['知识库索引','Knowledge Base Index','文档','community'],['翻译指南','Translation Guide','指南','community'],['大使计划','Ambassador Program','说明','community'],['社区 FAQ','Community FAQ','FAQ','community'],
+['地球村愿景','Global Village Vision','白皮书','vision'],['宇宙文明设想','Cosmic Civilization Vision','白皮书','vision'],['Agent 协作未来','Future of Agent Collaboration','报告','vision'],['认知模型融合','Cognitive Model Fusion','报告','vision'],['长期路线图','Long-term Roadmap','报告','vision'],['深空通信预研','Deep-space Comms Research','报告','vision'],['可持续目标','Sustainability Goals','说明','vision'],['文明服务原则','Civilization Service Principle','说明','vision'],['生态展望','Ecosystem Outlook','报告','vision'],['闭环总结','Closed-loop Summary','报告','vision']
+];
+
+/* ============ 渲染 ============ */
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const CAT=Object.fromEntries(CATS.map(c=>[c[0],c]));
+const CONT=Object.fromEntries(CONTS.map(c=>[c[0],c]));
+let cTab='asia', rTab='fin', dTab='basics';
+
+function renderCountries(){
+  const cs=CONTS.find(x=>x[0]===cTab);
+  $('#cTabs').innerHTML=CONTS.map(c=>`<button class="tab" data-id="${c[0]}" aria-selected="${c[0]===cTab}">${lang==='zh'?c[1]:c[2]}</button>`).join('');
+  $('#cTabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cTab=b.dataset.id;renderCountries();});
+  const rows=C100.map((c,i)=>({c,i})).filter(o=>o.c[4]===cTab);
+  $('#cList').innerHTML=rows.map(({c,i})=>`<div class="cell"><div class="no">${String(i+1).padStart(3,'0')}</div><div class="nm">${lang==='zh'?c[0]:c[1]}</div><div class="ct">${lang==='zh'?'城市':'City'}: ${lang==='zh'?c[2]:c[3]}</div></div>`).join('');
+}
+function renderIndustries(){
+  $('#iGrid').innerHTML=CATS.map(cat=>{
+    const items=I100.filter(x=>x[2]===cat[0]);
+    const tags=items.map(x=>`<span class="tag">${lang==='zh'?x[0]:x[1]}</span>`).join('');
+    return `<div class="card cat-card"><h3>${lang==='zh'?cat[1]:cat[2]}</h3><div class="cat-en">${items.length} ${lang==='zh'?'个行业':'industries'} · ${cat[2]}</div><div class="tags">${tags}</div></div>`;
+  }).join('');
+}
+function renderRobots(){
+  $('#rTabs').innerHTML=CATS.map(c=>`<button class="tab" data-id="${c[0]}" aria-selected="${c[0]===rTab}">${lang==='zh'?c[1]:c[2]}</button>`).join('');
+  $('#rTabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{rTab=b.dataset.id;renderRobots();});
+  const rows=R100.filter(r=>r[4]===rTab);
+  $('#rGrid').innerHTML=rows.map(r=>`<div class="card robot"><div class="rno">AGENT-${String(R100.indexOf(r)+1).padStart(3,'0')}</div><div class="rname">${lang==='zh'?r[0]:r[1]}</div><div class="ren">${lang==='zh'?r[1]:r[0]}</div><div class="rskill">${lang==='zh'?'技能':'Skill'}: ${lang==='zh'?r[2]:r[3]}</div></div>`).join('');
+}
+function renderLanding(){
+  $('#lSteps').innerHTML=STEPS.map(s=>`<div class="card step reveal"><div class="phase">${s[0]}</div><h3>${lang==='zh'?s[1]:s[2]}</h3><p style="font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 10px">${lang==='zh'?s[2].split('·')[1].trim():s[3].split('·')[0].trim()}</p><ul>${(lang==='zh'?s[3].split('；'):s[4].split('; ')).map(x=>`<li>${x.replace(/。$/,'')}</li>`).join('')}</ul></div>`).join('');
+  $('#lMethods').innerHTML=METHODS.map(m=>`<div class="card method"><div class="mi">${m[0]}</div><div><h4>${lang==='zh'?m[1]:m[3]}</h4><p>${lang==='zh'?m[2]:m[4]}</p></div></div>`).join('');
+}
+function renderDocs(){
+  $('#dTabs').innerHTML=DOC_CATS.map(c=>`<button class="tab" data-id="${c[0]}" aria-selected="${c[0]===dTab}">${lang==='zh'?c[1]:c[2]}</button>`).join('');
+  $('#dTabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{dTab=b.dataset.id;renderDocs();});
+  const rows=DOC100.filter(d=>d[3]===dTab);
+  const cat=DOC_CATS.find(c=>c[0]===dTab);
+  const catName=lang==='zh'?cat[1]:cat[2];
+  $('#dCount').textContent=(I18N[lang].docs_count_tpl||'').replace('{cat}',catName).replace('{n}',rows.length);
+  $('#dGrid').innerHTML=rows.map(d=>`<div class="card doc"><div class="dno">DOC-${String(DOC100.indexOf(d)+1).padStart(3,'0')}</div><div class="dname">${lang==='zh'?d[0]:d[1]}</div><div class="den">${lang==='zh'?d[1]:d[0]}</div><span class="dfmt">${lang==='zh'?d[2]:(FMT[d[2]]||d[2])}</span></div>`).join('');
+}
+function applyLang(){
+  $$('[data-i18n]').forEach(el=>{const v=I18N[lang][el.dataset.i18n];if(v!=null)el.textContent=v;});
+  document.documentElement.lang=lang;
+  renderCountries();renderIndustries();renderRobots();renderLanding();renderDocs();observe();
+}
+function setLang(l){lang=l;$('#langSel').value=l;applyLang();try{localStorage.setItem('g100_lang',l);}catch(e){}}
+function setTheme(t){document.body.className='theme-'+t;$$('.themes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===t)));try{localStorage.setItem('g100_theme',t);}catch(e){}}
+$$('.themes button').forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+$('#langSel').innerHTML=`<option value="zh">中文</option><option value="en">English</option>`;
+$('#langSel').onchange=e=>setLang(e.target.value);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+function observe(){$$('.reveal:not(.in)').forEach(el=>io.observe(el));}
+(function(){
+  let t='cosmic',l='zh';try{t=localStorage.getItem('g100_theme')||'cosmic';l=localStorage.getItem('g100_lang')||'zh';}catch(e){}
+  setTheme(['cosmic','village','gold'].includes(t)?t:'cosmic');
+  applyLang();setLang(['zh','en'].includes(l)?l:'zh');
+})();
+</script>
+</body>
+</html>
